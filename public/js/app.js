@@ -1679,6 +1679,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ==========================================================================
+     SECCIÓN INVÍTAME A UN CAFÉ (SELECTOR DINÁMICO DE DONACIÓN PAYPAL & QR)
+     ========================================================================== */
+  const coffeeAmountBtns = document.querySelectorAll('.coffee-amount-btn');
+  const coffeePaypalBtn = document.getElementById('coffee-paypal-direct-btn');
+  const coffeeSelectedDisplay = document.getElementById('coffee-selected-display');
+  const coffeeQrImage = document.getElementById('coffee-qr-image');
+  const paypalEmail = 'josevicente@gmail.com';
+
+  if (coffeeAmountBtns.length > 0 && coffeePaypalBtn) {
+    /**
+     * Construye la URL oficial de donación de PayPal y el código QR correspondiente.
+     * @param {string} amount Importe en formato numérico (ej. "1.00", "0.50", "5.00")
+     */
+    function updateDonationLinks(amount) {
+      const formattedAmount = parseFloat(amount).toFixed(2);
+      const itemName = 'Invitame a un cafe - TuneIn Cinema & Jazz';
+      const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=${encodeURIComponent(paypalEmail)}&item_name=${encodeURIComponent(itemName)}&amount=${formattedAmount}&currency_code=EUR`;
+      
+      // Actualizar enlace directo de PayPal
+      coffeePaypalBtn.href = paypalUrl;
+      if (coffeeSelectedDisplay) {
+        coffeeSelectedDisplay.textContent = `${formattedAmount.replace('.', ',')} €`;
+      }
+
+      // Actualizar código QR para que refleje el importe seleccionado
+      if (coffeeQrImage) {
+        const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=${encodeURIComponent(paypalUrl)}`;
+        coffeeQrImage.src = qrApiUrl;
+      }
+    }
+
+    coffeeAmountBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        coffeeAmountBtns.forEach(b => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        const amount = btn.getAttribute('data-amount') || '1.00';
+        updateDonationLinks(amount);
+      });
+    });
+  }
+
   renderStations();
   const initialStation = matchedStation || STATIONS[0];
   updatePlayerUI(initialStation);

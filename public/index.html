@@ -207,29 +207,95 @@
   <!-- Contenido Principal -->
   <main class="main-content" id="main-content">
     
-    <!-- Hero Banner informativo con estética cinematográfica -->
-    <section class="hero-banner" id="hero-banner" aria-labelledby="hero-title">
-      <span class="hero-tag">Colección Exclusiva de Emisoras</span>
-      <h1 class="hero-title" id="hero-title">
-        La Esencia del <span>Cine</span> y el <span>Jazz</span> en Tiempo Real
-      </h1>
-      <p class="hero-desc">
-        Sintoniza las mejores bandas sonoras, composiciones cinematográficas y los gigantes del jazz clásico y contemporáneo.
-        Con emisión directa garantizada de <strong>Radio Klara (Valencia)</strong>, <strong>Radio 3 (RNE)</strong> y <strong>Radio 5 (RNE)</strong>.
-      </p>
+    <!-- Fila Superior: Hero Banner informativo & Banner Invítame a un Café en paralelo -->
+    <div class="top-banners-grid" id="top-banners-grid">
+      <!-- Hero Banner informativo con estética cinematográfica -->
+      <section class="hero-banner" id="hero-banner" aria-labelledby="hero-title">
+        <span class="hero-tag">Colección Exclusiva de Emisoras</span>
+        <h1 class="hero-title" id="hero-title">
+          La Esencia del <span>Cine</span> y el <span>Jazz</span> en Tiempo Real
+        </h1>
+        <p class="hero-desc">
+          Sintoniza las mejores bandas sonoras, composiciones cinematográficas y los gigantes del jazz clásico y contemporáneo.
+          Con emisión directa garantizada de <strong>Radio Klara (Valencia)</strong>, <strong>Radio 3 (RNE)</strong> y <strong>Radio 5 (RNE)</strong>.
+        </p>
 
-      <div class="hero-features">
-        <div class="hero-feature-item">
-          <span>⚡ Protocolo Adaptativo HLS + Icecast Direct</span>
+        <div class="hero-features">
+          <div class="hero-feature-item">
+            <span>⚡ Protocolo Adaptativo HLS + Icecast Direct</span>
+          </div>
+          <div class="hero-feature-item">
+            <span>🛡️ Cero Restricciones CORS</span>
+          </div>
+          <div class="hero-feature-item">
+            <span>📱 Progressive Web App (PWA) Lista</span>
+          </div>
         </div>
-        <div class="hero-feature-item">
-          <span>🛡️ Cero Restricciones CORS</span>
+      </section>
+
+      <!-- Banner Especial: Invítame a un Café (Donaciones PayPal con Código QR) -->
+      <section class="coffee-donation-section" id="coffee-donation-section" aria-labelledby="coffee-heading">
+        <div class="coffee-card">
+          <div class="coffee-header">
+            <div class="coffee-icon-wrap" aria-hidden="true">☕</div>
+            <div class="coffee-text-wrap">
+              <h2 class="coffee-title" id="coffee-heading">¿Te gusta la radio? Invítame a un café</h2>
+              <p class="coffee-desc">
+                Esta app es 100% gratuita y sin anuncios. Apoya los servidores desde <strong>0,50 €</strong> a <strong>5,00 €</strong> vía PayPal.
+              </p>
+            </div>
+          </div>
+
+          <div class="coffee-body">
+            <!-- Selector de importe dinámico -->
+            <div class="coffee-options-col">
+              <label class="coffee-label" id="donation-amount-label">Elige la cantidad:</label>
+              <div class="coffee-amount-buttons" role="group" aria-labelledby="donation-amount-label">
+                <button type="button" class="coffee-amount-btn" data-amount="0.50">0,50 €</button>
+                <button type="button" class="coffee-amount-btn is-selected" data-amount="1.00">1,00 € ☕</button>
+                <button type="button" class="coffee-amount-btn" data-amount="2.00">2,00 €</button>
+                <button type="button" class="coffee-amount-btn" data-amount="3.00">3,00 €</button>
+                <button type="button" class="coffee-amount-btn" data-amount="5.00">5,00 € ⭐</button>
+              </div>
+
+              <div class="coffee-action-row">
+                <a 
+                  href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=josevicente%40gmail.com&item_name=Inv%C3%ADtame+a+un+caf%C3%A9+-+TuneIn+Cinema+%26+Jazz&amount=1.00&currency_code=EUR" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="coffee-paypal-btn" 
+                  id="coffee-paypal-direct-btn"
+                  title="Pagar con PayPal de forma segura"
+                >
+                  <span class="paypal-logo-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.787.787 0 0 1 .777-.665h7.12c3.486 0 5.86 1.488 5.485 5.093-.332 3.195-2.228 4.907-5.084 4.907H9.864l-1.353 7.625a.788.788 0 0 1-.777.657h-.658z"/>
+                      <path d="M9.13 13.055l1.09-6.148a.787.787 0 0 1 .777-.665h5.36c2.72 0 4.57 1.161 4.278 3.974-.26 2.493-1.738 3.829-3.967 3.829H12.35l-.83 4.675a.788.788 0 0 1-.777.657h-1.613"/>
+                    </svg>
+                  </span>
+                  <span>Donar <strong id="coffee-selected-display">1,00 €</strong></span>
+                </a>
+                <div class="coffee-recipient-tag"><strong>josevicente@gmail.com</strong></div>
+              </div>
+            </div>
+
+            <!-- Código QR para donación con móvil -->
+            <div class="coffee-qr-col">
+              <div class="coffee-qr-box">
+                <img 
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=https%3A%2F%2Fwww.paypal.com%2Fcgi-bin%2Fwebscr%3Fcmd%3D_donations%26business%3Djosevicente%2540gmail.com%26item_name%3DInvitame%2Ba%2Bun%2Bcafe%2B-%2BTuneIn%2BCinema%2B%2526%2BJazz%26amount%3D1.00%26currency_code%3DEUR" 
+                  alt="Código QR PayPal para donar café" 
+                  class="coffee-qr-img" 
+                  id="coffee-qr-image"
+                  loading="lazy"
+                />
+                <div class="coffee-qr-badge">Escanea con tu móvil</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="hero-feature-item">
-          <span>📱 Progressive Web App (PWA) Lista</span>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- Barra de selección de categorías / filtros -->
     <nav class="filter-bar" id="category-filter-bar" aria-label="Filtro de categorías de radio">
@@ -386,70 +452,6 @@
       </div>
       <div class="stations-grid" id="stations-grid">
         <!-- Renderizado dinámico desde stations.js -->
-      </div>
-    </section>
-
-    <!-- Sección Especial: Invítame a un Café (Donaciones PayPal con Código QR) -->
-    <section class="coffee-donation-section" id="coffee-donation-section" aria-labelledby="coffee-heading">
-      <div class="coffee-card">
-        <div class="coffee-header">
-          <div class="coffee-icon-wrap" aria-hidden="true">☕</div>
-          <div class="coffee-text-wrap">
-            <h2 class="coffee-title" id="coffee-heading">¿Te gusta la radio? Invítame a un café</h2>
-            <p class="coffee-desc">
-              Esta aplicación es 100% gratuita y sin publicidad invasiva. Si disfrutas de las bandas sonoras y el jazz, puedes apoyar el mantenimiento de los servidores con una pequeña aportación desde <strong>0,50 €</strong> hasta <strong>5,00 €</strong> vía PayPal.
-            </p>
-          </div>
-        </div>
-
-        <div class="coffee-body">
-          <!-- Columna Izquierda: Selector de importe dinámico -->
-          <div class="coffee-options-col">
-            <label class="coffee-label" id="donation-amount-label">Elige la cantidad:</label>
-            <div class="coffee-amount-buttons" role="group" aria-labelledby="donation-amount-label">
-              <button type="button" class="coffee-amount-btn" data-amount="0.50">0,50 €</button>
-              <button type="button" class="coffee-amount-btn is-selected" data-amount="1.00">1,00 € ☕</button>
-              <button type="button" class="coffee-amount-btn" data-amount="2.00">2,00 €</button>
-              <button type="button" class="coffee-amount-btn" data-amount="3.00">3,00 €</button>
-              <button type="button" class="coffee-amount-btn" data-amount="5.00">5,00 € ⭐</button>
-            </div>
-
-            <div class="coffee-action-row">
-              <a 
-                href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=josevicente%40gmail.com&item_name=Inv%C3%ADtame+a+un+caf%C3%A9+-+TuneIn+Cinema+%26+Jazz&amount=1.00&currency_code=EUR" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                class="coffee-paypal-btn" 
-                id="coffee-paypal-direct-btn"
-                title="Pagar con PayPal de forma segura"
-              >
-                <span class="paypal-logo-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.787.787 0 0 1 .777-.665h7.12c3.486 0 5.86 1.488 5.485 5.093-.332 3.195-2.228 4.907-5.084 4.907H9.864l-1.353 7.625a.788.788 0 0 1-.777.657h-.658z"/>
-                    <path d="M9.13 13.055l1.09-6.148a.787.787 0 0 1 .777-.665h5.36c2.72 0 4.57 1.161 4.278 3.974-.26 2.493-1.738 3.829-3.967 3.829H12.35l-.83 4.675a.788.788 0 0 1-.777.657h-1.613"/>
-                  </svg>
-                </span>
-                <span>Donar <strong id="coffee-selected-display">1,00 €</strong> con PayPal</span>
-              </a>
-              <div class="coffee-recipient-tag">Destinatario: <strong>josevicente@gmail.com</strong></div>
-            </div>
-          </div>
-
-          <!-- Columna Derecha: Código QR de donación para escanear desde el móvil -->
-          <div class="coffee-qr-col">
-            <div class="coffee-qr-box">
-              <img 
-                src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=https%3A%2F%2Fwww.paypal.com%2Fcgi-bin%2Fwebscr%3Fcmd%3D_donations%26business%3Djosevicente%2540gmail.com%26item_name%3DInvitame%2Ba%2Bun%2Bcafe%2B-%2BTuneIn%2BCinema%2B%2526%2BJazz%26amount%3D1.00%26currency_code%3DEUR" 
-                alt="Código QR PayPal para donar café" 
-                class="coffee-qr-img" 
-                id="coffee-qr-image"
-                loading="lazy"
-              />
-              <div class="coffee-qr-badge">Escanea con tu móvil</div>
-            </div>
-            <span class="coffee-qr-caption">Abre la cámara o app bancaria y apoya la radio</span>
-          </div>
-        </div>
       </div>
     </section>
 

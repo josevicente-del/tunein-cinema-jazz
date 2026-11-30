@@ -23,5 +23,8 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "shazamio-api": "^1.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^68.0.0"
   }
 }

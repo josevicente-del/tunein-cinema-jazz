@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap oficial del proyecto
+Sitemap: https://tunein-cinema-jazz.vercel.app/sitemap.xml

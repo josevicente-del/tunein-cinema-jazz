@@ -3,9 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TuneIn Cinema & Jazz — Radio Online en Directo</title>
-  <meta name="description" content="Reproductor de radio PWA en streaming especializado exclusivamente en emisoras de Jazz, Cine y Bandas Sonoras. Sintoniza en directo Radio Klara, Radio 3, Radio 5 y grandes clásicos internacionales.">
-  <meta name="keywords" content="tunein, radio, pwa, jazz, bandas sonoras, cine, radio klara, radio 3, radio 5, streaming">
+  <title>TuneIn Cinema & Jazz — Radio Online de Bandas Sonoras y Jazz en Directo</title>
+  <meta name="description" content="Reproductor de radio online PWA en streaming sin anuncios. Emisoras especializadas en Bandas Sonoras de Cine, Bandas Sonoras Originales (BSO), Jazz Clásico, Swing y Bebop. Con identificador de canciones Shazam en vivo.">
+  <meta name="keywords" content="radio online, bandas sonoras, bso cine, jazz radio, musica de cine, radio klara, 0n movies, shazam radio, pwa streaming, jazz en directo, radio clasica cine, soundtrack radio">
+  <meta name="author" content="TuneIn Cinema & Jazz">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://tunein-cinema-jazz.vercel.app/">
+
+  <!-- Open Graph / Redes Sociales (Facebook, WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TuneIn Cinema & Jazz">
+  <meta property="og:url" content="https://tunein-cinema-jazz.vercel.app/">
+  <meta property="og:title" content="TuneIn Cinema & Jazz — Radio Online de Bandas Sonoras y Jazz">
+  <meta property="og:description" content="Emisoras en directo especializadas en Bandas Sonoras (BSO) y Jazz. Descubre qué suena con el identificador acústico tipo Shazam 100% gratuito.">
+  <meta property="og:image" content="https://tunein-cinema-jazz.vercel.app/assets/icons/icon-512.svg">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TuneIn Cinema & Jazz — Radio Online de Bandas Sonoras y Jazz">
+  <meta name="twitter:description" content="Emisoras de bandas sonoras de películas y jazz sin publicidad. Con identificador acústico Shazam integrado y temporizador de sueño.">
+  <meta name="twitter:image" content="https://tunein-cinema-jazz.vercel.app/assets/icons/icon-512.svg">
   
   <!-- Configuración PWA y Compatibilidad Móvil -->
   <link rel="manifest" href="manifest.webmanifest">
@@ -22,6 +40,54 @@
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <!-- Vercel Web Analytics para seguimiento y métricas en producción -->
   <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Datos Estructurados JSON-LD (Schema.org) para Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://tunein-cinema-jazz.vercel.app/#webapp",
+        "name": "TuneIn Cinema & Jazz",
+        "url": "https://tunein-cinema-jazz.vercel.app/",
+        "description": "Reproductor web de radio en streaming especializado en música de cine, bandas sonoras y jazz con reconocimiento acústico en tiempo real.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Requires HTML5 Audio.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "featureList": [
+          "Streaming de emisoras de música de cine y bandas sonoras en vivo",
+          "Emisoras de jazz clásico, bebop y swing",
+          "Identificador acústico de canciones integrado (motor Shazam)",
+          "Temporizador de apagado (Sleep Timer)",
+          "Historial de reproducción con enlaces directos a Spotify y YouTube",
+          "PWA instalable a pantalla completa"
+        ]
+      },
+      {
+        "@type": "RadioBroadcastService",
+        "@id": "https://tunein-cinema-jazz.vercel.app/#radioservice",
+        "name": "TuneIn Cinema & Jazz Radio Stream",
+        "serviceType": "Internet Radio",
+        "areaServed": "Worldwide",
+        "inLanguage": ["es", "en", "fr"],
+        "genre": [
+          "Film Scores",
+          "Soundtracks",
+          "Jazz",
+          "Classical Music",
+          "Bebop",
+          "Swing"
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 

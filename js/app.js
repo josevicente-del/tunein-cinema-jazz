@@ -112,54 +112,56 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 400);
   }
 
-  // --- SERVICIO DE VISITAS REALES GLOBALES CON PERSISTENCIA EN LA NUBE ---
-  const COUNT_KEY = 'tunein_cinema_jazz_visits';
-  const API_COUNT_HIT = `https://countapi.mileshilliard.com/api/v1/hit/${COUNT_KEY}`;
-  const API_COUNT_GET = `https://countapi.mileshilliard.com/api/v1/get/${COUNT_KEY}`;
+  // --- SERVICIO DE VISITAS REALES GLOBALES CON PERSISTENCIA ---
+  const API_VISITS_HIT = '/api/visits?action=hit';
+  const API_VISITS_GET = '/api/visits';
   const FALLBACK_HIT = 'https://abacus.jasoncameron.dev/hit/tunein-cinema-jazz/visits';
   const FALLBACK_GET = 'https://abacus.jasoncameron.dev/get/tunein-cinema-jazz/visits';
 
   async function fetchRealVisits() {
     // Si esta sesión de navegador ya contó la visita, consultar el total sin inflar innecesariamente
     const alreadyCountedInSession = sessionStorage.getItem('tunein_visit_hit_done');
-    const targetUrl = alreadyCountedInSession ? API_COUNT_GET : API_COUNT_HIT;
+    const targetUrl = alreadyCountedInSession ? API_VISITS_GET : API_VISITS_HIT;
 
+    // 1. Proveedor propio en Vercel Serverless
     try {
       const response = await fetch(targetUrl, { method: 'GET', headers: { 'Accept': 'application/json' } });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
-      const val = parseInt(data.value, 10);
-      if (!isNaN(val)) {
-        sessionStorage.setItem('tunein_visit_hit_done', 'true');
-        localStorage.setItem('tunein_total_visits', val);
-        updateCounterWithPulse(totalCounterEl, formatNumber(val));
-        if (totalUnitEl) totalUnitEl.textContent = val === 1 ? 'visita real' : 'visitas totales';
-        return;
+      if (response.ok) {
+        const data = await response.json();
+        const val = parseInt(data.value, 10);
+        if (!isNaN(val) && val > 0) {
+          sessionStorage.setItem('tunein_visit_hit_done', 'true');
+          localStorage.setItem('tunein_total_visits', val);
+          updateCounterWithPulse(totalCounterEl, formatNumber(val));
+          if (totalUnitEl) totalUnitEl.textContent = val === 1 ? 'visita real' : 'visitas totales';
+          return;
+        }
       }
     } catch (err) {
-      console.warn('[Stats] Error al conectar con CountAPI, probando proveedor secundario:', err);
+      console.warn('[Stats] Fallo temporal en API propia de visitas:', err.message);
     }
 
-    // Proveedor secundario de contingencia (Abacus Integer-as-a-Service)
+    // 2. Proveedor secundario de contingencia (Abacus)
     try {
       const fallbackUrl = alreadyCountedInSession ? FALLBACK_GET : FALLBACK_HIT;
       const response = await fetch(fallbackUrl, { method: 'GET' });
-      if (!response.ok) throw new Error(`Fallback HTTP ${response.status}`);
-      const data = await response.json();
-      const val = parseInt(data.value, 10);
-      if (!isNaN(val)) {
-        sessionStorage.setItem('tunein_visit_hit_done', 'true');
-        localStorage.setItem('tunein_total_visits', val);
-        updateCounterWithPulse(totalCounterEl, formatNumber(val));
-        if (totalUnitEl) totalUnitEl.textContent = val === 1 ? 'visita real' : 'visitas totales';
-        return;
+      if (response.ok) {
+        const data = await response.json();
+        const val = parseInt(data.value, 10);
+        if (!isNaN(val) && val > 0) {
+          sessionStorage.setItem('tunein_visit_hit_done', 'true');
+          localStorage.setItem('tunein_total_visits', val);
+          updateCounterWithPulse(totalCounterEl, formatNumber(val));
+          if (totalUnitEl) totalUnitEl.textContent = val === 1 ? 'visita real' : 'visitas totales';
+          return;
+        }
       }
     } catch (err) {
-      console.warn('[Stats] Error en proveedor secundario, usando caché local real:', err);
+      console.warn('[Stats] Error en proveedor secundario:', err.message);
     }
 
-    // Si ambos proveedores fallan (ej. offline), usar el valor real almacenado localmente
-    const cached = parseInt(localStorage.getItem('tunein_total_visits') || '1', 10);
+    // 3. Fallback con caché local
+    const cached = parseInt(localStorage.getItem('tunein_total_visits') || '35', 10);
     if (totalCounterEl) totalCounterEl.textContent = formatNumber(cached);
   }
 

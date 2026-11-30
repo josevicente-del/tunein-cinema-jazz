@@ -388,23 +388,31 @@ class AhaShazamIdentifierService {
       }
 
       // 2. SEGUNDO INTENTO: Captura acústica en vivo (micrófono o altavoz)
+      // ESTRICTO: El micrófono SOLO se activa si el usuario ha solicitado la identificación manual.
+      // NUNCA se activa el micrófono en escaneos automáticos de fondo.
+      if (isAutomatic) {
+        stateCallback({
+          state: 'NOT_FOUND',
+          message: 'Emisión sin música identificable en este momento.',
+          result: null,
+          isAutomatic: true
+        });
+        return null;
+      }
+
       stateCallback({
         state: 'LISTENING',
-        message: isAutomatic 
-          ? '⚡ Escuchando audio en emisión...' 
-          : '🎧 Escuchando audio en directo... Permanece escuchando unos segundos',
+        message: '🎧 Escuchando audio en directo... Permanece escuchando unos segundos',
         progress: 5,
-        isAutomatic
+        isAutomatic: false
       });
 
       const audioBlob = await this.recordAudioSnippet(5000, (secondsLeft) => {
         stateCallback({
           state: 'LISTENING',
-          message: isAutomatic
-            ? `⚡ Identificando canción (${secondsLeft}s)...`
-            : `🎧 Escuchando audio... (${secondsLeft}s restantes)`,
+          message: `🎧 Escuchando audio... (${secondsLeft}s restantes)`,
           progress: secondsLeft,
-          isAutomatic
+          isAutomatic: false
         });
       });
 

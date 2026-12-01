@@ -158,14 +158,14 @@ module.exports = async function handler(req, res) {
         artwork = track.images.coverart;
       }
 
-      // Encontrar álbum oficial en las secciones de metadatos de Shazam
-      let album = 'Banda Sonora / Álbum Oficial';
+      // Encontrar álbum oficial en las secciones de metadatos de Shazam (sin placeholder si no existe)
+      let album = '';
       if (Array.isArray(track.sections)) {
         const songSection = track.sections.find(s => s.type === 'SONG');
         if (songSection && Array.isArray(songSection.metadata)) {
           const albumMeta = songSection.metadata.find(m => m.title && m.title.toLowerCase().includes('album'));
           if (albumMeta && albumMeta.text) {
-            album = albumMeta.text;
+            album = albumMeta.text.trim();
           }
         }
       }
@@ -173,8 +173,8 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({
         success: true,
         match: true,
-        song: track.title || 'Tema Identificado',
-        composer: track.subtitle || 'Artista / Compositor',
+        song: (track.title || '').trim(),
+        composer: (track.subtitle || '').trim(),
         album: album,
         artwork: artwork,
         genres: track.genres ? track.genres.primary : '',

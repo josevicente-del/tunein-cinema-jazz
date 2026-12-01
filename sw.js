@@ -5,7 +5,7 @@
  * y exclusión estricta de transmisiones de audio en directo para prevenir bloqueos de memoria.
  */
 
-const CACHE_NAME = 'tunein-cinema-jazz-v2.0';
+const CACHE_NAME = 'tunein-cinema-jazz-v2.1';
 
 // Recursos estáticos esenciales que componen la shell de la aplicación
 const PRECACHE_ASSETS = [
@@ -13,6 +13,7 @@ const PRECACHE_ASSETS = [
   '/index.html',
   '/style.css',
   '/manifest.webmanifest',
+  '/js/i18n.js',
   '/js/stations.js',
   '/js/player.js',
   '/js/app.js',
@@ -96,10 +97,11 @@ self.addEventListener('fetch', (event) => {
     req.headers.get('accept')?.includes('audio')
   );
 
-  // Excluir endpoints de analytics
+  // Excluir endpoints de analytics y funciones serverless de API (/api/*)
   const isAnalytics = url.pathname.includes('/_vercel/insights');
+  const isApiRoute = url.pathname.startsWith('/api/');
 
-  if (isAudioStream || isAnalytics || req.method !== 'GET') {
+  if (isAudioStream || isAnalytics || isApiRoute || req.method !== 'GET') {
     // Pasar directamente a la red sin intervenir
     event.respondWith(fetch(req));
     return;

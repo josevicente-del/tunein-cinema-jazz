@@ -1,15 +1,23 @@
 /**
  * @file js/app.js
- * @description Controlador principal de la interfaz de usuario para el clon de TuneIn Radio.
- * Incorpora registro de Service Worker PWA, instalación nativa en dispositivos,
- * y servicio dinámico de contadores de visitas totales y oyentes en línea.
+ * @description Controlador principal de la interfaz de usuario para TuneIn Cinema & Jazz PWA.
+ * Gestiona:
+ * - Proxy serverless de metadatos (/api/now-playing) con AbortController y ocultación de filas sin datos reales.
+ * - Reproductor estable con cancelación inmediata de cargas al cambiar de emisora.
+ * - Temporizador de apagado (Sleep Timer) independiente de cambios o reinicios de emisora.
+ * - Contador de tiempo real de escucha acumulada para mostrar donaciones PayPal/QR tras 10 minutos.
+ * - Internacionalización completa ES / EN con detección automática y persistencia en localStorage.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Helper seguro de traducción (conectado a js/i18n.js)
+  const tr = (key, params = {}) => (typeof window.t === 'function' ? window.t(key, params) : key);
+  const getLang = () => (window.i18n ? window.i18n.getLanguage() : 'es');
+
   // Inicialización del motor de audio
   const player = new AudioPlayerService();
 
-  // Gestión de favoritos en almacenamiento local
+  // Gestión de favoritos y filtros
   let favorites = JSON.parse(localStorage.getItem('tunein_favs') || '[]');
   let currentCategory = 'all';
   let searchQuery = '';
@@ -33,18 +41,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextBtn = document.getElementById('next-station-btn');
   const visualizerContainer = document.getElementById('audio-visualizer');
   const activeStationPill = document.getElementById('active-station-genre');
+  const catalogSubtitle = document.getElementById('catalog-subtitle');
 
-  // Elementos de contadores en vivo y PWA
+  // Elementos de contadores en vivo, PWA e idioma
   const onlineCounterEl = document.getElementById('online-counter');
   const totalCounterEl = document.getElementById('total-counter');
+  const onlineUnitEl = document.getElementById('online-unit');
+  const totalUnitEl = document.getElementById('total-unit');
   const installPwaBtn = document.getElementById('install-pwa-btn');
+  const langToggleBtn = document.getElementById('lang-toggle-btn');
 
-  // Elementos del Banner Now Playing (Canción, Carátula, Compositor, EPG y Buscador)
+  // Elementos del Banner Now Playing (sin texto de relleno cuando no hay datos reales)
   const nowPlayingBanner = document.getElementById('now-playing-banner');
   const npAlbumArt = document.getElementById('np-album-art');
   const npLiveTag = document.getElementById('np-live-tag');
   const npSongTitle = document.getElementById('np-song-title');
+  const npComposerWrap = document.getElementById('np-composer-wrap');
   const npComposerName = document.getElementById('np-composer-name');
+  const npAlbumWrap = document.getElementById('np-album-wrap');
   const npAlbumName = document.getElementById('np-album-name');
   const npStationSource = document.getElementById('np-station-source');
   const npBadgeText = document.getElementById('np-badge-text');
@@ -65,75 +79,167 @@ document.addEventListener('DOMContentLoaded', () => {
   const ahaStatusIndicator = document.getElementById('aha-status-indicator');
   const ahaStatusText = document.getElementById('aha-status-text');
 
+  // Buscador manual e historial
   const npSearchContainer = document.getElementById('np-search-container');
   const npSearchForm = document.getElementById('np-search-form');
   const npSearchInput = document.getElementById('np-search-input');
   const npSearchBtn = document.getElementById('np-search-btn');
   const npSearchResults = document.getElementById('np-search-results');
+  const npHistoryList = document.getElementById('np-history-list');
+  const npHistoryClearBtn = document.getElementById('np-history-clear-btn');
 
-  // Inicializar estado del volumen en el deslizador
+  // Inicializar volumen en el deslizador
   if (volumeSlider) {
     volumeSlider.value = player.audio.volume * 100;
   }
 
   /* ==========================================================================
+     UTILIDADES DE LIMPIEZA DE METADATOS (CERO PLACEHOLDERS)
+     ========================================================================== */
+
+  const GENERIC_PLACEHOLDERS = [
+    /^compositor\s+(en\s+emisión|varios|de\s+cine|de\s+banda\s+sonora)$/i,
+    /^banda\s+sonora(\s+original|\s*\/\s*álbum\s+oficial)?$/i,
+    /^bande\s+originale\s+du\s+film$/i,
+    /^unknown$/i,
+    /^desconocido$/i,
+    /^various(\s+artists)?$/i,
+    /^varios(\s+artistas)?$/i,
+    /^artista\s*\/\s*compositor$/i,
+    /^tema\s+identificado$/i
+  ];
+
+  /**
+   * Comprueba si un texto de metadato es un dato real y no un placeholder genérico.
+   * @param {string} val
+   * @returns {string} Cadena limpia o '' si es vacía/placeholder
+   */
+  function cleanRealMeta(val) {
+    if (typeof val !== 'string') return '';
+    const trimmed = val.trim();
+    if (!trimmed || trimmed.length < 2) return '';
+    if (GENERIC_PLACEHOLDERS.some((rx) => rx.test(trimmed))) return '';
+    return trimmed;
+  }
+
+  /**
+   * Muestra únicamente las filas de Compositor y Álbum que contengan datos reales.
+   * Si ninguno tiene datos reales, oculta por completo la fila #np-meta-row.
+   * @param {string} composer
+   * @param {string} album
+   */
+  function applyRealMetaRows(composer, album) {
+    const realComposer = cleanRealMeta(composer);
+    const realAlbum = cleanRealMeta(album);
+
+    if (npComposerWrap && npComposerName) {
+      if (realComposer) {
+        npComposerName.textContent = realComposer;
+        npComposerWrap.style.display = 'inline-flex';
+      } else {
+        npComposerName.textContent = '';
+        npComposerWrap.style.display = 'none';
+      }
+    }
+
+    if (npAlbumWrap && npAlbumName) {
+      if (realAlbum) {
+        npAlbumName.textContent = realAlbum;
+        npAlbumWrap.style.display = 'inline-flex';
+      } else {
+        npAlbumName.textContent = '';
+        npAlbumWrap.style.display = 'none';
+      }
+    }
+
+    if (npMetaRow) {
+      npMetaRow.style.display = realComposer || realAlbum ? 'flex' : 'none';
+    }
+  }
+
+  /**
+   * Formatea un número según el idioma activo.
+   * @param {number} num
+   * @returns {string}
+   */
+  function formatNumber(num) {
+    const locale = getLang() === 'en' ? 'en-US' : 'es-ES';
+    return new Intl.NumberFormat(locale).format(num);
+  }
+
+  /**
+   * Actualiza los textos de los filtros de categoría y subtítulo del catálogo según idioma.
+   */
+  function updateCategoryLabels() {
+    const total = STATIONS.length;
+    const soundtrackCount = STATIONS.filter((s) =>
+      s.categories ? s.categories.includes('soundtrack') : s.category === 'soundtrack'
+    ).length;
+    const jazzCount = STATIONS.filter((s) =>
+      s.categories ? s.categories.includes('jazz') : s.category === 'jazz'
+    ).length;
+    const spanishCount = STATIONS.filter((s) => !!s.isSpanish).length;
+
+    const filterAll = document.getElementById('filter-all');
+    const filterSoundtrack = document.getElementById('filter-soundtrack');
+    const filterJazz = document.getElementById('filter-jazz');
+    const filterSpanish = document.getElementById('filter-spanish');
+    const filterFavorites = document.getElementById('filter-favorites');
+
+    if (filterAll) filterAll.textContent = tr('filter.all', { count: total });
+    if (filterSoundtrack) filterSoundtrack.textContent = tr('filter.soundtrack', { count: soundtrackCount });
+    if (filterJazz) filterJazz.textContent = tr('filter.jazz', { count: jazzCount });
+    if (filterSpanish) filterSpanish.textContent = tr('filter.spanish', { count: spanishCount });
+    if (filterFavorites) filterFavorites.textContent = tr('filter.favorites');
+    if (catalogSubtitle) catalogSubtitle.textContent = tr('section.catalogSub', { count: total });
+  }
+
+  /* ==========================================================================
      SISTEMA DE CONTADORES REALES: VISITAS GLOBALES Y PRESENCIA EN LÍNEA
      ========================================================================== */
-  
-  const onlineUnitEl = document.getElementById('online-unit');
-  const totalUnitEl = document.getElementById('total-unit');
 
-  // Limpiar cualquier residuo de contadores simulados previos (> 1000 visitas antiguas hardcodeadas)
   const legacyStored = localStorage.getItem('tunein_total_visits');
   if (legacyStored && parseInt(legacyStored, 10) > 1000) {
     localStorage.removeItem('tunein_total_visits');
   }
 
-  /**
-   * Formatea números con separador de miles en formato estándar español.
-   * @param {number} num 
-   * @returns {string}
-   */
-  function formatNumber(num) {
-    return new Intl.NumberFormat('es-ES').format(num);
-  }
+  let lastKnownTotalVisits = parseInt(localStorage.getItem('tunein_total_visits') || '0', 10) || 0;
 
-  /**
-   * Actualiza el valor visual del contador con una microanimación de pulso.
-   * @param {HTMLElement} element 
-   * @param {string|number} value 
-   */
   function updateCounterWithPulse(element, value) {
     if (!element) return;
     element.textContent = value;
     element.classList.add('pulse-update');
-    setTimeout(() => {
-      element.classList.remove('pulse-update');
-    }, 400);
+    setTimeout(() => element.classList.remove('pulse-update'), 400);
   }
 
-  // --- SERVICIO DE VISITAS REALES GLOBALES CON PERSISTENCIA ---
+  function refreshVisitsUnitText() {
+    if (!totalUnitEl) return;
+    totalUnitEl.textContent = lastKnownTotalVisits === 1 ? tr('stats.totalOne') : tr('stats.totalMany');
+    if (totalCounterEl && lastKnownTotalVisits > 0) {
+      totalCounterEl.textContent = formatNumber(lastKnownTotalVisits);
+    }
+  }
+
   const API_VISITS_HIT = '/api/visits?action=hit';
   const API_VISITS_GET = '/api/visits';
   const FALLBACK_HIT = 'https://abacus.jasoncameron.dev/hit/tunein-cinema-jazz/visits';
   const FALLBACK_GET = 'https://abacus.jasoncameron.dev/get/tunein-cinema-jazz/visits';
 
   async function fetchRealVisits() {
-    // Si esta sesión de navegador ya contó la visita, consultar el total sin inflar innecesariamente
     const alreadyCountedInSession = sessionStorage.getItem('tunein_visit_hit_done');
     const targetUrl = alreadyCountedInSession ? API_VISITS_GET : API_VISITS_HIT;
 
-    // 1. Proveedor propio en Vercel Serverless
     try {
-      const response = await fetch(targetUrl, { method: 'GET', headers: { 'Accept': 'application/json' } });
+      const response = await fetch(targetUrl, { method: 'GET', headers: { Accept: 'application/json' } });
       if (response.ok) {
         const data = await response.json();
         const val = parseInt(data.value, 10);
         if (!isNaN(val) && val > 0) {
+          lastKnownTotalVisits = val;
           sessionStorage.setItem('tunein_visit_hit_done', 'true');
           localStorage.setItem('tunein_total_visits', val);
           updateCounterWithPulse(totalCounterEl, formatNumber(val));
-          if (totalUnitEl) totalUnitEl.textContent = val === 1 ? 'visita real' : 'visitas totales';
+          refreshVisitsUnitText();
           return;
         }
       }
@@ -141,7 +247,6 @@ document.addEventListener('DOMContentLoaded', () => {
       console.warn('[Stats] Fallo temporal en API propia de visitas:', err.message);
     }
 
-    // 2. Proveedor secundario de contingencia (Abacus)
     try {
       const fallbackUrl = alreadyCountedInSession ? FALLBACK_GET : FALLBACK_HIT;
       const response = await fetch(fallbackUrl, { method: 'GET' });
@@ -149,10 +254,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await response.json();
         const val = parseInt(data.value, 10);
         if (!isNaN(val) && val > 0) {
+          lastKnownTotalVisits = val;
           sessionStorage.setItem('tunein_visit_hit_done', 'true');
           localStorage.setItem('tunein_total_visits', val);
           updateCounterWithPulse(totalCounterEl, formatNumber(val));
-          if (totalUnitEl) totalUnitEl.textContent = val === 1 ? 'visita real' : 'visitas totales';
+          refreshVisitsUnitText();
           return;
         }
       }
@@ -160,53 +266,49 @@ document.addEventListener('DOMContentLoaded', () => {
       console.warn('[Stats] Error en proveedor secundario:', err.message);
     }
 
-    // 3. Fallback con caché local
-    const cached = parseInt(localStorage.getItem('tunein_total_visits') || '35', 10);
-    if (totalCounterEl) totalCounterEl.textContent = formatNumber(cached);
+    lastKnownTotalVisits = parseInt(localStorage.getItem('tunein_total_visits') || '35', 10);
+    refreshVisitsUnitText();
   }
 
-  // Ejecutar petición de conteo real
   fetchRealVisits();
 
   // --- SERVICIO DE PRESENCIA EN LÍNEA REAL ---
   const myTabId = 'tab_' + Math.random().toString(36).substring(2, 9);
   const activeTabs = new Map();
   activeTabs.set(myTabId, Date.now());
-
   let isActivelyListening = false;
 
   function updateOnlineUI() {
     const now = Date.now();
     for (const [id, lastSeen] of activeTabs.entries()) {
-      if (now - lastSeen > 6000) {
-        activeTabs.delete(id);
-      }
+      if (now - lastSeen > 6000) activeTabs.delete(id);
     }
 
     const onlineCount = Math.max(1, activeTabs.size);
-    if (onlineCounterEl) {
-      onlineCounterEl.textContent = onlineCount;
-    }
+    if (onlineCounterEl) onlineCounterEl.textContent = onlineCount;
     if (onlineUnitEl) {
       if (isActivelyListening) {
-        onlineUnitEl.textContent = onlineCount === 1 ? 'oyente activo (escuchando)' : `${onlineCount} oyentes activos`;
+        onlineUnitEl.textContent =
+          onlineCount === 1
+            ? tr('stats.onlineListenerOne')
+            : tr('stats.onlineListenerMany', { count: onlineCount });
       } else {
-        onlineUnitEl.textContent = onlineCount === 1 ? 'visitante conectado' : `${onlineCount} visitantes conectados`;
+        onlineUnitEl.textContent =
+          onlineCount === 1
+            ? tr('stats.onlineVisitorOne')
+            : tr('stats.onlineVisitorMany', { count: onlineCount });
       }
     }
   }
 
   if (typeof BroadcastChannel !== 'undefined') {
     const presenceChannel = new BroadcastChannel('tunein_presence_channel');
-    
-    // Enviar latido cada 2.5 segundos
     setInterval(() => {
       presenceChannel.postMessage({ type: 'HEARTBEAT', tabId: myTabId, timestamp: Date.now() });
       activeTabs.set(myTabId, Date.now());
       updateOnlineUI();
     }, 2500);
 
-    // Escuchar latidos de otras sesiones/pestañas
     presenceChannel.onmessage = (e) => {
       if (e.data && e.data.tabId) {
         activeTabs.set(e.data.tabId, Date.now());
@@ -219,54 +321,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  updateOnlineUI();
-
   /* ==========================================================================
      SOPORTE PROGRESSIVE WEB APP (PWA) Y SERVICE WORKER
      ========================================================================== */
 
-  // Registro del Service Worker para soporte offline y cache
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js')
-        .then((registration) => {
-          console.log('[PWA] Service Worker registrado exitosamente con ámbito:', registration.scope);
-        })
-        .catch((error) => {
-          console.warn('[PWA] Error en registro de Service Worker:', error);
-        });
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => console.log('[PWA] Service Worker registrado:', reg.scope))
+        .catch((err) => console.warn('[PWA] Error registrando Service Worker:', err));
     });
   }
 
-  // Gestión del banner nativo de instalación PWA
   let deferredPrompt = null;
-
   window.addEventListener('beforeinstallprompt', (e) => {
-    // Prevenir el diálogo nativo automático para gestionarlo con nuestro botón
     e.preventDefault();
     deferredPrompt = e;
-    if (installPwaBtn) {
-      installPwaBtn.style.display = 'inline-flex';
-    }
+    if (installPwaBtn) installPwaBtn.style.display = 'inline-flex';
   });
 
   if (installPwaBtn) {
     installPwaBtn.addEventListener('click', async () => {
       if (!deferredPrompt) return;
-      // Mostrar el prompt nativo del navegador (Chrome, Edge, Android)
       deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      console.log(`[PWA] Respuesta del usuario a la instalación: ${outcome}`);
+      await deferredPrompt.userChoice;
       deferredPrompt = null;
       installPwaBtn.style.display = 'none';
     });
   }
 
   window.addEventListener('appinstalled', () => {
-    console.log('[PWA] La aplicación TuneIn Cinema & Jazz fue instalada correctamente.');
-    if (installPwaBtn) {
-      installPwaBtn.style.display = 'none';
-    }
+    if (installPwaBtn) installPwaBtn.style.display = 'none';
   });
 
   /* ==========================================================================
@@ -275,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function toggleFavorite(stationId) {
     if (favorites.includes(stationId)) {
-      favorites = favorites.filter(id => id !== stationId);
+      favorites = favorites.filter((id) => id !== stationId);
     } else {
       favorites.push(stationId);
     }
@@ -283,42 +369,53 @@ document.addEventListener('DOMContentLoaded', () => {
     renderStations();
   }
 
+  function getLocalizedKlaraSchedule() {
+    if (typeof getRadioKlaraScheduleState !== 'function') return null;
+    const base = getRadioKlaraScheduleState();
+    return {
+      isSoundtrack: base.isSoundtrack,
+      currentGenre: base.isSoundtrack ? tr('klara.genreBso') : tr('klara.genreJazz'),
+      badgeText: base.isSoundtrack ? tr('klara.liveBso') : tr('klara.liveJazz'),
+      scheduleText: tr('klara.schedule')
+    };
+  }
+
   function createStationCardHtml(station, isCompact = false) {
     const isPlaying = player.currentStation && player.currentStation.id === station.id && player.state === 'PLAYING';
     const isBuffering = player.currentStation && player.currentStation.id === station.id && player.state === 'BUFFERING';
     const isFav = favorites.includes(station.id);
 
-    // Evaluación horaria en tiempo real para Radio Klara (Jueves 22-24h, Domingos 22-24h, Martes 02-04h BSO / resto Jazz)
     let klaraScheduleHtml = '';
     let displayGenre = station.genre;
-    if (station.id === 'radio-klara' && typeof getRadioKlaraScheduleState === 'function') {
-      const scheduleState = getRadioKlaraScheduleState();
-      displayGenre = scheduleState.currentGenre;
-      klaraScheduleHtml = `
-        <div class="klara-schedule-badge ${scheduleState.isSoundtrack ? 'is-live-bso' : 'is-scheduled'}" title="${scheduleState.scheduleText}">
-          ${scheduleState.isSoundtrack ? '<span class="live-bso-dot"></span>' : '🕒'}
-          <span>${scheduleState.badgeText}</span>
-        </div>
-      `;
+    if (station.id === 'radio-klara') {
+      const scheduleState = getLocalizedKlaraSchedule();
+      if (scheduleState) {
+        displayGenre = scheduleState.currentGenre;
+        klaraScheduleHtml = `
+          <div class="klara-schedule-badge ${scheduleState.isSoundtrack ? 'is-live-bso' : 'is-scheduled'}" title="${scheduleState.scheduleText}">
+            ${scheduleState.isSoundtrack ? '<span class="live-bso-dot"></span>' : '🕒'}
+            <span>${scheduleState.badgeText}</span>
+          </div>
+        `;
+      }
     }
 
-    // Insignia especial para 0N Movies on Radio (líder 24/7 BSO)
     const is0NMovies = station.id === 'movies-on-radio';
 
     return `
       <article class="station-card ${isPlaying ? 'is-playing' : ''} ${isBuffering ? 'is-buffering' : ''}" data-id="${station.id}">
         <div class="station-card-media">
-          <img src="${station.logo}" alt="Logo de ${station.name}" class="station-logo" loading="lazy" />
+          <img src="${station.logo}" alt="${station.name}" class="station-logo" loading="lazy" />
           <div class="station-overlay">
-            <button class="play-overlay-btn" aria-label="Reproducir ${station.name}" data-action="play" data-id="${station.id}">
+            <button class="play-overlay-btn" aria-label="${tr('card.playAria', { name: station.name })}" data-action="play" data-id="${station.id}">
               ${isBuffering ? '<span class="mini-spinner"></span>' : isPlaying ? '❚❚' : '▶'}
             </button>
           </div>
-          <button class="fav-btn ${isFav ? 'active' : ''}" aria-label="Favorito" data-action="fav" data-id="${station.id}">
+          <button class="fav-btn ${isFav ? 'active' : ''}" aria-label="${tr('card.favAria')}" data-action="fav" data-id="${station.id}">
             ★
           </button>
-          ${is0NMovies ? '<span class="soundtrack-lead-badge">★ 24/7 BSO CINE</span>' : ''}
-          ${station.isSpanish ? '<span class="spain-badge">España</span>' : ''}
+          ${is0NMovies ? '<span class="soundtrack-lead-badge">★ 24/7 BSO</span>' : ''}
+          ${station.isSpanish ? `<span class="spain-badge">${tr('card.spain')}</span>` : ''}
         </div>
         <div class="station-card-info">
           <div class="station-card-header">
@@ -329,8 +426,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <p class="station-genre-tag">${displayGenre}</p>
           ${klaraScheduleHtml}
           ${station.isAnalog ? `
-            <button class="card-identify-btn" data-action="identify" data-id="${station.id}" title="Abrir identificador para esta emisora">
-              🔍 Identificar qué suena
+            <button class="card-identify-btn" data-action="identify" data-id="${station.id}" title="${tr('card.identifyTitle')}">
+              ${tr('card.identifyBtn')}
             </button>
           ` : ''}
           ${!isCompact ? `<p class="station-desc">${station.description}</p>` : ''}
@@ -340,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getFilteredStations() {
-    return STATIONS.filter(st => {
+    return STATIONS.filter((st) => {
       let matchesCat = true;
       if (currentCategory === 'jazz') {
         matchesCat = st.categories ? st.categories.includes('jazz') : st.category === 'jazz';
@@ -355,14 +452,13 @@ document.addEventListener('DOMContentLoaded', () => {
       let matchesSearch = true;
       if (searchQuery.trim() !== '') {
         const q = searchQuery.toLowerCase();
-        matchesSearch = (
+        matchesSearch =
           st.name.toLowerCase().includes(q) ||
           st.genre.toLowerCase().includes(q) ||
           st.dial.toLowerCase().includes(q) ||
           st.city.toLowerCase().includes(q) ||
           (st.country && st.country.toLowerCase().includes(q)) ||
-          st.description.toLowerCase().includes(q)
-        );
+          st.description.toLowerCase().includes(q);
       }
 
       return matchesCat && matchesSearch;
@@ -371,8 +467,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderStations() {
     if (featuredRow) {
-      const featuredList = STATIONS.filter(s => s.isFeatured);
-      featuredRow.innerHTML = featuredList.map(s => createStationCardHtml(s, true)).join('');
+      const featuredList = STATIONS.filter((s) => s.isFeatured);
+      featuredRow.innerHTML = featuredList.map((s) => createStationCardHtml(s, true)).join('');
     }
 
     if (stationsGrid) {
@@ -381,43 +477,42 @@ document.addEventListener('DOMContentLoaded', () => {
         stationsGrid.innerHTML = `
           <div class="empty-state">
             <p class="empty-icon">📻</p>
-            <h3>No se encontraron emisoras</h3>
-            <p>Prueba a buscar otro término o selecciona una categoría diferente.</p>
+            <h3>${tr('card.emptyTitle')}</h3>
+            <p>${tr('card.emptyDesc')}</p>
           </div>
         `;
       } else if (currentCategory === 'all' && searchQuery.trim() === '') {
-        // Modo catálogo completo: ordenado de manera impecable por grupos temáticos
         let groupsHtml = '';
         if (typeof STATION_GROUPS !== 'undefined') {
-          STATION_GROUPS.forEach(grp => {
-            const grpStations = STATIONS.filter(s => s.group === grp.id);
+          STATION_GROUPS.forEach((grp) => {
+            const grpStations = STATIONS.filter((s) => s.group === grp.id);
             if (grpStations.length > 0) {
+              const titleKey = grp.id === 'soundtrack' ? 'group.soundtrackTitle' : 'group.jazzTitle';
+              const subKey = grp.id === 'soundtrack' ? 'group.soundtrackSub' : 'group.jazzSub';
               groupsHtml += `
                 <div class="group-section-wrapper" id="group-${grp.id}">
                   <div class="group-header">
                     <div class="group-title-wrap">
-                      <h3 class="group-title">${grp.title}</h3>
-                      <p class="group-subtitle">${grp.subtitle}</p>
+                      <h3 class="group-title">${tr(titleKey)}</h3>
+                      <p class="group-subtitle">${tr(subKey)}</p>
                     </div>
-                    <span class="group-counter-pill">${grpStations.length} emisoras</span>
+                    <span class="group-counter-pill">${tr('group.stationsCount', { count: grpStations.length })}</span>
                   </div>
                   <div class="group-grid">
-                    ${grpStations.map(s => createStationCardHtml(s, false)).join('')}
+                    ${grpStations.map((s) => createStationCardHtml(s, false)).join('')}
                   </div>
                 </div>
               `;
             }
           });
         }
-        stationsGrid.innerHTML = groupsHtml || `
-          <div class="filtered-results-grid">
-            ${filtered.map(s => createStationCardHtml(s, false)).join('')}
-          </div>
-        `;
+        stationsGrid.innerHTML =
+          groupsHtml ||
+          `<div class="filtered-results-grid">${filtered.map((s) => createStationCardHtml(s, false)).join('')}</div>`;
       } else {
         stationsGrid.innerHTML = `
           <div class="filtered-results-grid">
-            ${filtered.map(s => createStationCardHtml(s, false)).join('')}
+            ${filtered.map((s) => createStationCardHtml(s, false)).join('')}
           </div>
         `;
       }
@@ -431,27 +526,29 @@ document.addEventListener('DOMContentLoaded', () => {
     let dialText = `${station.dial} · ${station.country}`;
     let genreText = station.genre;
 
-    if (station.id === 'radio-klara' && typeof getRadioKlaraScheduleState === 'function') {
-      const schedule = getRadioKlaraScheduleState();
-      dialText = `${station.dial} · ${schedule.scheduleText}`;
-      genreText = schedule.currentGenre;
+    if (station.id === 'radio-klara') {
+      const schedule = getLocalizedKlaraSchedule();
+      if (schedule) {
+        dialText = `${station.dial} · ${schedule.scheduleText}`;
+        genreText = schedule.currentGenre;
+      }
     }
 
     currentStationDial.textContent = dialText;
     currentStationLogo.src = station.logo;
-    currentStationLogo.alt = `Logo de ${station.name}`;
-    activeStationPill.textContent = genreText;
+    currentStationLogo.alt = station.name;
+    if (activeStationPill) activeStationPill.textContent = genreText;
 
-    // Actualizar inmediatamente la carátula y el título del banner superior al sintonizar la emisora
-    if (npAlbumArt) {
+    if (npAlbumArt && (!player.state || player.state !== 'PLAYING')) {
       npAlbumArt.src = station.logo;
-      npAlbumArt.alt = `Logo oficial de ${station.name}`;
+      npAlbumArt.alt = station.name;
     }
     if (npStationSource) {
       npStationSource.textContent = `${station.name} (${station.dial})`;
     }
     if (npSongTitle && (!player.state || player.state !== 'PLAYING')) {
-      npSongTitle.textContent = `${station.name} · ${station.genre}`;
+      npSongTitle.textContent = `${station.name} · ${genreText}`;
+      applyRealMetaRows('', '');
     }
 
     if ('mediaSession' in navigator) {
@@ -467,25 +564,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function refreshPlayerStatusBadge() {
+    if (!liveBadge) return;
+    const state = player.state;
+    if (state === 'PLAYING') {
+      liveBadge.textContent = tr('player.live');
+      liveBadge.className = 'status-badge is-live';
+    } else if (state === 'BUFFERING') {
+      liveBadge.textContent = tr('player.buffering');
+      liveBadge.className = 'status-badge is-buffering';
+    } else if (state === 'ERROR') {
+      liveBadge.textContent = tr('player.error');
+      liveBadge.className = 'status-badge is-error';
+    } else {
+      liveBadge.textContent = tr('player.paused');
+      liveBadge.className = 'status-badge is-paused';
+    }
+  }
+
   /* ==========================================================================
-     SISTEMA DE METADATOS EN TIEMPO REAL: BANNER DINÁMICO NOW PLAYING
-     Canción que está sonando, carátula del disco en alta definición y compositor
+     SISTEMA DE METADATOS EN TIEMPO REAL VÍA PROXY (/api/now-playing)
+     Cancela peticiones al cambiar de emisora y oculta filas sin datos reales
      ========================================================================== */
 
   let metadataPollTimer = null;
   let autoAcousticTimer = null;
   let autoAcousticRescanTimer = null;
-  let currentActiveTrackKey = '';
+  let metadataAbortController = null;
   const itunesMetadataCache = new Map();
 
   /**
-   * Consulta el servicio gratuito de Apple iTunes Search API para enriquecer
-   * canciones con su carátula oficial en alta resolución (600x600 px),
-   * nombre del compositor y título del álbum cinematográfico.
-   * @param {string} query Término de búsqueda (ej. "Hans Zimmer Inception Time")
-   * @returns {Promise<{ song: string, artist: string, album: string, artwork: string } | null>}
+   * Consulta Apple iTunes Search API para enriquecer con carátula HD y metadatos reales.
+   * @param {string} query
+   * @param {AbortSignal|null} signal
    */
-  async function fetchItunesEnrichment(query) {
+  async function fetchItunesEnrichment(query, signal = null) {
     if (!query || query.trim().length < 3) return null;
     const cleanQuery = query.trim();
     if (itunesMetadataCache.has(cleanQuery)) {
@@ -494,255 +607,133 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       const url = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanQuery)}&entity=song&limit=1`;
-      const response = await fetch(url);
+      const response = await fetch(url, signal ? { signal } : undefined);
       if (!response.ok) return null;
       const data = await response.json();
       if (data.resultCount > 0 && data.results && data.results[0]) {
         const item = data.results[0];
-        let hdCover = item.artworkUrl100 || null;
+        let hdCover = item.artworkUrl100 || '';
         if (hdCover) {
-          // Obtener la imagen en máxima definición (600x600 px)
           hdCover = hdCover.replace('100x100bb', '600x600bb');
         }
         const enriched = {
-          song: item.trackName,
-          artist: item.artistName,
-          album: item.collectionName,
+          song: cleanRealMeta(item.trackName),
+          artist: cleanRealMeta(item.artistName),
+          album: cleanRealMeta(item.collectionName),
           artwork: hdCover
         };
         itunesMetadataCache.set(cleanQuery, enriched);
         return enriched;
       }
     } catch (err) {
-      console.warn('[iTunes API] Error en enriquecimiento de metadatos:', err);
+      if (err && err.name !== 'AbortError') {
+        console.warn('[iTunes API] Error en enriquecimiento:', err.message);
+      }
     }
     return null;
   }
 
   /**
-   * Divide y normaliza las cadenas brutas emitidas por servidores Icecast / Shoutcast.
-   * Ejemplos habituales:
-   * "Hans Zimmer - Time - Inception" -> { artist: "Hans Zimmer", song: "Time", album: "Inception" }
-   * "Ennio Morricone - The Mission"  -> { artist: "Ennio Morricone", song: "The Mission", album: "Banda Sonora Original" }
-   * @param {string} rawString
-   * @returns {{ artist: string, song: string, album: string }}
-   */
-  function parseIcecastTrackString(rawString) {
-    if (!rawString) return { artist: 'Compositor Varios', song: 'Sintonía de Cine', album: 'Banda Sonora Original' };
-    const cleaned = rawString.trim();
-
-    // Separación por guiones delimitadores estándar
-    const parts = cleaned.split(/\s*-\s*/);
-    if (parts.length >= 3) {
-      return {
-        artist: parts[0].trim(),
-        song: parts[1].trim(),
-        album: parts.slice(2).join(' - ').trim()
-      };
-    } else if (parts.length === 2) {
-      return {
-        artist: parts[0].trim(),
-        song: parts[1].trim(),
-        album: 'Banda Sonora Original'
-      };
-    } else {
-      return {
-        artist: 'Compositor Varios',
-        song: cleaned,
-        album: 'Banda Sonora Original'
-      };
-    }
-  }
-
-  /**
-   * Obtiene los metadatos de la pista en emisión directa desde las APIs en vivo de cada emisora.
-   * @param {Object} station Objeto de la emisora
+   * Obtiene los metadatos en vivo a través del proxy serverless /api/now-playing
+   * evitando por completo los bloqueos CORS del navegador.
+   * @param {Object} station
+   * @param {AbortSignal|null} signal
    * @returns {Promise<{ song: string, composer: string, album: string, artwork: string } | null>}
    */
-  async function fetchStationMetadata(station) {
+  async function fetchStationMetadata(station, signal = null) {
     if (!station || !station.nowPlayingApi) return null;
 
     try {
-      // 1. StreamingSoundtracks.com (Red 24seven.FM)
-      if (station.metadataType === 'sst') {
-        const res = await fetch(station.nowPlayingApi, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (data && data.track) {
-          const song = data.track.title || 'Música de Película, Serie o Videojuego';
-          const composer = data.track.artist || 'Compositor de Banda Sonora';
-          const album = data.track.album || 'Banda Sonora Original';
-          let artwork = data.artwork_url || '';
+      const proxyUrl = `/api/now-playing?url=${encodeURIComponent(station.nowPlayingApi)}&type=${encodeURIComponent(station.metadataType || 'icecast')}`;
+      const res = await fetch(proxyUrl, {
+        cache: 'no-store',
+        signal: signal || undefined
+      });
+      if (!res.ok) return null;
 
-          // Si la carátula viene vacía o no es válida, enriquecer vía iTunes
-          if (!artwork || artwork.includes('default') || artwork.includes('generic')) {
-            const itunesData = await fetchItunesEnrichment(`${composer} ${album || song}`);
-            if (itunesData && itunesData.artwork) {
-              artwork = itunesData.artwork;
-            }
-          }
+      const data = await res.json();
+      if (!data || !data.hasRealMetadata || !data.song) {
+        return null;
+      }
 
-          return { song, composer, album, artwork: artwork || station.logo };
+      let song = cleanRealMeta(data.song);
+      let composer = cleanRealMeta(data.composer);
+      let album = cleanRealMeta(data.album);
+      let artwork = data.artwork || '';
+
+      if (!song) return null;
+
+      // Enriquecer carátula HD o álbum real vía iTunes solo si faltan
+      if (!artwork || !album) {
+        const searchTerms = composer ? `${composer} ${song}` : song;
+        const itunesData = await fetchItunesEnrichment(searchTerms, signal);
+        if (itunesData) {
+          if (!artwork && itunesData.artwork) artwork = itunesData.artwork;
+          if (!album && itunesData.album) album = itunesData.album;
+          if (!composer && itunesData.artist) composer = itunesData.artist;
         }
       }
 
-      // 2. CINEMUSIC Radio Francia (RadioKing API)
-      if (station.metadataType === 'radioking') {
-        const res = await fetch(station.nowPlayingApi, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (data) {
-          const song = data.title || 'Musique de Film';
-          const composer = data.artist || 'Grandes Compositores de Cine';
-          const album = data.album || 'Bande Originale du Film';
-          let artwork = data.cover || '';
-
-          if (!artwork || data.default_cover) {
-            const itunesData = await fetchItunesEnrichment(`${composer} ${album || song}`);
-            if (itunesData && itunesData.artwork) {
-              artwork = itunesData.artwork;
-            }
-          }
-
-          return { song, composer, album, artwork: artwork || station.logo };
-        }
-      }
-
-      // 3. 0N Movies on Radio (Icecast Status JSON)
-      if (station.metadataType === 'icecast_0n') {
-        const res = await fetch(station.nowPlayingApi, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (data && data.icestats && data.icestats.source) {
-          const sources = Array.isArray(data.icestats.source) ? data.icestats.source : [data.icestats.source];
-          const movieSource = sources.find(s => s.listenurl && (s.listenurl.includes('0n-movies') || s.listenurl.includes('movies'))) || sources[0];
-
-          if (movieSource && movieSource.title) {
-            const parsed = parseIcecastTrackString(movieSource.title);
-            let song = parsed.song;
-            let composer = parsed.artist;
-            let album = parsed.album;
-            let artwork = '';
-
-            const itunesData = await fetchItunesEnrichment(`${composer} ${song}`);
-            if (itunesData) {
-              if (itunesData.artwork) artwork = itunesData.artwork;
-              if (itunesData.album) album = itunesData.album;
-              if (itunesData.artist) composer = itunesData.artist;
-            }
-
-            return { song, composer, album, artwork: artwork || station.logo };
-          }
-        }
-      }
-
-      // 4. Cinemix Radio (Torontocast Icecast)
-      if (station.metadataType === 'icecast_cinemix') {
-        const res = await fetch(station.nowPlayingApi, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (data && data.icestats && data.icestats.source) {
-          const src = Array.isArray(data.icestats.source) ? data.icestats.source[0] : data.icestats.source;
-          const raw = src.title || src.yp_currently_playing || '';
-          if (raw) {
-            const parsed = parseIcecastTrackString(raw);
-            let song = parsed.song;
-            let composer = parsed.artist;
-            let album = parsed.album;
-            let artwork = '';
-
-            const itunesData = await fetchItunesEnrichment(`${composer} ${song}`);
-            if (itunesData) {
-              if (itunesData.artwork) artwork = itunesData.artwork;
-              if (itunesData.album) album = itunesData.album;
-              if (itunesData.artist) composer = itunesData.artist;
-            }
-
-            return { song, composer, album, artwork: artwork || station.logo };
-          }
-        }
-      }
-
-      // 5. AzuraCast (Cinema Radio Madrid)
-      if (station.metadataType === 'azuracast') {
-        const res = await fetch(station.nowPlayingApi, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (data && data.now_playing && data.now_playing.song) {
-          const songInfo = data.now_playing.song;
-          let song = songInfo.title || songInfo.text || 'Banda Sonora en Emisión';
-          let composer = songInfo.artist || 'Compositor de Cine';
-          let album = songInfo.album || 'Banda Sonora Original';
-          let artwork = songInfo.art || '';
-
-          // Si el artwork es el genérico o viene vacío, enriquecer con iTunes
-          if (!artwork || artwork.includes('default') || artwork.includes('generic')) {
-            const itunesData = await fetchItunesEnrichment(`${composer} ${song}`);
-            if (itunesData && itunesData.artwork) {
-              artwork = itunesData.artwork;
-            }
-          }
-
-          return { song, composer, album, artwork: artwork || station.logo };
-        }
-      }
+      return {
+        song,
+        composer,
+        album,
+        artwork: artwork || station.logo
+      };
     } catch (error) {
-      console.warn(`[Now Playing] Error consultando metadatos para ${station.name}:`, error);
+      if (error && error.name !== 'AbortError') {
+        console.warn(`[Now Playing Proxy] Error consultando metadatos para ${station.name}:`, error.message);
+      }
+      return null;
     }
-    return null;
   }
 
   /**
-   * Actualiza el banner para emisoras con metadatos digitales automáticos.
-   * @param {Object} meta Metadatos { song, composer, album, artwork }
-   * @param {Object} station Emisora sintonizada
+   * Actualiza el banner con metadatos reales de la canción en emisión.
+   * Oculta automáticamente Compositor y/o Álbum si no son datos reales.
+   * @param {Object} meta
+   * @param {Object} station
    */
   function displayNowPlayingMetadata(meta, station) {
     if (!nowPlayingBanner) return;
-
-    if (!meta) {
-      nowPlayingBanner.style.display = 'none';
+    if (!meta || !cleanRealMeta(meta.song)) {
+      applyRealMetaRows('', '');
       return;
     }
 
-    const trackKey = `${station.id}-${meta.composer}-${meta.song}`;
-    currentActiveTrackKey = trackKey;
-
-    // Mostrar banner y configurar elementos
     nowPlayingBanner.style.display = 'block';
 
-    if (npSongTitle) npSongTitle.textContent = meta.song;
-    if (npComposerName) npComposerName.textContent = meta.composer;
-    if (npAlbumName) npAlbumName.textContent = meta.album || 'Banda Sonora Original';
-    if (npStationSource) npStationSource.textContent = station.name;
-    if (npBadgeText) npBadgeText.textContent = 'SONANDO AHORA';
-    if (npLiveTag) npLiveTag.textContent = 'EN VIVO';
+    const song = cleanRealMeta(meta.song);
+    const composer = cleanRealMeta(meta.composer);
+    const album = cleanRealMeta(meta.album);
 
-    // Adaptar visibilidad entre bloques digital y analógico
-    if (npMetaRow) npMetaRow.style.display = 'flex';
+    if (npSongTitle) npSongTitle.textContent = song;
+    if (npStationSource) npStationSource.textContent = station.name;
+    if (npBadgeText) npBadgeText.textContent = tr('np.badgeLive');
+    if (npLiveTag) npLiveTag.textContent = tr('player.live');
+
+    // Mostrar solo filas reales (ocultar las que no devuelvan datos reales)
+    applyRealMetaRows(composer, album);
     if (npEpgDetails) npEpgDetails.style.display = 'none';
-    // El buscador interactivo siempre permanece disponible para el usuario
     if (npSearchContainer) npSearchContainer.style.display = 'flex';
 
     if (npAlbumArt) {
       npAlbumArt.src = meta.artwork || station.logo;
-      npAlbumArt.alt = `Carátula de ${meta.song} (${meta.composer})`;
+      npAlbumArt.alt = composer ? `${song} - ${composer}` : song;
       npAlbumArt.onerror = () => {
         npAlbumArt.src = station.logo;
       };
     }
 
-    // Sincronizar en tiempo real el dial del reproductor inferior
     if (currentStationDial) {
-      currentStationDial.textContent = `${meta.composer} · ${meta.song}`;
+      currentStationDial.textContent = composer ? `${composer} · ${song}` : song;
     }
 
-    // Actualizar MediaSession del navegador para pantalla de bloqueo y controles del sistema
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: meta.song,
-        artist: `${meta.composer} · ${station.name}`,
-        album: meta.album || station.genre,
+        title: song,
+        artist: composer ? `${composer} · ${station.name}` : station.name,
+        album: album || station.name,
         artwork: [
           { src: meta.artwork || station.logo, sizes: '512x512', type: 'image/jpeg' },
           { src: station.logo, sizes: '320x180', type: 'image/svg+xml' }
@@ -752,10 +743,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /**
-   * Actualiza el banner para emisoras de señal analógica (Radio 3, Radio Clásica, Radio 5 y Radio Klara)
-   * mostrando el programa en antena, presentador, horario de España y activando el buscador interactivo.
-   * @param {Object} epg Ficha de programación de la emisora
-   * @param {Object} station Emisora sintonizada
+   * Muestra la ficha EPG para emisoras analógicas (ocultando filas de compositor/álbum).
    */
   function displayAnalogEpgSchedule(epg, station) {
     if (!nowPlayingBanner || !epg) return;
@@ -764,27 +752,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (npSongTitle) npSongTitle.textContent = epg.title;
     if (npStationSource) npStationSource.textContent = `${station.name} (${station.dial})`;
-    if (npBadgeText) npBadgeText.textContent = '🔴 EN ANTENA AHORA';
+    if (npBadgeText) npBadgeText.textContent = tr('np.badgeOnAir');
     if (npLiveTag) npLiveTag.textContent = 'FM DIRECT';
 
-    // Mostrar bloque de programación EPG y buscador interactivo permanente
-    if (npMetaRow) npMetaRow.style.display = 'none';
+    // Ocultar por completo compositor y álbum cuando solo hay EPG
+    applyRealMetaRows('', '');
     if (npEpgDetails) npEpgDetails.style.display = 'flex';
     if (npSearchContainer) npSearchContainer.style.display = 'flex';
     if (ahaShazamBox) ahaShazamBox.style.display = 'block';
 
     if (npEpgPresenter) npEpgPresenter.textContent = `🎙️ ${epg.presenter}`;
-    if (npEpgTimeslot) npEpgTimeslot.textContent = `🕒 ${epg.timeSlot} (Hora de España)`;
+    if (npEpgTimeslot) npEpgTimeslot.textContent = `🕒 ${epg.timeSlot} (${tr('np.epgSpainTime')})`;
     if (npEpgGenre) npEpgGenre.textContent = epg.genre;
     if (npEpgDesc) npEpgDesc.textContent = epg.description;
 
-    // Etiqueta indicadora del origen de datos (Web Oficial vs EPG horaria)
     if (npEpgSourceTag) {
       if (epg.source === 'web') {
-        npEpgSourceTag.textContent = epg.sourceLabel || '🌐 Web Oficial de la Emisora';
+        npEpgSourceTag.textContent = epg.sourceLabel || tr('np.epgWebSource');
         npEpgSourceTag.className = 'np-epg-source-tag source-web';
       } else {
-        npEpgSourceTag.textContent = epg.sourceLabel || '🕒 Programación EPG Oficial en Antena';
+        npEpgSourceTag.textContent = epg.sourceLabel || tr('np.epgOfficialSource');
         npEpgSourceTag.className = 'np-epg-source-tag source-epg';
       }
     }
@@ -796,15 +783,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (npAlbumArt) {
       npAlbumArt.src = station.logo;
-      npAlbumArt.alt = `Logo oficial de ${station.name}`;
+      npAlbumArt.alt = station.name;
     }
 
-    // Sincronizar en el dial del reproductor inferior
     if (currentStationDial) {
       currentStationDial.textContent = `${station.name} · ${epg.title} (${epg.timeSlot})`;
     }
 
-    // Sincronizar controles nativos del sistema
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: epg.title,
@@ -819,90 +804,74 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /**
-   * Ejecuta el reconocimiento acústico (AHA Music / Shazam) de forma 100% AUTOMÁTICA
-   * cuando una emisora no dispone de metadatos digitales o emite en señal analógica (Radio 3, Klara, etc.).
-   * No requiere ninguna acción ni interacción por parte del usuario.
-   * @param {Object} station Emisora sintonizada
+   * Reconocimiento acústico automático vía stream (NUNCA activa el micrófono).
    */
   async function triggerAutoAcousticScan(station) {
     if (!station || !player || player.state !== 'PLAYING') return;
     if (!player.currentStation || player.currentStation.id !== station.id) return;
     if (typeof ahaShazamIdentifier === 'undefined' || ahaShazamIdentifier.isRecording) return;
 
-    // Indicador visual de escaneo automático sin interrumpir al usuario
     if (ahaStatusIndicator) {
       ahaStatusIndicator.style.display = 'flex';
-      if (ahaStatusText) {
-        ahaStatusText.textContent = '⚡ Reconociendo música automáticamente en emisión...';
-      }
+      if (ahaStatusText) ahaStatusText.textContent = tr('aha.statusAutoStart');
     }
     if (ahaListenBtn) {
       ahaListenBtn.classList.add('is-listening');
-      if (ahaBtnText) ahaBtnText.textContent = '⚡ Auto-Identificando...';
+      if (ahaBtnText) ahaBtnText.textContent = tr('aha.btnAutoIdentifying');
     }
 
     try {
-      const currentEpg = (typeof analogEpgService !== 'undefined') ? analogEpgService.getScheduleForStation(station.id) : null;
-      const context = {
-        station,
-        title: currentEpg ? currentEpg.title : '',
-        query: currentEpg ? `${station.name} ${currentEpg.title}` : station.name
-      };
-
       const result = await ahaShazamIdentifier.identifyPlayingMusic({
         isAutomatic: true,
         station,
-        audioElement: player.audio,
-        context,
         onProgress: (progress) => {
           const { state, message, progress: secs } = progress;
           if (ahaStatusText) ahaStatusText.textContent = message;
           if (state === 'LISTENING' && ahaBtnText) {
-            ahaBtnText.textContent = `Auto-Escuchando (${secs}s)...`;
+            ahaBtnText.textContent = tr('aha.btnAutoListening', { secs });
           } else if (state === 'ANALYZING' && ahaBtnText) {
-            ahaBtnText.textContent = '🧠 Analizando huella...';
+            ahaBtnText.textContent = tr('aha.btnAnalyzing');
           }
         }
       });
 
       if (ahaListenBtn) {
         ahaListenBtn.classList.remove('is-listening');
-        if (ahaBtnText) ahaBtnText.textContent = '⚡ Escuchar e Identificar Ahora';
+        if (ahaBtnText) ahaBtnText.textContent = tr('aha.btnIdle');
       }
 
-      // Si la emisora sigue siendo la misma y continúa reproduciéndose
-      if (result && player.currentStation && player.currentStation.id === station.id) {
-        // Enriquecer con carátula en alta resolución si es necesario
+      if (result && result.song && player.currentStation && player.currentStation.id === station.id) {
         let finalArtwork = result.artwork;
-        if (!finalArtwork || finalArtwork.includes('default')) {
-          const enrichment = await fetchItunesEnrichment(`${result.composer} ${result.song}`);
-          if (enrichment && enrichment.artwork) finalArtwork = enrichment.artwork;
+        let finalAlbum = cleanRealMeta(result.album);
+        const finalComposer = cleanRealMeta(result.composer);
+
+        if (!finalArtwork || finalArtwork.includes('default') || !finalAlbum) {
+          const enrichment = await fetchItunesEnrichment(`${finalComposer} ${result.song}`);
+          if (enrichment) {
+            if (!finalArtwork && enrichment.artwork) finalArtwork = enrichment.artwork;
+            if (!finalAlbum && enrichment.album) finalAlbum = enrichment.album;
+          }
         }
 
-        // Actualizar el banner Now Playing con la información identificada
         if (npSongTitle) npSongTitle.textContent = result.song;
-        if (npComposerName) npComposerName.textContent = result.composer;
-        if (npAlbumName) npAlbumName.textContent = result.album || 'Banda Sonora / Álbum Oficial';
-        if (npBadgeText) npBadgeText.textContent = '⚡ IDENTIFICADO AUTOMÁTICAMENTE';
-        if (npMetaRow) npMetaRow.style.display = 'flex';
+        if (npBadgeText) npBadgeText.textContent = tr('np.badgeAutoIdentified');
+        applyRealMetaRows(finalComposer, finalAlbum);
         if (npEpgDetails) npEpgDetails.style.display = 'none';
 
         if (npAlbumArt) {
           npAlbumArt.src = finalArtwork || station.logo;
-          npAlbumArt.alt = `Carátula oficial de ${result.song} - ${result.composer}`;
+          npAlbumArt.alt = finalComposer ? `${result.song} - ${finalComposer}` : result.song;
         }
 
-        // Sincronizar en tiempo real el dial del reproductor inferior
         if (currentStationDial) {
-          currentStationDial.textContent = `${result.composer} · ${result.song}`;
+          currentStationDial.textContent = finalComposer ? `${finalComposer} · ${result.song}` : result.song;
         }
 
-        // Sincronizar MediaSession nativo del sistema operativo
         if ('mediaSession' in navigator) {
           navigator.mediaSession.metadata = new MediaMetadata({
             title: result.song,
-            artist: `${result.composer} · ${station.name}`,
-            album: result.album,
+            artist: finalComposer ? `${finalComposer} · ${station.name}` : station.name,
+            album: finalAlbum || station.name,
             artwork: [
               { src: finalArtwork || station.logo, sizes: '512x512', type: 'image/jpeg' },
               { src: station.logo, sizes: '320x180', type: 'image/svg+xml' }
@@ -911,7 +880,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (ahaStatusIndicator) {
-          ahaStatusIndicator.innerHTML = `<span>✨ ¡Canción detectada automáticamente! <strong>${result.song}</strong> (${result.composer})</span>`;
+          ahaStatusIndicator.innerHTML = `<span>${tr('aha.statusAutoSuccess', {
+            song: result.song,
+            composer: finalComposer ? ` (${finalComposer})` : ''
+          })}</span>`;
           setTimeout(() => {
             if (ahaStatusIndicator && !ahaShazamIdentifier.isRecording) {
               ahaStatusIndicator.style.display = 'none';
@@ -919,26 +891,20 @@ document.addEventListener('DOMContentLoaded', () => {
           }, 7000);
         }
 
-        // Guardar automáticamente en el historial de pistas identificadas
-        if (typeof window.saveSongToHistory === 'function') {
-          window.saveSongToHistory({
-            song: result.song,
-            composer: result.composer,
-            album: result.album,
-            artwork: finalArtwork || station.logo
-          });
-        }
+        saveSongToHistory({
+          song: result.song,
+          composer: finalComposer,
+          album: finalAlbum,
+          artwork: finalArtwork || station.logo
+        });
 
-        // Programar reescaneo automático en 2.5 minutos (para cuando finalice la canción y empiece otra)
         clearTimeout(autoAcousticRescanTimer);
         autoAcousticRescanTimer = setTimeout(() => {
           if (player.state === 'PLAYING' && player.currentStation && player.currentStation.id === station.id) {
             triggerAutoAcousticScan(station);
           }
         }, 150000);
-
       } else {
-        // No se detectó música identificable en ese momento (ej. locutor hablando o cuña)
         if (ahaStatusIndicator) {
           setTimeout(() => {
             if (ahaStatusIndicator && !ahaShazamIdentifier.isRecording) {
@@ -946,8 +912,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           }, 3500);
         }
-
-        // Reintentar automáticamente en 50 segundos por si ya comienza la música
         clearTimeout(autoAcousticRescanTimer);
         autoAcousticRescanTimer = setTimeout(() => {
           if (player.state === 'PLAYING' && player.currentStation && player.currentStation.id === station.id) {
@@ -959,61 +923,59 @@ document.addEventListener('DOMContentLoaded', () => {
       console.warn('[AutoAcoustic] Error en reconocimiento automático:', e);
       if (ahaListenBtn) {
         ahaListenBtn.classList.remove('is-listening');
-        if (ahaBtnText) ahaBtnText.textContent = '⚡ Escuchar e Identificar Ahora';
+        if (ahaBtnText) ahaBtnText.textContent = tr('aha.btnIdle');
       }
     }
   }
 
   /**
-   * Inicia el ciclo de metadatos o EPG para la emisora activa.
-   * Obtiene la programación directa desde la web de la emisora con fallback automático a EPG
-   * y activa automáticamente el reconocedor acústico si la información no está disponible.
-   * @param {Object} station 
+   * Inicia el ciclo de metadatos o EPG para la emisora activa,
+   * abortando primero cualquier petición anterior pendiente.
+   * @param {Object} station
    */
   async function startNowPlayingEngine(station) {
     stopNowPlayingEngine();
-
     if (!station) return;
 
-    // Asegurar que el banner esté siempre visible y actualizado de inmediato con el logo oficial
+    metadataAbortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const signal = metadataAbortController ? metadataAbortController.signal : null;
+
     if (nowPlayingBanner) nowPlayingBanner.style.display = 'block';
     if (npAlbumArt) {
       npAlbumArt.src = station.logo;
-      npAlbumArt.alt = `Logo oficial de ${station.name}`;
+      npAlbumArt.alt = station.name;
     }
     if (npStationSource) {
       npStationSource.textContent = `${station.name} (${station.dial})`;
     }
+    // Ocultar siempre Compositor y Álbum hasta tener datos reales verificados
+    applyRealMetaRows('', '');
 
-    // 1. Caso Señal Analógica Tradicional (Radio 3, Radio Clásica, Radio 5 y Radio Klara)
+    // 1. Emisoras Analógicas / EPG
     if (station.isAnalog || station.hasEpgSchedule) {
       if (typeof analogEpgService !== 'undefined') {
-        // Carga inmediata del horario EPG para cero latencia
         const immediateEpg = analogEpgService.getScheduleForStation(station.id);
-        if (immediateEpg) {
-          displayAnalogEpgSchedule(immediateEpg, station);
-        }
+        if (immediateEpg) displayAnalogEpgSchedule(immediateEpg, station);
 
-        // Consultar la web oficial de la emisora en paralelo (con fallback garantizado a EPG)
-        analogEpgService.fetchWebSchedule(station).then(webSchedule => {
-          if (webSchedule && player.currentStation && player.currentStation.id === station.id) {
-            displayAnalogEpgSchedule(webSchedule, station);
-          }
-        }).catch(err => {
-          console.warn('[Web Schedule] Fallback automático a EPG:', err);
-        });
+        analogEpgService
+          .fetchWebSchedule(station)
+          .then((webSchedule) => {
+            if (signal && signal.aborted) return;
+            if (webSchedule && player.currentStation && player.currentStation.id === station.id) {
+              displayAnalogEpgSchedule(webSchedule, station);
+            }
+          })
+          .catch((err) => console.warn('[Web Schedule] Fallback a EPG:', err));
 
-        // Activar el reconocedor acústico AUTOMÁTICAMENTE a los 3.5 segundos de emisión
         clearTimeout(autoAcousticTimer);
-        autoAcousticTimer = setTimeout(() => {
-          triggerAutoAcousticScan(station);
-        }, 3500);
+        autoAcousticTimer = setTimeout(() => triggerAutoAcousticScan(station), 3500);
 
-        // Actualizar la parrilla cada minuto para reflejar cambios de programa
         metadataPollTimer = setInterval(async () => {
           if (player.state === 'PLAYING' && player.currentStation && player.currentStation.id === station.id) {
             const updatedSchedule = await analogEpgService.fetchWebSchedule(station);
-            if (updatedSchedule) displayAnalogEpgSchedule(updatedSchedule, station);
+            if (updatedSchedule && (!signal || !signal.aborted)) {
+              displayAnalogEpgSchedule(updatedSchedule, station);
+            }
           } else {
             stopNowPlayingEngine();
           }
@@ -1022,23 +984,27 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 2. Caso Emisoras Digitales con API de metadatos en vivo
+    // 2. Emisoras Digitales con API de metadatos vía Proxy (/api/now-playing)
     if (station.hasLiveMetadata) {
-      const meta = await fetchStationMetadata(station);
+      if (npSongTitle) npSongTitle.textContent = `${station.name} · ${station.genre}`;
+      if (npBadgeText) npBadgeText.textContent = tr('np.badgeDirect');
+      if (npEpgDetails) npEpgDetails.style.display = 'none';
+
+      const meta = await fetchStationMetadata(station, signal);
+      if (signal && signal.aborted) return;
+
       if (meta && meta.song) {
         displayNowPlayingMetadata(meta, station);
       } else {
-        // Si la API no devolvió pista, activar el reconocedor acústico automáticamente
+        applyRealMetaRows('', '');
         clearTimeout(autoAcousticTimer);
-        autoAcousticTimer = setTimeout(() => {
-          triggerAutoAcousticScan(station);
-        }, 3500);
+        autoAcousticTimer = setTimeout(() => triggerAutoAcousticScan(station), 3500);
       }
 
       metadataPollTimer = setInterval(async () => {
         if (player.state === 'PLAYING' && player.currentStation && player.currentStation.id === station.id) {
-          const updatedMeta = await fetchStationMetadata(station);
-          if (updatedMeta && updatedMeta.song) {
+          const updatedMeta = await fetchStationMetadata(station, signal);
+          if (updatedMeta && updatedMeta.song && (!signal || !signal.aborted)) {
             displayNowPlayingMetadata(updatedMeta, station);
           }
         } else {
@@ -1048,27 +1014,31 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // 3. Emisoras sin metadatos automáticos: mantener banner visible y activar auto-identificación
+    // 3. Emisoras sin API de metadatos: ocultar compositor/álbum y activar auto-escaneo por stream
     if (npSongTitle) npSongTitle.textContent = `${station.name} (${station.dial})`;
     if (npStationSource) npStationSource.textContent = station.name;
-    if (npBadgeText) npBadgeText.textContent = '📻 SINTONÍA EN DIRECTO';
-    if (npLiveTag) npLiveTag.textContent = 'LIVE';
-    if (npMetaRow) npMetaRow.style.display = 'none';
+    if (npBadgeText) npBadgeText.textContent = tr('np.badgeDirect');
+    applyRealMetaRows('', '');
     if (npEpgDetails) npEpgDetails.style.display = 'none';
     if (npAlbumArt) npAlbumArt.src = station.logo;
     if (ahaShazamBox) ahaShazamBox.style.display = 'block';
     if (npSearchContainer) npSearchContainer.style.display = 'flex';
 
     clearTimeout(autoAcousticTimer);
-    autoAcousticTimer = setTimeout(() => {
-      triggerAutoAcousticScan(station);
-    }, 3500);
+    autoAcousticTimer = setTimeout(() => triggerAutoAcousticScan(station), 3500);
   }
 
   /**
-   * Detiene los temporizadores de sondeo y de identificación acústica automática.
+   * Detiene temporizadores y aborta peticiones de metadatos/identificación pendientes.
+   * NOTA: NUNCA toca ni resetea el Temporizador de Apagado (Sleep Timer).
    */
   function stopNowPlayingEngine() {
+    if (metadataAbortController) {
+      try {
+        metadataAbortController.abort();
+      } catch {}
+      metadataAbortController = null;
+    }
     if (metadataPollTimer) {
       clearInterval(metadataPollTimer);
       metadataPollTimer = null;
@@ -1084,11 +1054,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof ahaShazamIdentifier !== 'undefined' && ahaShazamIdentifier.isRecording) {
       ahaShazamIdentifier.cancel();
       if (ahaListenBtn) ahaListenBtn.classList.remove('is-listening');
+      if (ahaBtnText) ahaBtnText.textContent = tr('aha.btnIdle');
     }
   }
 
   /* ==========================================================================
-     CONTROLADOR DEL BUSCADOR INTERACTIVO DE CANCIONES PARA SEÑALES ANALÓGICAS
+     BUSCADOR MANUAL INTERACTIVO DE CANCIONES
      ========================================================================== */
 
   if (npSearchForm) {
@@ -1099,12 +1070,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (npSearchBtn) {
         npSearchBtn.disabled = true;
-        npSearchBtn.innerHTML = '<span>Identificando...</span>';
+        npSearchBtn.innerHTML = `<span>${tr('manual.btnLoading')}</span>`;
       }
 
       if (npSearchResults) {
         npSearchResults.style.display = 'grid';
-        npSearchResults.innerHTML = '<div class="np-search-empty">🔍 Consultando base de datos musical en tiempo real...</div>';
+        npSearchResults.innerHTML = `<div class="np-search-empty">${tr('manual.searching')}</div>`;
       }
 
       try {
@@ -1113,106 +1084,97 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await response.json();
 
         if (data.resultCount > 0 && data.results && data.results.length > 0) {
-          npSearchResults.innerHTML = data.results.map(item => {
-            const hdArt = (item.artworkUrl100 || '').replace('100x100bb', '600x600bb');
-            return `
-              <div class="np-result-card" 
-                   data-song="${encodeURIComponent(item.trackName)}" 
-                   data-artist="${encodeURIComponent(item.artistName)}" 
-                   data-album="${encodeURIComponent(item.collectionName || 'Banda Sonora')}" 
-                   data-art="${encodeURIComponent(hdArt)}">
-                <img src="${item.artworkUrl100 || 'assets/icons/icon-192.svg'}" alt="${item.trackName}" class="np-result-thumb" loading="lazy" />
-                <div class="np-result-details">
-                  <span class="np-result-song">${item.trackName}</span>
-                  <span class="np-result-artist">🎼 ${item.artistName}</span>
-                  <span class="np-result-album">🎬 ${item.collectionName || 'Banda Sonora'}</span>
+          npSearchResults.innerHTML = data.results
+            .map((item) => {
+              const hdArt = (item.artworkUrl100 || '').replace('100x100bb', '600x600bb');
+              const albumText = cleanRealMeta(item.collectionName);
+              return `
+                <div class="np-result-card" 
+                     data-song="${encodeURIComponent(item.trackName || '')}" 
+                     data-artist="${encodeURIComponent(item.artistName || '')}" 
+                     data-album="${encodeURIComponent(albumText)}" 
+                     data-art="${encodeURIComponent(hdArt)}">
+                  <img src="${item.artworkUrl100 || 'assets/icons/icon-192.svg'}" alt="${item.trackName}" class="np-result-thumb" loading="lazy" />
+                  <div class="np-result-details">
+                    <span class="np-result-song">${item.trackName}</span>
+                    <span class="np-result-artist">🎼 ${item.artistName}</span>
+                    ${albumText ? `<span class="np-result-album">🎬 ${albumText}</span>` : ''}
+                  </div>
+                  <span class="np-result-select-tag">${tr('manual.selectTag')}</span>
                 </div>
-                <span class="np-result-select-tag">✓ Fijar</span>
-              </div>
-            `;
-          }).join('');
+              `;
+            })
+            .join('');
         } else {
-          npSearchResults.innerHTML = '<div class="np-search-empty">No se encontraron coincidencias exactas. Prueba con otro nombre de compositor, artista o título.</div>';
+          npSearchResults.innerHTML = `<div class="np-search-empty">${tr('manual.noResults')}</div>`;
         }
       } catch (err) {
         console.warn('[Buscador Now Playing] Error:', err);
         if (npSearchResults) {
-          npSearchResults.innerHTML = '<div class="np-search-empty">Error al conectar con el servicio de búsqueda musical.</div>';
+          npSearchResults.innerHTML = `<div class="np-search-empty">${tr('manual.error')}</div>`;
         }
       } finally {
         if (npSearchBtn) {
           npSearchBtn.disabled = false;
-          npSearchBtn.innerHTML = '<span>Identificar</span>';
+          npSearchBtn.innerHTML = `<span>${tr('manual.btn')}</span>`;
         }
       }
     });
 
-    // Delegación de clic para seleccionar y fijar una canción identificada
     if (npSearchResults) {
       npSearchResults.addEventListener('click', (e) => {
         const card = e.target.closest('.np-result-card');
         if (!card) return;
 
-        const song = decodeURIComponent(card.getAttribute('data-song'));
-        const artist = decodeURIComponent(card.getAttribute('data-artist'));
-        const album = decodeURIComponent(card.getAttribute('data-album'));
-        const art = decodeURIComponent(card.getAttribute('data-art'));
+        const song = decodeURIComponent(card.getAttribute('data-song') || '');
+        const artist = decodeURIComponent(card.getAttribute('data-artist') || '');
+        const album = decodeURIComponent(card.getAttribute('data-album') || '');
+        const art = decodeURIComponent(card.getAttribute('data-art') || '');
 
-        // Transformar el banner a Canción Identificada
         if (npSongTitle) npSongTitle.textContent = song;
-        if (npComposerName) npComposerName.textContent = artist;
-        if (npAlbumName) npAlbumName.textContent = album;
-        if (npBadgeText) npBadgeText.textContent = '✨ CANCIÓN IDENTIFICADA';
-        if (npLiveTag) npLiveTag.textContent = 'EN DIRECTO';
-
-        if (npMetaRow) npMetaRow.style.display = 'flex';
+        if (npBadgeText) npBadgeText.textContent = tr('np.badgeIdentified');
+        applyRealMetaRows(artist, album);
         if (npEpgDetails) npEpgDetails.style.display = 'none';
 
-        if (npAlbumArt) {
+        if (npAlbumArt && art) {
           npAlbumArt.src = art;
-          npAlbumArt.alt = `Carátula de ${song} (${artist})`;
+          npAlbumArt.alt = `${song} (${artist})`;
         }
 
-        // Sincronizar en tiempo real el dial del reproductor inferior
         if (currentStationDial) {
-          currentStationDial.textContent = `${artist} · ${song}`;
+          currentStationDial.textContent = artist ? `${artist} · ${song}` : song;
         }
 
-        // Sincronizar MediaSession nativo
         if ('mediaSession' in navigator && player.currentStation) {
           navigator.mediaSession.metadata = new MediaMetadata({
             title: song,
-            artist: `${artist} · ${player.currentStation.name}`,
-            album: album,
+            artist: artist ? `${artist} · ${player.currentStation.name}` : player.currentStation.name,
+            album: album || player.currentStation.name,
             artwork: [
-              { src: art, sizes: '512x512', type: 'image/jpeg' },
+              { src: art || player.currentStation.logo, sizes: '512x512', type: 'image/jpeg' },
               { src: player.currentStation.logo, sizes: '320x180', type: 'image/svg+xml' }
             ]
           });
         }
 
-        // Ocultar resultados y limpiar input
+        saveSongToHistory({ song, composer: artist, album, artwork: art });
+
         npSearchResults.style.display = 'none';
         if (npSearchInput) npSearchInput.value = '';
       });
     }
 
-    // Manejo de chips de búsqueda rápida de compositores
-    const quickTags = document.querySelectorAll('.np-quick-tag');
-    quickTags.forEach(tag => {
+    document.querySelectorAll('.np-quick-tag').forEach((tag) => {
       tag.addEventListener('click', (e) => {
         e.preventDefault();
         const q = tag.getAttribute('data-query');
         if (npSearchInput && q) {
           npSearchInput.value = q;
-          if (npSearchForm) {
-            npSearchForm.dispatchEvent(new Event('submit', { cancelable: true }));
-          }
+          npSearchForm.dispatchEvent(new Event('submit', { cancelable: true }));
         }
       });
     });
 
-    // Botón de acceso directo en cabecera
     const headerIdentifyBtn = document.getElementById('header-identify-btn');
     if (headerIdentifyBtn) {
       headerIdentifyBtn.addEventListener('click', () => {
@@ -1230,110 +1192,98 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     RECONOCEDOR ACÚSTICO EN VIVO TIPO AHA MUSIC & SHAZAM
+     RECONOCEDOR ACÚSTICO MANUAL TIPO AHA MUSIC & SHAZAM
      ========================================================================== */
 
   if (ahaListenBtn) {
     ahaListenBtn.addEventListener('click', async () => {
-      // Si el servicio no está disponible en la ventana
       if (typeof ahaShazamIdentifier === 'undefined') {
-        alert('El servicio de identificación acústica no está disponible en este momento.');
+        alert(tr('aha.alertUnavailable'));
         return;
       }
 
-      // Si el usuario vuelve a hacer clic mientras graba, se cancela la captura
       if (ahaShazamIdentifier.isRecording) {
         ahaShazamIdentifier.cancel();
         ahaListenBtn.classList.remove('is-listening');
-        if (ahaBtnText) ahaBtnText.textContent = '⚡ Escuchar e Identificar Ahora';
+        if (ahaBtnText) ahaBtnText.textContent = tr('aha.btnIdle');
         if (ahaStatusIndicator) ahaStatusIndicator.style.display = 'none';
         return;
       }
 
-      // Activar interfaz pulsante estilo Shazam
       ahaListenBtn.classList.add('is-listening');
-      if (ahaStatusIndicator) ahaStatusIndicator.style.display = 'flex';
+      if (ahaStatusIndicator) {
+        ahaStatusIndicator.style.display = 'flex';
+        ahaStatusIndicator.innerHTML = `<span class="aha-spinner"></span><span id="aha-status-text"></span>`;
+      }
 
       const currentStation = player.currentStation;
-      const currentEpg = (currentStation && typeof analogEpgService !== 'undefined') 
-        ? analogEpgService.getScheduleForStation(currentStation.id) 
-        : null;
-
-      const context = {
-        station: currentStation,
-        title: currentEpg ? currentEpg.title : '',
-        query: currentEpg ? `${currentStation.name} ${currentEpg.title}` : (currentStation ? currentStation.name : '')
-      };
 
       await ahaShazamIdentifier.identifyPlayingMusic({
         isAutomatic: false,
         station: currentStation,
-        audioElement: player.audio,
-        context,
         onProgress: (progress) => {
-          const { state, message, progress: secs, result, error } = progress;
-
-          if (ahaStatusText) {
-            ahaStatusText.textContent = message;
-          }
+          const { state, message, progress: secs, result } = progress;
+          const statusTextEl = document.getElementById('aha-status-text');
+          if (statusTextEl) statusTextEl.textContent = message;
 
           if (state === 'LISTENING') {
-            if (ahaBtnText) ahaBtnText.textContent = `Escuchando... (${secs}s)`;
+            if (ahaBtnText) ahaBtnText.textContent = tr('aha.btnListening', { secs });
           } else if (state === 'ANALYZING') {
-            if (ahaBtnText) ahaBtnText.textContent = '🧠 Analizando acústica...';
+            if (ahaBtnText) ahaBtnText.textContent = tr('aha.btnAnalyzing');
           } else if (state === 'SUCCESS' && result) {
             ahaListenBtn.classList.remove('is-listening');
-            if (ahaBtnText) ahaBtnText.textContent = '⚡ Escuchar e Identificar Ahora';
-            
+            if (ahaBtnText) ahaBtnText.textContent = tr('aha.btnIdle');
+
+            const realComposer = cleanRealMeta(result.composer);
+            const realAlbum = cleanRealMeta(result.album);
+
             if (ahaStatusIndicator) {
-              ahaStatusIndicator.innerHTML = `<span>✨ ¡Canción identificada! <strong>${result.song}</strong> (${result.composer})</span>`;
+              ahaStatusIndicator.innerHTML = `<span>${tr('aha.statusSuccess', {
+                song: result.song,
+                composer: realComposer ? ` (${realComposer})` : ''
+              })}</span>`;
               setTimeout(() => {
-                if (ahaStatusIndicator) ahaStatusIndicator.style.display = 'none';
+                if (ahaStatusIndicator && !ahaShazamIdentifier.isRecording) {
+                  ahaStatusIndicator.style.display = 'none';
+                }
               }, 7000);
             }
 
-            // Transformar inmediatamente el banner con los datos identificados
             if (npSongTitle) npSongTitle.textContent = result.song;
-            if (npComposerName) npComposerName.textContent = result.composer;
-            if (npAlbumName) npAlbumName.textContent = result.album || 'Banda Sonora / Álbum Oficial';
-            if (npBadgeText) npBadgeText.textContent = '⚡ IDENTIFICADO CON SHAZAM / AHA';
-            if (npLiveTag) npLiveTag.textContent = 'ACÚSTICO';
-            if (npMetaRow) npMetaRow.style.display = 'flex';
+            if (npBadgeText) npBadgeText.textContent = tr('np.badgeShazam');
+            applyRealMetaRows(realComposer, realAlbum);
             if (npEpgDetails) npEpgDetails.style.display = 'none';
 
             if (result.artwork && npAlbumArt) {
               npAlbumArt.src = result.artwork;
-              npAlbumArt.alt = `Carátula de ${result.song} - ${result.composer}`;
+              npAlbumArt.alt = realComposer ? `${result.song} - ${realComposer}` : result.song;
             }
 
-            // Actualizar dial inferior del reproductor
             if (currentStationDial) {
-              currentStationDial.textContent = `${result.composer} · ${result.song}`;
+              currentStationDial.textContent = realComposer ? `${realComposer} · ${result.song}` : result.song;
             }
 
-            // Actualizar MediaSession nativo del sistema operativo
             if ('mediaSession' in navigator && player.currentStation) {
               navigator.mediaSession.metadata = new MediaMetadata({
                 title: result.song,
-                artist: `${result.composer} · ${player.currentStation.name}`,
-                album: result.album,
+                artist: realComposer ? `${realComposer} · ${player.currentStation.name}` : player.currentStation.name,
+                album: realAlbum || player.currentStation.name,
                 artwork: [
                   { src: result.artwork || player.currentStation.logo, sizes: '512x512', type: 'image/jpeg' },
                   { src: player.currentStation.logo, sizes: '320x180', type: 'image/svg+xml' }
                 ]
               });
             }
-          } else if (state === 'NOT_FOUND') {
+
+            saveSongToHistory({
+              song: result.song,
+              composer: realComposer,
+              album: realAlbum,
+              artwork: result.artwork || (player.currentStation ? player.currentStation.logo : '')
+            });
+          } else if (state === 'NOT_FOUND' || state === 'ERROR') {
             ahaListenBtn.classList.remove('is-listening');
-            if (ahaBtnText) ahaBtnText.textContent = '⚡ Escuchar e Identificar Ahora';
-            setTimeout(() => {
-              if (ahaStatusIndicator && !ahaShazamIdentifier.isRecording) {
-                ahaStatusIndicator.style.display = 'none';
-              }
-            }, 6000);
-          } else if (state === 'ERROR') {
-            ahaListenBtn.classList.remove('is-listening');
-            if (ahaBtnText) ahaBtnText.textContent = '⚡ Escuchar e Identificar Ahora';
+            if (ahaBtnText) ahaBtnText.textContent = tr('aha.btnIdle');
             setTimeout(() => {
               if (ahaStatusIndicator && !ahaShazamIdentifier.isRecording) {
                 ahaStatusIndicator.style.display = 'none';
@@ -1346,7 +1296,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     BOTÓN PARA REFRESCAR PROGRAMACIÓN DIRECTA DESDE LA WEB DE LA EMISORA
+     BOTÓN PARA REFRESCAR PROGRAMACIÓN WEB DE LA EMISORA
      ========================================================================== */
 
   if (npRefreshWebBtn) {
@@ -1355,74 +1305,65 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!activeStation) return;
 
       npRefreshWebBtn.classList.add('is-loading');
-      npRefreshWebBtn.innerHTML = '<span>⏳ Consultando web oficial...</span>';
+      npRefreshWebBtn.innerHTML = `<span>${tr('np.epgRefreshing')}</span>`;
 
       try {
         if (typeof analogEpgService !== 'undefined') {
           const schedule = await analogEpgService.fetchWebSchedule(activeStation);
-          if (schedule) {
-            displayAnalogEpgSchedule(schedule, activeStation);
-          }
+          if (schedule) displayAnalogEpgSchedule(schedule, activeStation);
         }
       } catch (err) {
         console.warn('[Web Refresh] Error actualizando desde la web:', err);
       } finally {
         npRefreshWebBtn.classList.remove('is-loading');
-        npRefreshWebBtn.innerHTML = '<span>🔄 Consultar Web de la Emisora</span>';
+        npRefreshWebBtn.innerHTML = `<span>${tr('np.epgRefresh')}</span>`;
       }
     });
   }
 
   /* ==========================================================================
-     EVENTOS DEL MOTOR DE AUDIO Y CONTROLADOR DE REPRODUCCIÓN
+     EVENTOS DEL MOTOR DE AUDIO Y CONTROLES DEL REPRODUCTOR
      ========================================================================== */
 
+  // Al cambiar de emisora, abortar inmediatamente las consultas de metadatos previas
+  // (El Temporizador de Apagado NO se altera ni se resetea)
+  player.on('stationChange', (station) => {
+    stopNowPlayingEngine();
+    updatePlayerUI(station);
+  });
+
   player.on('stateChange', ({ state, station }) => {
-    if (station) {
-      updatePlayerUI(station);
-    }
+    if (station) updatePlayerUI(station);
 
     if (state === 'PLAYING') {
       isActivelyListening = true;
       playIcon.style.display = 'none';
       pauseIcon.style.display = 'inline-block';
       spinnerIcon.style.display = 'none';
-      liveBadge.textContent = 'EN DIRECTO';
-      liveBadge.className = 'status-badge is-live';
       if (visualizerContainer) visualizerContainer.classList.add('animating');
-
-      // Iniciar el motor de metadatos para la emisora activa
       startNowPlayingEngine(station);
     } else if (state === 'BUFFERING') {
       playIcon.style.display = 'none';
       pauseIcon.style.display = 'none';
       spinnerIcon.style.display = 'inline-block';
-      liveBadge.textContent = 'CONECTANDO...';
-      liveBadge.className = 'status-badge is-buffering';
       if (visualizerContainer) visualizerContainer.classList.remove('animating');
     } else if (state === 'PAUSED' || state === 'IDLE') {
       isActivelyListening = false;
       playIcon.style.display = 'inline-block';
       pauseIcon.style.display = 'none';
       spinnerIcon.style.display = 'none';
-      liveBadge.textContent = 'EN PAUSA';
-      liveBadge.className = 'status-badge is-paused';
       if (visualizerContainer) visualizerContainer.classList.remove('animating');
-
-      // Detener polling pero mantener el banner visible
       stopNowPlayingEngine();
     } else if (state === 'ERROR') {
       isActivelyListening = false;
       playIcon.style.display = 'inline-block';
       pauseIcon.style.display = 'none';
       spinnerIcon.style.display = 'none';
-      liveBadge.textContent = 'ERROR DE CONEXIÓN';
-      liveBadge.className = 'status-badge is-error';
       if (visualizerContainer) visualizerContainer.classList.remove('animating');
-
       stopNowPlayingEngine();
     }
 
+    refreshPlayerStatusBadge();
     updateOnlineUI();
     renderStations();
   });
@@ -1431,7 +1372,6 @@ document.addEventListener('DOMContentLoaded', () => {
     console.error('[TuneIn App] Error de streaming:', message);
   });
 
-  // Delegación de eventos en las tarjetas de emisoras
   document.body.addEventListener('click', (e) => {
     const playBtn = e.target.closest('[data-action="play"]');
     const favBtn = e.target.closest('[data-action="fav"]');
@@ -1440,16 +1380,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (favBtn) {
       e.stopPropagation();
-      const id = favBtn.getAttribute('data-id');
-      toggleFavorite(id);
+      toggleFavorite(favBtn.getAttribute('data-id'));
       return;
     }
 
-    // Clic en Identificar qué suena en la tarjeta
     if (identifyBtn) {
       e.stopPropagation();
-      const id = identifyBtn.getAttribute('data-id');
-      const station = STATIONS.find(s => s.id === id);
+      const station = STATIONS.find((s) => s.id === identifyBtn.getAttribute('data-id'));
       if (station) {
         player.playStation(station);
         if (nowPlayingBanner) {
@@ -1466,9 +1403,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (playBtn || card) {
-      const targetId = (playBtn ? playBtn.getAttribute('data-id') : null) || (card ? card.getAttribute('data-id') : null);
+      const targetId =
+        (playBtn ? playBtn.getAttribute('data-id') : null) ||
+        (card ? card.getAttribute('data-id') : null);
       if (targetId) {
-        const station = STATIONS.find(s => s.id === targetId);
+        const station = STATIONS.find((s) => s.id === targetId);
         if (station) {
           if (player.currentStation && player.currentStation.id === station.id) {
             player.togglePlay();
@@ -1480,7 +1419,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Controles del reproductor inferior
   playPauseBtn.addEventListener('click', () => {
     if (!player.currentStation) {
       player.playStation(STATIONS[0]);
@@ -1491,21 +1429,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   prevBtn.addEventListener('click', () => {
     const currentId = player.currentStation ? player.currentStation.id : STATIONS[0].id;
-    const currentIndex = STATIONS.findIndex(s => s.id === currentId);
+    const currentIndex = STATIONS.findIndex((s) => s.id === currentId);
     const prevIndex = (currentIndex - 1 + STATIONS.length) % STATIONS.length;
     player.playStation(STATIONS[prevIndex]);
   });
 
   nextBtn.addEventListener('click', () => {
     const currentId = player.currentStation ? player.currentStation.id : STATIONS[0].id;
-    const currentIndex = STATIONS.findIndex(s => s.id === currentId);
+    const currentIndex = STATIONS.findIndex((s) => s.id === currentId);
     const nextIndex = (currentIndex + 1) % STATIONS.length;
     player.playStation(STATIONS[nextIndex]);
   });
 
   volumeSlider.addEventListener('input', (e) => {
-    const val = parseFloat(e.target.value) / 100;
-    player.setVolume(val);
+    player.setVolume(parseFloat(e.target.value) / 100);
   });
 
   muteBtn.addEventListener('click', () => {
@@ -1518,16 +1455,15 @@ document.addEventListener('DOMContentLoaded', () => {
     renderStations();
   });
 
-  filterButtons.forEach(btn => {
+  filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      filterButtons.forEach(b => b.classList.remove('active'));
+      filterButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       currentCategory = btn.getAttribute('data-category');
       renderStations();
     });
   });
 
-  // Atajos de teclado
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.code === 'Space') {
@@ -1538,39 +1474,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Sincronización con hash de URL si se seleccionó un acceso directo PWA
-  const initialHash = window.location.hash.replace('#', '');
-  const matchedStation = STATIONS.find(s => s.id === initialHash);
+  /* ==========================================================================
+     HISTORIAL DE CANCIONES IDENTIFICADAS
+     ========================================================================== */
 
-  // =========================================================================
-  // GESTIÓN DEL HISTORIAL DE CANCIONES IDENTIFICADAS
-  // =========================================================================
-  const npHistoryList = document.getElementById('np-history-list');
-  const npHistoryClearBtn = document.getElementById('np-history-clear-btn');
   let identifiedHistory = JSON.parse(localStorage.getItem('tunein_identified_history') || '[]');
 
   function saveSongToHistory(songData) {
-    if (!songData || !songData.song || !songData.composer) return;
-    
-    // Evitar duplicar consecutivamente la misma canción
-    if (identifiedHistory.length > 0 && identifiedHistory[0].song.toLowerCase() === songData.song.toLowerCase()) {
+    if (!songData || !songData.song) return;
+    const realSong = cleanRealMeta(songData.song);
+    if (!realSong) return;
+
+    if (identifiedHistory.length > 0 && identifiedHistory[0].song.toLowerCase() === realSong.toLowerCase()) {
       return;
     }
 
+    const realComposer = cleanRealMeta(songData.composer);
+    const realAlbum = cleanRealMeta(songData.album);
+
     const item = {
-      song: songData.song,
-      composer: songData.composer,
-      album: songData.album || 'Banda Sonora Original',
+      song: realSong,
+      composer: realComposer,
+      album: realAlbum,
       artwork: songData.artwork || 'assets/logos/cinema-radio.svg',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      spotifyQuery: encodeURIComponent(`${songData.composer} ${songData.song}`),
-      ytQuery: encodeURIComponent(`${songData.composer} ${songData.song} soundtrack`)
+      spotifyQuery: encodeURIComponent(`${realComposer} ${realSong}`.trim()),
+      ytQuery: encodeURIComponent(`${realComposer} ${realSong} soundtrack`.trim())
     };
 
     identifiedHistory.unshift(item);
-    if (identifiedHistory.length > 15) {
-      identifiedHistory = identifiedHistory.slice(0, 15);
-    }
+    if (identifiedHistory.length > 15) identifiedHistory = identifiedHistory.slice(0, 15);
 
     localStorage.setItem('tunein_identified_history', JSON.stringify(identifiedHistory));
     renderSongHistory();
@@ -1579,29 +1512,33 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderSongHistory() {
     if (!npHistoryList) return;
     if (identifiedHistory.length === 0) {
-      npHistoryList.innerHTML = '<span class="np-history-empty">Aún no se ha identificado ninguna canción en esta sesión.</span>';
+      npHistoryList.innerHTML = `<span class="np-history-empty">${tr('history.empty')}</span>`;
       return;
     }
 
-    npHistoryList.innerHTML = identifiedHistory.map(item => `
+    npHistoryList.innerHTML = identifiedHistory
+      .map(
+        (item) => `
       <div class="np-history-item">
         <div class="np-history-item-left">
           <img src="${item.artwork}" alt="${item.song}" class="np-history-art" onerror="this.src='assets/icons/icon-192.svg'" />
           <div class="np-history-text">
             <span class="np-history-song" title="${item.song}">${item.song}</span>
-            <span class="np-history-artist" title="${item.composer}">${item.composer} · <small>${item.timestamp}</small></span>
+            <span class="np-history-artist" title="${item.composer || ''}">${item.composer ? `${item.composer} · ` : ''}<small>${item.timestamp}</small></span>
           </div>
         </div>
         <div class="np-history-actions">
-          <a href="https://open.spotify.com/search/${item.spotifyQuery}" target="_blank" rel="noopener noreferrer" class="np-history-btn np-history-spotify" title="Buscar en Spotify">
+          <a href="https://open.spotify.com/search/${item.spotifyQuery}" target="_blank" rel="noopener noreferrer" class="np-history-btn np-history-spotify" title="Spotify">
             Spotify
           </a>
-          <a href="https://www.youtube.com/results?search_query=${item.ytQuery}" target="_blank" rel="noopener noreferrer" class="np-history-btn np-history-yt" title="Buscar en YouTube">
+          <a href="https://www.youtube.com/results?search_query=${item.ytQuery}" target="_blank" rel="noopener noreferrer" class="np-history-btn np-history-yt" title="YouTube">
             YouTube
           </a>
         </div>
       </div>
-    `).join('');
+    `
+      )
+      .join('');
   }
 
   if (npHistoryClearBtn) {
@@ -1612,18 +1549,84 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  renderSongHistory();
   window.saveSongToHistory = saveSongToHistory;
 
-  // =========================================================================
-  // GESTIÓN DEL TEMPORIZADOR DE APAGADO (SLEEP TIMER)
-  // =========================================================================
+  /* ==========================================================================
+     TEMPORIZADOR DE APAGADO PERSISTENTE E INDEPENDIENTE (SLEEP TIMER)
+     Basado en timestamp objetivo: cambiar de emisora o reconectar NUNCA lo resetea
+     ========================================================================== */
+
+  const SLEEP_STORAGE_KEY = 'tunein_sleep_end_ts';
   const sleepTimerBtn = document.getElementById('sleep-timer-btn');
   const sleepTimerDropdown = document.getElementById('sleep-timer-dropdown');
   const sleepTimerText = document.getElementById('sleep-timer-text');
-  let sleepTimerId = null;
+
+  let sleepEndTimestamp = parseInt(sessionStorage.getItem(SLEEP_STORAGE_KEY) || '0', 10) || 0;
   let sleepCountdownInterval = null;
-  let sleepRemainingSeconds = 0;
+
+  function renderSleepTimerLabel() {
+    if (!sleepTimerText || !sleepTimerBtn) return;
+    const remainingMs = sleepEndTimestamp - Date.now();
+    if (sleepEndTimestamp > 0 && remainingMs > 0) {
+      const remainingSeconds = Math.ceil(remainingMs / 1000);
+      const m = Math.floor(remainingSeconds / 60);
+      const s = remainingSeconds % 60;
+      const formattedTime = `${m}:${s < 10 ? '0' : ''}${s}`;
+      const isCompactMobile = window.innerWidth <= 640;
+      sleepTimerText.textContent = isCompactMobile
+        ? formattedTime
+        : tr('header.timerOffIn', { time: formattedTime });
+      sleepTimerBtn.classList.add('is-active');
+    } else {
+      sleepTimerText.textContent = tr('header.timer');
+      sleepTimerBtn.classList.remove('is-active');
+    }
+  }
+
+  function clearSleepTimer() {
+    sleepEndTimestamp = 0;
+    sessionStorage.removeItem(SLEEP_STORAGE_KEY);
+    if (sleepCountdownInterval) {
+      clearInterval(sleepCountdownInterval);
+      sleepCountdownInterval = null;
+    }
+    renderSleepTimerLabel();
+  }
+
+  function startSleepTimerTick() {
+    if (sleepCountdownInterval) clearInterval(sleepCountdownInterval);
+    renderSleepTimerLabel();
+
+    sleepCountdownInterval = setInterval(() => {
+      if (sleepEndTimestamp <= 0) {
+        clearSleepTimer();
+        return;
+      }
+      if (Date.now() >= sleepEndTimestamp) {
+        clearSleepTimer();
+        player.pause();
+        // Mostrar aviso en el idioma activo cuando finaliza el temporizador
+        if (ahaStatusIndicator) {
+          ahaStatusIndicator.style.display = 'flex';
+          ahaStatusIndicator.innerHTML = `<span>${tr('header.timerFinishedAlert')}</span>`;
+          setTimeout(() => {
+            if (ahaStatusIndicator) ahaStatusIndicator.style.display = 'none';
+          }, 8000);
+        }
+      } else {
+        renderSleepTimerLabel();
+      }
+    }, 1000);
+  }
+
+  // Restaurar temporizador activo si la sesión sigue vigente
+  if (sleepEndTimestamp > Date.now()) {
+    startSleepTimerTick();
+  } else if (sleepEndTimestamp > 0) {
+    clearSleepTimer();
+  }
+
+  window.addEventListener('resize', renderSleepTimerLabel);
 
   if (sleepTimerBtn && sleepTimerDropdown) {
     sleepTimerBtn.addEventListener('click', (e) => {
@@ -1636,94 +1639,156 @@ document.addEventListener('DOMContentLoaded', () => {
       if (sleepTimerDropdown) sleepTimerDropdown.style.display = 'none';
     });
 
-    const sleepOptions = sleepTimerDropdown.querySelectorAll('.sleep-opt-btn');
-    sleepOptions.forEach(opt => {
+    sleepTimerDropdown.querySelectorAll('.sleep-opt-btn').forEach((opt) => {
       opt.addEventListener('click', () => {
         const minutes = parseInt(opt.getAttribute('data-minutes'), 10);
-        clearTimeout(sleepTimerId);
-        clearInterval(sleepCountdownInterval);
-
         if (minutes === 0) {
-          // Desactivar
-          sleepRemainingSeconds = 0;
-          sleepTimerText.textContent = 'Temporizador';
-          sleepTimerBtn.classList.remove('is-active');
+          clearSleepTimer();
         } else {
-          // Activar temporizador
-          sleepRemainingSeconds = minutes * 60;
-          sleepTimerBtn.classList.add('is-active');
-
-          const updateTimerText = () => {
-            const m = Math.floor(sleepRemainingSeconds / 60);
-            const s = sleepRemainingSeconds % 60;
-            sleepTimerText.textContent = `Apagado en ${m}:${s < 10 ? '0' : ''}${s}`;
-          };
-
-          updateTimerText();
-
-          sleepCountdownInterval = setInterval(() => {
-            sleepRemainingSeconds--;
-            if (sleepRemainingSeconds <= 0) {
-              clearInterval(sleepCountdownInterval);
-              player.pause();
-              sleepTimerText.textContent = 'Temporizador';
-              sleepTimerBtn.classList.remove('is-active');
-            } else {
-              updateTimerText();
-            }
-          }, 1000);
+          sleepEndTimestamp = Date.now() + minutes * 60 * 1000;
+          sessionStorage.setItem(SLEEP_STORAGE_KEY, String(sleepEndTimestamp));
+          startSleepTimerTick();
         }
-
         sleepTimerDropdown.style.display = 'none';
       });
     });
   }
 
   /* ==========================================================================
-     SECCIÓN INVÍTAME A UN CAFÉ (SELECTOR DINÁMICO DE DONACIÓN PAYPAL & QR)
+     DONACIONES DISCRETAS EN EL REPRODUCTOR (> 10 MINUTOS DE ESCUCHA REAL)
      ========================================================================== */
+
+  const LISTEN_SECONDS_KEY = 'tunein_listening_seconds';
+  const COFFEE_DISMISSED_KEY = 'tunein_coffee_dismissed';
+  const DONATION_UNLOCK_SECONDS = 600; // 10 minutos acumulados reproduciendo música
+
+  const coffeeSection = document.getElementById('coffee-donation-section');
   const coffeeAmountBtns = document.querySelectorAll('.coffee-amount-btn');
   const coffeePaypalBtn = document.getElementById('coffee-paypal-direct-btn');
-  const coffeeSelectedDisplay = document.getElementById('coffee-selected-display');
+  const coffeeDonateBtnLabel = document.getElementById('coffee-donate-btn-label');
   const coffeeQrImage = document.getElementById('coffee-qr-image');
+  const coffeeQrToggleBtn = document.getElementById('coffee-qr-toggle-btn');
+  const coffeeQrPopover = document.getElementById('coffee-qr-popover');
+  const coffeeCloseBtn = document.getElementById('coffee-close-btn');
   const paypalEmail = 'josevicente@gmail.com';
 
-  if (coffeeAmountBtns.length > 0 && coffeePaypalBtn) {
-    /**
-     * Construye la URL oficial de donación de PayPal y el código QR correspondiente.
-     * @param {string} amount Importe en formato numérico (ej. "1.00", "0.50", "5.00")
-     */
-    function updateDonationLinks(amount) {
-      const formattedAmount = parseFloat(amount).toFixed(2);
-      const itemName = 'Invitame a un cafe - TuneIn Cinema & Jazz';
-      const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=${encodeURIComponent(paypalEmail)}&item_name=${encodeURIComponent(itemName)}&amount=${formattedAmount}&currency_code=EUR`;
-      
-      // Actualizar enlace directo de PayPal
-      coffeePaypalBtn.href = paypalUrl;
-      if (coffeeSelectedDisplay) {
-        coffeeSelectedDisplay.textContent = `${formattedAmount.replace('.', ',')} €`;
-      }
+  let selectedDonationAmount = '1.00';
+  let accumulatedListeningSeconds = parseInt(localStorage.getItem(LISTEN_SECONDS_KEY) || '0', 10) || 0;
 
-      // Actualizar código QR para que refleje el importe seleccionado
-      if (coffeeQrImage) {
-        const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=${encodeURIComponent(paypalUrl)}`;
-        coffeeQrImage.src = qrApiUrl;
+  function formatEuroAmount(amountStr) {
+    const val = parseFloat(amountStr).toFixed(2);
+    return getLang() === 'en' ? `€${val}` : `${val.replace('.', ',')} €`;
+  }
+
+  function updateDonationLinks(amount) {
+    selectedDonationAmount = parseFloat(amount).toFixed(2);
+    const itemName = 'Invitame a un cafe - TuneIn Cinema & Jazz';
+    const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=${encodeURIComponent(paypalEmail)}&item_name=${encodeURIComponent(itemName)}&amount=${selectedDonationAmount}&currency_code=EUR`;
+
+    if (coffeePaypalBtn) coffeePaypalBtn.href = paypalUrl;
+    if (coffeeDonateBtnLabel) {
+      coffeeDonateBtnLabel.textContent = tr('coffee.donateBtn', {
+        amount: formatEuroAmount(selectedDonationAmount)
+      });
+    }
+    if (coffeeQrImage) {
+      coffeeQrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=${encodeURIComponent(paypalUrl)}`;
+    }
+  }
+
+  function checkAndRevealCoffeeStrip() {
+    if (!coffeeSection) return;
+    const dismissed = sessionStorage.getItem(COFFEE_DISMISSED_KEY) === 'true';
+    if (!dismissed && accumulatedListeningSeconds >= DONATION_UNLOCK_SECONDS) {
+      coffeeSection.style.display = 'block';
+      coffeeSection.setAttribute('aria-hidden', 'false');
+    } else {
+      coffeeSection.style.display = 'none';
+      coffeeSection.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  // Contabilizar tiempo real de escucha (solo cuando player.state === 'PLAYING')
+  setInterval(() => {
+    if (player.state === 'PLAYING') {
+      accumulatedListeningSeconds += 1;
+      // Guardar en localStorage cada 10 segundos o justo al alcanzar el umbral
+      if (accumulatedListeningSeconds % 10 === 0 || accumulatedListeningSeconds === DONATION_UNLOCK_SECONDS) {
+        localStorage.setItem(LISTEN_SECONDS_KEY, String(accumulatedListeningSeconds));
+      }
+      if (accumulatedListeningSeconds === DONATION_UNLOCK_SECONDS) {
+        checkAndRevealCoffeeStrip();
       }
     }
+  }, 1000);
 
-    coffeeAmountBtns.forEach(btn => {
+  if (coffeeAmountBtns.length > 0 && coffeePaypalBtn) {
+    coffeeAmountBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        coffeeAmountBtns.forEach(b => b.classList.remove('is-selected'));
+        coffeeAmountBtns.forEach((b) => b.classList.remove('is-selected'));
         btn.classList.add('is-selected');
-        const amount = btn.getAttribute('data-amount') || '1.00';
-        updateDonationLinks(amount);
+        updateDonationLinks(btn.getAttribute('data-amount') || '1.00');
       });
     });
   }
 
-  renderStations();
+  if (coffeeQrToggleBtn && coffeeQrPopover) {
+    coffeeQrToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = coffeeQrPopover.style.display === 'flex';
+      coffeeQrPopover.style.display = open ? 'none' : 'flex';
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.coffee-qr-trigger-wrap')) {
+        coffeeQrPopover.style.display = 'none';
+      }
+    });
+  }
+
+  if (coffeeCloseBtn && coffeeSection) {
+    coffeeCloseBtn.addEventListener('click', () => {
+      sessionStorage.setItem(COFFEE_DISMISSED_KEY, 'true');
+      coffeeSection.style.display = 'none';
+      coffeeSection.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  checkAndRevealCoffeeStrip();
+
+  /* ==========================================================================
+     INTERNACIONALIZACIÓN (ES / EN) Y ARRANQUE INICIAL
+     ========================================================================== */
+
+  function refreshAllLocalizedUI() {
+    if (window.i18n) window.i18n.applyDomTranslations();
+    updateCategoryLabels();
+    refreshVisitsUnitText();
+    updateOnlineUI();
+    renderSleepTimerLabel();
+    updateDonationLinks(selectedDonationAmount);
+    refreshPlayerStatusBadge();
+    renderSongHistory();
+    renderStations();
+    if (player.currentStation) {
+      updatePlayerUI(player.currentStation);
+    }
+  }
+
+  if (langToggleBtn && window.i18n) {
+    langToggleBtn.addEventListener('click', () => {
+      window.i18n.toggleLanguage();
+    });
+    window.i18n.onChange(() => {
+      refreshAllLocalizedUI();
+    });
+  }
+
+  // Sincronización con hash de URL (acceso directo PWA)
+  const initialHash = window.location.hash.replace('#', '');
+  const matchedStation = STATIONS.find((s) => s.id === initialHash);
   const initialStation = matchedStation || STATIONS[0];
+
+  refreshAllLocalizedUI();
   updatePlayerUI(initialStation);
-  // Arrancar inmediatamente el banner con la emisora inicial para que el buscador esté siempre disponible
   startNowPlayingEngine(initialStation);
 });

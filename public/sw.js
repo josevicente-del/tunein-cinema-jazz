@@ -5,7 +5,7 @@
  * y exclusión estricta de transmisiones de audio en directo para prevenir bloqueos de memoria.
  */
 
-const CACHE_NAME = 'tunein-cinema-jazz-v2.1';
+const CACHE_NAME = 'tunein-cinema-jazz-v2.2';
 
 // Recursos estáticos esenciales que componen la shell de la aplicación
 const PRECACHE_ASSETS = [
@@ -27,9 +27,11 @@ const PRECACHE_ASSETS = [
   '/assets/logos/radio-clasica.svg',
   '/assets/logos/cinemusic.svg',
   '/assets/logos/cinemix.svg',
+  '/assets/logos/soundtrack-radio-station.svg',
   '/assets/logos/0n-movies.svg',
   '/assets/logos/cinema-radio.svg',
   '/assets/logos/la-musica-y-el-cine.svg',
+  '/assets/logos/jazz-radio-bcn.svg',
   '/assets/logos/instrumental-jazz.svg',
   '/assets/logos/smooth-jazz.svg',
   '/assets/logos/jazzradio-berlin.svg',
@@ -94,6 +96,8 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('tunerplay.com') ||
     url.hostname.includes('mediasector.es') ||
     url.hostname.includes('ztnr.rtve.es') ||
+    url.hostname.includes('zeno.fm') ||
+    url.hostname.includes('surfernetwork.com') ||
     req.headers.get('accept')?.includes('audio')
   );
 

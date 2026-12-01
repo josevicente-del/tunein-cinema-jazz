@@ -139,6 +139,27 @@ const STATIONS = [
     isSpanish: false
   },
   {
+    id: 'soundtrack-radio-station',
+    name: 'Soundtrack Radio Station',
+    dial: 'Movie & Game Scores · Global',
+    genre: 'Bandas Sonoras de Cine, TV & Videojuegos',
+    category: 'soundtrack',
+    categories: ['soundtrack'],
+    group: 'soundtrack',
+    country: 'Países Bajos',
+    city: 'Ámsterdam / Global',
+    logo: 'assets/logos/soundtrack-radio-station.svg',
+    streamUrl: 'https://quincy.torontocast.com:2415/stream',
+    nowPlayingApi: 'https://quincy.torontocast.com:2415/status-json.xsl',
+    website: 'https://soundtrackradiostation.com/',
+    metadataType: 'icecast_cinemix',
+    hasLiveMetadata: true,
+    protocol: 'mp3',
+    description: 'Las mejores bandas sonoras de las grandes películas, series de televisión y videojuegos las 24 horas en emisión continua con metadatos en directo.',
+    isFeatured: true,
+    isSpanish: false
+  },
+  {
     id: 'cinema-radio-spain',
     name: 'Cinema Radio',
     dial: '192 kbps · Madrid',
@@ -262,6 +283,24 @@ const STATIONS = [
   // =========================================================================
   // SECCIÓN 2: JAZZ, BEBOP, SWING & LOUNGE
   // =========================================================================
+  {
+    id: 'jazz-radio-bcn',
+    name: 'Jazz Radio BCN',
+    dial: 'Live Jazz · Barcelona',
+    genre: 'Jazz Clásico, Contemporáneo & Vocal',
+    category: 'jazz',
+    categories: ['jazz', 'spanish'],
+    group: 'jazz',
+    country: 'España',
+    city: 'Barcelona',
+    logo: 'assets/logos/jazz-radio-bcn.svg',
+    streamUrl: 'https://stream.zeno.fm/u40kkya8hg8uv',
+    website: 'https://www.jazzradiobcn.com/',
+    protocol: 'mp3',
+    description: 'Emisora independiente de jazz en directo desde Barcelona. Selección cuidada las 24 horas de jazz clásico, swing, bossa nova, vocalistas y nuevos talentos de la escena jazzística.',
+    isFeatured: true,
+    isSpanish: true
+  },
   {
     id: 'instrumental-jazz',
     name: 'Instrumental Jazz',

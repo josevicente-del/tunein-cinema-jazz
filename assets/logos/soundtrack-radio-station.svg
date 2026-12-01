@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-srs" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="50%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="gold-srs" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glow-srs" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="320" height="180" rx="16" fill="url(#bg-srs)"/>
+  <rect x="1.5" y="1.5" width="317" height="177" rx="14.5" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-opacity="0.4"/>
+
+  <!-- Icono de Claqueta y Nota Cinematográfica -->
+  <g transform="translate(28, 42)">
+    <circle cx="44" cy="48" r="42" fill="#f59e0b" opacity="0.28" filter="url(#glow-srs)"/>
+    <rect width="88" height="96" rx="22" fill="url(#gold-srs)"/>
+    <rect x="18" y="26" width="52" height="44" rx="8" fill="#0f172a"/>
+    <path d="M18 37 H70" stroke="#fbbf24" stroke-width="2.5"/>
+    <path d="M27 26 L33 37 M41 26 L47 37 M55 26 L61 37" stroke="#fbbf24" stroke-width="2.5"/>
+    <polygon points="39,45 39,63 55,54" fill="#fbbf24"/>
+  </g>
+
+  <!-- Tipografía Soundtrack Radio Station -->
+  <g transform="translate(132, 42)">
+    <text x="0" y="20" fill="#ffffff" font-family="'Outfit', 'Inter', -apple-system, sans-serif" font-size="20" font-weight="900" letter-spacing="-0.4">SOUNDTRACK</text>
+    <text x="0" y="42" fill="#fbbf24" font-family="'Outfit', 'Inter', -apple-system, sans-serif" font-size="16" font-weight="800" letter-spacing="0.4">RADIO STATION</text>
+
+    <rect x="0" y="52" width="150" height="20" rx="10" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <text x="9" y="66" fill="#fde68a" font-family="'Inter', sans-serif" font-size="10" font-weight="700" letter-spacing="0.4">MOVIES · TV · GAMES</text>
+
+    <text x="0" y="92" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="11" font-weight="500">Original Film Scores 24/7</text>
+  </g>
+</svg>

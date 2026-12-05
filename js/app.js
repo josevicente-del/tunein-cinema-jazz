@@ -387,6 +387,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /**
+   * Normaliza una ruta de activo (logo/icono) para que funcione desde / y desde /en/.
+   * @param {string} assetPath
+   * @returns {string}
+   */
+  function resolveAssetUrl(assetPath) {
+    if (!assetPath) return '/assets/icons/icon-192.svg';
+    if (/^https?:\/\//i.test(assetPath) || assetPath.startsWith('/')) return assetPath;
+    return '/' + assetPath;
+  }
+
+  /**
    * Genera un texto alternativo descriptivo y orientado a SEO para el logo de cada emisora
    * (ej. "Logo de Radio Klara Valencia" en lugar de textos genéricos).
    * @param {Object} station
@@ -423,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `
       <article class="station-card ${isPlaying ? 'is-playing' : ''} ${isBuffering ? 'is-buffering' : ''}" data-id="${station.id}">
         <div class="station-card-media">
-          <img src="${station.logo}" alt="${getStationLogoAlt(station)}" class="station-logo" loading="lazy" />
+          <img src="${resolveAssetUrl(station.logo)}" alt="${getStationLogoAlt(station)}" class="station-logo" width="320" height="180" loading="lazy" />
           <div class="station-overlay">
             <button class="play-overlay-btn" aria-label="${tr('card.playAria', { name: station.name })}" data-action="play" data-id="${station.id}">
               ${isBuffering ? '<span class="mini-spinner"></span>' : isPlaying ? '❚❚' : '▶'}
@@ -554,12 +565,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     currentStationDial.textContent = dialText;
-    currentStationLogo.src = station.logo;
+    currentStationLogo.src = resolveAssetUrl(station.logo);
     currentStationLogo.alt = getStationLogoAlt(station);
     if (activeStationPill) activeStationPill.textContent = genreText;
 
     if (npAlbumArt && (!player.state || player.state !== 'PLAYING')) {
-      npAlbumArt.src = station.logo;
+      npAlbumArt.src = resolveAssetUrl(station.logo);
       npAlbumArt.alt = getStationLogoAlt(station);
     }
     if (npStationSource) {
@@ -738,12 +749,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (npAlbumArt) {
       const hasCustomArtwork = meta.artwork && meta.artwork !== station.logo;
-      npAlbumArt.src = meta.artwork || station.logo;
+      npAlbumArt.src = resolveAssetUrl(meta.artwork || station.logo);
       npAlbumArt.alt = hasCustomArtwork
         ? tr('alt.trackCover', { song: composer ? `${song} (${composer})` : song, station: station.name })
         : getStationLogoAlt(station);
       npAlbumArt.onerror = () => {
-        npAlbumArt.src = station.logo;
+        npAlbumArt.src = resolveAssetUrl(station.logo);
         npAlbumArt.alt = getStationLogoAlt(station);
       };
     }
@@ -805,7 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (npAlbumArt) {
-      npAlbumArt.src = station.logo;
+      npAlbumArt.src = resolveAssetUrl(station.logo);
       npAlbumArt.alt = getStationLogoAlt(station);
     }
 
@@ -965,7 +976,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (nowPlayingBanner) nowPlayingBanner.style.display = 'block';
     if (npAlbumArt) {
-      npAlbumArt.src = station.logo;
+      npAlbumArt.src = resolveAssetUrl(station.logo);
       npAlbumArt.alt = getStationLogoAlt(station);
     }
     if (npStationSource) {
@@ -1801,8 +1812,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (langToggleBtn && window.i18n) {
-    langToggleBtn.addEventListener('click', () => {
-      window.i18n.toggleLanguage();
+    // Guardar preferencia de idioma al hacer clic en los enlaces dedicados / y /en/
+    langToggleBtn.querySelectorAll('a[data-lang]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const chosen = link.getAttribute('data-lang');
+        if (chosen === 'es' || chosen === 'en') {
+          localStorage.setItem('tunein_lang', chosen);
+        }
+      });
     });
     window.i18n.onChange(() => {
       refreshAllLocalizedUI();

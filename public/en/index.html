@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TuneIn Cinema & Jazz — Live Film Soundtracks & Jazz Online Radio</title>
+  <meta name="description" content="Listen free to live film soundtracks, movie scores, and classic jazz online radio with zero pre-roll ads. Built-in Shazam song identifier & sleep timer.">
+  <meta name="author" content="TuneIn Cinema & Jazz">
+  <meta name="google-site-verification" content="google56714bedbddfa13e">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://tunein-cinema-jazz.vercel.app/en/">
+  <link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/">
+
+  <!-- Open Graph / Redes Sociales (PNG 1200x630 compatible con Facebook, WhatsApp y LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TuneIn Cinema & Jazz">
+  <meta property="og:url" content="https://tunein-cinema-jazz.vercel.app/en/">
+  <meta property="og:title" content="TuneIn Cinema & Jazz — Live Film Soundtracks & Jazz Online Radio">
+  <meta property="og:description" content="Ad-free live online radio stations dedicated to Film Soundtracks (OST) and Jazz, with a built-in free Shazam song identifier.">
+  <meta property="og:image" content="https://tunein-cinema-jazz.vercel.app/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TuneIn Cinema & Jazz — Radio Online de Bandas Sonoras y Jazz en Directo">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TuneIn Cinema & Jazz — Live Film Soundtracks & Jazz Online Radio">
+  <meta name="twitter:description" content="Ad-free movie soundtrack and jazz radio streaming with built-in Shazam acoustic identifier and sleep timer.">
+  <meta name="twitter:image" content="https://tunein-cinema-jazz.vercel.app/assets/og-image.png">
+  <meta name="twitter:image:alt" content="TuneIn Cinema & Jazz — Radio Online de Bandas Sonoras y Jazz en Directo">
+  
+  <!-- Configuración PWA y Compatibilidad Móvil -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#080b12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TuneIn Jazz">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon-192.svg">
+
+  <!-- Preconexión y carga no bloqueante de fuentes para optimizar FCP/LCP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
+
+  <link rel="stylesheet" href="/style.css">
+  <!-- Vercel Web Analytics para seguimiento y métricas en producción -->
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Datos Estructurados JSON-LD (Schema.org) para Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://tunein-cinema-jazz.vercel.app/en/#webapp",
+        "name": "TuneIn Cinema & Jazz",
+        "url": "https://tunein-cinema-jazz.vercel.app/en/",
+        "inLanguage": "en",
+        "description": "Free ad-free live online radio PWA for film soundtracks, movie scores, and classic jazz with built-in Shazam song identifier and sleep timer.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      },
+      {
+        "@type": "RadioBroadcastService",
+        "@id": "https://tunein-cinema-jazz.vercel.app/en/#radioservice",
+        "name": "TuneIn Cinema & Jazz Live Radio",
+        "serviceType": "Internet Radio",
+        "areaServed": "Worldwide",
+        "inLanguage": [
+          "en",
+          "es",
+          "fr"
+        ],
+        "genre": [
+          "Film Scores",
+          "Soundtracks",
+          "Jazz",
+          "Classical Music",
+          "Bebop",
+          "Swing"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tunein-cinema-jazz.vercel.app/en/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which film soundtrack radio stations are available online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can stream 24/7 movie, TV, and video game score stations including 0N Movies on Radio, StreamingSoundtracks.com, CINEMUSIC Radio France, Cinemix Radio, Soundtrack Radio Station, Cinema Radio Madrid, Radio Clásica (RNE), and Radio Klara Valencia."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I identify a song currently playing on the radio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Digital stations automatically display live song titles, composers, and cover art. For analog stations, tap Listen & Identify Now (AHA Music & Shazam acoustic engine) to detect any track in seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which live jazz radio stations can I listen to for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Listen to Jazz Radio BCN (Barcelona), TSF Jazz Paris, JazzRadio 106.8 Berlin, Instrumental Jazz, Smooth Jazz Lounge, 100% Acid Jazz, Jazz Radio Classic, and Adroit Jazz Underground."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free and can I install it as a mobile app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, TuneIn Cinema & Jazz is 100% free, ad-free, and installable as a Progressive Web App (PWA) on Android, iOS, and desktop with a built-in Sleep Timer."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://tunein-cinema-jazz.vercel.app/en/#station-list",
+        "name": "Live Film Soundtrack & Jazz Radio Stations",
+        "numberOfItems": 19,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "0N Movies on Radio",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/movies-on-radio.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "StreamingSoundtracks.com (Red 24seven.FM)",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/streaming-soundtracks.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "CINEMUSIC Radio Francia",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/cinemusic-radio-france.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Cinemix Radio",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/cinemix.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Soundtrack Radio Station",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/soundtrack-radio-station.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "Cinema Radio",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/cinema-radio-spain.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "La música y el cine (RNE)",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/la-musica-y-el-cine-rne.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "Radio Clásica (RNE)",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/radio-clasica-cine.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "Radio 3 (RNE)",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/radio-3.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "Radio Klara",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/radio-klara.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "name": "Radio 5 (RNE)",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/radio-5.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "name": "Jazz Radio BCN",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-bcn.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "name": "Instrumental Jazz",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/instrumental-jazz.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "name": "TSF Jazz París",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/tsf-jazz.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "name": "JazzRadio 106.8 Berlin",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/jazzradio-1068-berlin.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "name": "Smooth Jazz Lounge",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/smooth-jazz-lounge.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "name": "100% ACID JAZZ",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/acid-jazz.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "name": "Jazz Radio Classic",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-classic.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "name": "Adroit Jazz Underground",
+            "url": "https://tunein-cinema-jazz.vercel.app/emisoras/adroit-jazz.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Cabecera de navegación superior tipo TuneIn -->
+  <header class="main-header" id="main-header">
+    <div class="header-container">
+      <a href="#" class="brand-wrapper" id="brand-link" aria-label="TuneIn Cinema and Jazz Inicio">
+        <div class="brand-logo-icon">
+          <!-- Icono de antena/radio SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
+            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+            <circle cx="12" cy="12" r="2.5"></circle>
+            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+            <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">TuneIn</span>
+          <span class="brand-subtitle">Cinema & Jazz PWA</span>
+        </div>
+      </a>
+
+      <!-- Buscador de emisoras -->
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          id="search-input" 
+          class="search-input" 
+          placeholder="Buscar por emisora, ciudad, dial o género..." 
+          data-i18n-placeholder="search.placeholder"
+          data-i18n-aria="search.aria"
+          aria-label="Buscar emisoras de radio"
+        />
+      </div>
+
+      <!-- Acciones de cabecera: Temporizador, Identificador, PWA, Idioma e indicador de streaming -->
+      <div class="header-actions">
+        <!-- Selector de Temporizador de apagado (Sleep Timer) -->
+        <div class="sleep-timer-wrapper" id="sleep-timer-wrapper">
+          <button class="header-timer-btn" id="sleep-timer-btn" data-i18n-aria="header.timerTitle" data-i18n-title="header.timerTitle" aria-label="Temporizador de apagado" title="Temporizador de apagado (Sleep Timer)">
+            <span class="btn-icon">⏱️</span>
+            <span class="btn-text" id="sleep-timer-text" data-i18n="header.timer">Temporizador</span>
+          </button>
+          <div class="sleep-timer-dropdown" id="sleep-timer-dropdown" style="display: none;">
+            <div class="sleep-dropdown-header" data-i18n="header.timerHeader">Apagar radio en:</div>
+            <button class="sleep-opt-btn" data-minutes="15" data-i18n="header.timer15">15 minutos</button>
+            <button class="sleep-opt-btn" data-minutes="30" data-i18n="header.timer30">30 minutos</button>
+            <button class="sleep-opt-btn" data-minutes="45" data-i18n="header.timer45">45 minutos</button>
+            <button class="sleep-opt-btn" data-minutes="60" data-i18n="header.timer60">60 minutos (1 hora)</button>
+            <button class="sleep-opt-btn cancel-btn" data-minutes="0" data-i18n="header.timerCancel">Desactivar</button>
+          </div>
+        </div>
+
+        <!-- Botón de acceso directo al identificador de canciones en tiempo real -->
+        <button class="header-identify-btn" id="header-identify-btn" data-i18n-aria="header.identifyTitle" data-i18n-title="header.identifyTitle" aria-label="Identificar canción en emisión" title="Identificar canción en emisión">
+          <span class="btn-icon">🔍</span>
+          <span class="btn-text" data-i18n="header.identify">Identificar Música</span>
+        </button>
+
+        <!-- Botón de instalación nativa PWA -->
+        <button class="install-pwa-btn" id="install-pwa-btn" data-i18n-aria="header.installTitle" data-i18n-title="header.installTitle" aria-label="Instalar aplicación en dispositivo" title="Instalar App">
+          <span class="install-icon">📲</span>
+          <span class="install-text" data-i18n="header.install">Instalar App</span>
+        </button>
+
+        <!-- Interruptor SEO de idioma con URLs separadas (/ y /en/) -->
+        <nav class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Selector de idioma">
+          <a href="/" hreflang="es" class="lang-opt" data-lang="es">ES</a>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a href="/en/" hreflang="en" class="lang-opt is-active" data-lang="en">EN</a>
+        </nav>
+      </div>
+
+      <!-- Indicador de streaming en vivo y protocolo dual (reubicable sin overflow en móvil) -->
+      <div class="header-badge" id="live-indicator-badge">
+        <span class="pulse-dot"></span>
+        <span>HLS + MP3 LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de Estadísticas en Vivo (Contadores de Visitantes Online y Totales) -->
+  <section class="stats-bar-wrapper" id="stats-section" aria-label="Estadísticas de audiencia en tiempo real">
+    <div class="stats-bar-container">
+      
+      <div class="stat-card stat-online" title="Oyentes y visitantes navegando y sintonizando en este momento">
+        <span class="live-dot-pulse" aria-hidden="true"></span>
+        <div class="stat-text-group">
+          <span class="stat-label" data-i18n="stats.onlineLabel">En Línea Ahora</span>
+          <div class="stat-value-row">
+            <span class="stat-number" id="online-counter">1</span>
+            <span class="stat-unit" id="online-unit" data-i18n="stats.onlineVisitorOne">visitante conectado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-divider" aria-hidden="true"></div>
+
+      <div class="stat-card stat-total" title="Visitas acumuladas globales reales registradas en la nube">
+        <span class="stat-icon-badge" aria-hidden="true">👥</span>
+        <div class="stat-text-group">
+          <span class="stat-label" data-i18n="stats.totalLabel">Visitas Reales</span>
+          <div class="stat-value-row">
+            <span class="stat-number" id="total-counter">--</span>
+            <span class="stat-unit" id="total-unit" data-i18n="stats.totalMany">visitas totales</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-divider" aria-hidden="true"></div>
+
+      <div class="stat-card stat-pwa-status" title="Estado de la aplicación web progresiva">
+        <span class="pwa-badge-icon" aria-hidden="true">⚡</span>
+        <div class="stat-text-group">
+          <span class="stat-label" data-i18n="stats.pwaLabel">Modo PWA</span>
+          <span class="stat-value-text" id="pwa-status-text" data-i18n="stats.pwaValue">Instalable & Offline Shell</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contenido Principal -->
+  <main class="main-content" id="main-content">
+    
+    <!-- Hero Banner informativo con estética cinematográfica -->
+    <section class="hero-banner" id="hero-banner" aria-labelledby="hero-title">
+      <span class="hero-tag" data-i18n="hero.tag">Exclusive Curated Radio Collection</span>
+      <h1 class="hero-title" id="hero-title" data-i18n-html="hero.titleHtml">
+        Live <span>Film Soundtracks</span> &amp; <span>Jazz</span> Online Radio
+      </h1>
+      <p class="hero-desc" data-i18n-html="hero.descHtml">
+        Sintoniza las mejores bandas sonoras, composiciones cinematográficas y los gigantes del jazz clásico y contemporáneo.
+        Con emisión directa garantizada de <strong>Radio Klara (Valencia)</strong>, <strong>Radio 3 (RNE)</strong> y <strong>Radio 5 (RNE)</strong>.
+      </p>
+
+      <div class="hero-features">
+        <div class="hero-feature-item">
+          <span data-i18n="hero.feat1">⚡ Protocolo Adaptativo HLS + Icecast Direct</span>
+        </div>
+        <div class="hero-feature-item">
+          <span data-i18n="hero.feat2">🛡️ Proxy de Metadatos sin Bloqueos CORS</span>
+        </div>
+        <div class="hero-feature-item">
+          <span data-i18n="hero.feat3">📱 Progressive Web App (PWA) Lista</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de selección de categorías / filtros -->
+    <nav class="filter-bar" id="category-filter-bar" aria-label="Filtro de categorías de radio">
+      <button class="filter-btn active" data-category="all" id="filter-all">Todas las Emisoras (17)</button>
+      <button class="filter-btn" data-category="soundtrack" id="filter-soundtrack">🎬 Bandas Sonoras &amp; Cine (10)</button>
+      <button class="filter-btn" data-category="jazz" id="filter-jazz">🎷 Jazz &amp; Bebop (9)</button>
+      <button class="filter-btn" data-category="spanish" id="filter-spanish">🇪🇸 Emisoras Españolas (6)</button>
+      <button class="filter-btn" data-category="favorites" id="filter-favorites" data-i18n="filter.favorites">★ Mis Favoritas</button>
+    </nav>
+
+    <!-- Banner Dinámico en Vivo: Canción que está sonando, Carátula del disco, Compositor y Buscador Interactivo -->
+    <section class="now-playing-banner" id="now-playing-banner" aria-label="Información de la canción en reproducción e identificador musical">
+      <div class="np-banner-card" id="np-banner-card">
+        <div class="np-artwork-wrap">
+          <img 
+            src="/assets/logos/0n-movies.svg" 
+            alt="Logo de 0N Movies on Radio Berlín" 
+            class="np-album-art" 
+            id="np-album-art"
+            width="165"
+            height="165"
+          />
+        </div>
+        <div class="np-info-wrap">
+          <div class="np-header-row">
+            <span class="np-badge-live" id="np-badge-container">
+              <span class="pulse-dot"></span>
+              <span id="np-badge-text" data-i18n="np.badgeLive">SONANDO AHORA</span>
+            </span>
+            <span class="np-station-source" id="np-station-source">0N Movies on Radio (Berlín)</span>
+          </div>
+
+          <p class="np-song-title" id="np-song-title" role="status" aria-live="polite">0N Movies on Radio · Música de Cine &amp; Hollywood</p>
+
+          <!-- Oculto por defecto hasta que existan metadatos reales verificados (cero placeholders) -->
+          <div class="np-meta-row" id="np-meta-row" style="display: none;">
+            <div class="np-composer-tag" id="np-composer-wrap" style="display: none;">
+              <span class="np-icon">🎼</span>
+              <span class="np-label" data-i18n="np.composerLabel">Compositor:</span>
+              <strong id="np-composer-name"></strong>
+            </div>
+            <div class="np-album-tag" id="np-album-wrap" style="display: none;">
+              <span class="np-icon">🎬</span>
+              <span class="np-label" data-i18n="np.albumLabel">Banda Sonora / Álbum:</span>
+              <strong id="np-album-name"></strong>
+            </div>
+          </div>
+
+          <!-- Información EPG de emisión analógica (Programa, Horario, Locutor y Web Oficial) -->
+          <div class="np-epg-details" id="np-epg-details" style="display: none;">
+            <div class="np-epg-meta">
+              <span class="np-epg-presenter" id="np-epg-presenter"></span>
+              <span class="np-epg-timeslot" id="np-epg-timeslot"></span>
+              <span class="np-epg-genre" id="np-epg-genre"></span>
+              <span class="np-epg-source-tag" id="np-epg-source-tag"></span>
+            </div>
+            <p class="np-epg-desc" id="np-epg-desc"></p>
+            <div class="np-epg-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="np-epg-link" id="np-epg-link">
+                <span data-i18n="np.epgLink">📋 Ver Escaleta &amp; Playlist Oficial</span>
+              </a>
+              <button type="button" class="np-refresh-web-btn" id="np-refresh-web-btn" data-i18n-title="np.epgRefresh" title="Consultar programación directa de la web de la emisora">
+                <span data-i18n="np.epgRefresh">🔄 Consultar Web de la Emisora</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Módulo de Reconocimiento Acústico en Vivo Tipo AHA Music & Shazam -->
+          <div class="aha-shazam-box" id="aha-shazam-box">
+            <div class="aha-shazam-card">
+              <div class="aha-shazam-info">
+                <span class="aha-icon-badge">🎙️</span>
+                <div>
+                  <h3 class="aha-title" data-i18n="aha.title">Identificador Acústico (Tipo AHA Music &amp; Shazam)</h3>
+                  <p class="aha-desc" data-i18n="aha.desc">Pulsa para escuchar la música que suena y detectar título, compositor y carátula al instante.</p>
+                </div>
+              </div>
+              <button type="button" class="aha-listen-btn" id="aha-listen-btn" data-i18n-title="aha.btnIdle" title="Pulsar para escuchar e identificar">
+                <span class="aha-sonar-wave" aria-hidden="true"></span>
+                <span class="aha-btn-icon">⚡</span>
+                <span id="aha-btn-text" data-i18n="aha.btnIdle">Escuchar e Identificar Ahora</span>
+              </button>
+            </div>
+            <!-- Estado en vivo del reconocedor acústico -->
+            <div class="aha-status-indicator" id="aha-status-indicator" style="display: none;">
+              <span class="aha-spinner"></span>
+              <span id="aha-status-text"></span>
+            </div>
+          </div>
+
+          <!-- Buscador Interactivo en Tiempo Real (Permanente y con Búsqueda Rápida) -->
+          <div class="np-search-container" id="np-search-container">
+            <div class="np-search-bar-header">
+              <span class="np-search-icon">🔍</span>
+              <span class="np-search-label" data-i18n="manual.label">Buscador Manual e Identificador de Canciones:</span>
+              <span class="np-search-sublabel" data-i18n="manual.sublabel">Encuentra al instante carátula HD, compositor y tema oficial</span>
+            </div>
+            <form class="np-search-form" id="np-search-form" onsubmit="return false;">
+              <input 
+                type="text" 
+                id="np-search-input" 
+                class="np-search-input" 
+                placeholder="Escribe compositor (Morricone, Williams, Zimmer...), película o verso..." 
+                data-i18n-placeholder="manual.placeholder"
+                autocomplete="off"
+              />
+              <button type="submit" id="np-search-btn" class="np-search-btn">
+                <span data-i18n="manual.btn">🔍 Identificar Canción</span>
+              </button>
+            </form>
+
+            <!-- Sugerencias de Búsqueda Rápida (1 Clic) -->
+            <div class="np-quick-tags" id="np-quick-tags">
+              <span class="np-quick-label" data-i18n="manual.quickLabel">Compositores rápidos:</span>
+              <button type="button" class="np-quick-tag" data-query="Ennio Morricone">Ennio Morricone</button>
+              <button type="button" class="np-quick-tag" data-query="John Williams">John Williams</button>
+              <button type="button" class="np-quick-tag" data-query="Hans Zimmer">Hans Zimmer</button>
+              <button type="button" class="np-quick-tag" data-query="Miles Davis">Miles Davis</button>
+              <button type="button" class="np-quick-tag" data-query="Bernard Herrmann">Bernard Herrmann</button>
+              <button type="button" class="np-quick-tag" data-query="John Coltrane">John Coltrane</button>
+            </div>
+
+            <!-- Contenedor dinámico de resultados de identificación -->
+            <div class="np-search-results" id="np-search-results" style="display: none;"></div>
+
+            <!-- Historial de Temas Identificados Recientemente -->
+            <div class="np-history-container" id="np-history-container">
+              <div class="np-history-header">
+                <span class="np-history-title" data-i18n="history.title">🕒 Historial de Pistas Identificadas</span>
+                <button type="button" class="np-history-clear-btn" id="np-history-clear-btn" data-i18n="history.clear" data-i18n-title="history.clear" title="Limpiar historial">Borrar historial</button>
+              </div>
+              <div class="np-history-list" id="np-history-list">
+                <span class="np-history-empty" data-i18n="history.empty">Aún no se ha identificado ninguna canción en esta sesión.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de emisoras recomendadas / destacadas -->
+    <section class="featured-section" id="featured-section" aria-labelledby="featured-heading">
+      <div class="section-title-wrap">
+        <h2 class="section-title" id="featured-heading" data-i18n="section.featuredTitle">Featured Stations</h2>
+        <span class="section-subtitle" data-i18n="section.featuredSub">Sintonización instantánea</span>
+      </div>
+      <div class="featured-row" id="featured-row">
+        <!-- SSG:FEATURED_START -->
+<article class="station-card" data-id="movies-on-radio">
+        <div class="station-card-media">
+          <img src="/assets/logos/0n-movies.svg" alt="Logo of 0N Movies on Radio Berlín" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play 0N Movies on Radio" data-action="play" data-id="movies-on-radio">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="movies-on-radio">★</button>
+          <span class="soundtrack-lead-badge">★ 24/7 BSO</span>
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">0N Movies on Radio</h3>
+          </div>
+          <p class="station-dial">Film Soundtracks · Berlín</p>
+          <p class="station-genre-tag">Música de Cine &amp; Hollywood</p>
+          
+          <a href="/emisoras/movies-on-radio.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="streaming-soundtracks">
+        <div class="station-card-media">
+          <img src="/assets/logos/streaming-soundtracks.svg" alt="Logo of StreamingSoundtracks.com (Red 24seven.FM) EE.UU." class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play StreamingSoundtracks.com (Red 24seven.FM)" data-action="play" data-id="streaming-soundtracks">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="streaming-soundtracks">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">StreamingSoundtracks.com (Red 24seven.FM)</h3>
+          </div>
+          <p class="station-dial">Film, TV &amp; Game Scores · USA</p>
+          <p class="station-genre-tag">Música de Cine, Series &amp; Videojuegos</p>
+          
+          <a href="/emisoras/streaming-soundtracks.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="cinemusic-radio-france">
+        <div class="station-card-media">
+          <img src="/assets/logos/cinemusic.svg" alt="Logo of CINEMUSIC Radio Francia París" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play CINEMUSIC Radio Francia" data-action="play" data-id="cinemusic-radio-france">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="cinemusic-radio-france">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">CINEMUSIC Radio Francia</h3>
+          </div>
+          <p class="station-dial">Musique de Film · París</p>
+          <p class="station-genre-tag">Música de Cine &amp; Soundtracks</p>
+          
+          <a href="/emisoras/cinemusic-radio-france.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="cinemix">
+        <div class="station-card-media">
+          <img src="/assets/logos/cinemix.svg" alt="Logo of Cinemix Radio Internacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Cinemix Radio" data-action="play" data-id="cinemix">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="cinemix">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Cinemix Radio</h3>
+          </div>
+          <p class="station-dial">Original Scores · Global</p>
+          <p class="station-genre-tag">Bandas Sonoras Originales</p>
+          
+          <a href="/emisoras/cinemix.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="soundtrack-radio-station">
+        <div class="station-card-media">
+          <img src="/assets/logos/soundtrack-radio-station.svg" alt="Logo of Soundtrack Radio Station Ámsterdam / Global" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Soundtrack Radio Station" data-action="play" data-id="soundtrack-radio-station">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="soundtrack-radio-station">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Soundtrack Radio Station</h3>
+          </div>
+          <p class="station-dial">Movie &amp; Game Scores · Global</p>
+          <p class="station-genre-tag">Bandas Sonoras de Cine, TV &amp; Videojuegos</p>
+          
+          <a href="/emisoras/soundtrack-radio-station.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="cinema-radio-spain">
+        <div class="station-card-media">
+          <img src="/assets/logos/cinema-radio.svg" alt="Logo of Cinema Radio Madrid" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Cinema Radio" data-action="play" data-id="cinema-radio-spain">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="cinema-radio-spain">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Cinema Radio</h3>
+          </div>
+          <p class="station-dial">192 kbps · Madrid</p>
+          <p class="station-genre-tag">Bandas Sonoras &amp; Música de Cine</p>
+          
+          <a href="/emisoras/cinema-radio-spain.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="la-musica-y-el-cine-rne">
+        <div class="station-card-media">
+          <img src="/assets/logos/la-musica-y-el-cine.svg" alt="Logo of La música y el cine (RNE) Madrid / Nacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play La música y el cine (RNE)" data-action="play" data-id="la-musica-y-el-cine-rne">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="la-musica-y-el-cine-rne">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">La música y el cine (RNE)</h3>
+          </div>
+          <p class="station-dial">Radio 5 · RNE Audio</p>
+          <p class="station-genre-tag">Monográficos de Bandas Sonoras</p>
+          
+          <a href="/emisoras/la-musica-y-el-cine-rne.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="radio-clasica-cine">
+        <div class="station-card-media">
+          <img src="/assets/logos/radio-clasica.svg" alt="Logo of Radio Clásica (RNE) Madrid / Nacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Radio Clásica (RNE)" data-action="play" data-id="radio-clasica-cine">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="radio-clasica-cine">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Radio Clásica (RNE)</h3>
+          </div>
+          <p class="station-dial">Cine &amp; Sinfonía · RTVE</p>
+          <p class="station-genre-tag">Bandas Sonoras &amp; Sinfónico</p>
+          
+          <a href="/emisoras/radio-clasica-cine.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="radio-3">
+        <div class="station-card-media">
+          <img src="/assets/logos/radio-3.svg" alt="Logo of Radio 3 (RNE) Madrid / Nacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Radio 3 (RNE)" data-action="play" data-id="radio-3">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="radio-3">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Radio 3 (RNE)</h3>
+          </div>
+          <p class="station-dial">Nacional · RTVE Audio</p>
+          <p class="station-genre-tag">Cine, Bandas Sonoras &amp; Jazz</p>
+          
+          <a href="/emisoras/radio-3.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="radio-klara">
+        <div class="station-card-media">
+          <img src="/assets/logos/radio-klara.svg" alt="Logo of Radio Klara Valencia" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Radio Klara" data-action="play" data-id="radio-klara">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="radio-klara">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Radio Klara</h3>
+          </div>
+          <p class="station-dial">104.4 FM · València</p>
+          <p class="station-genre-tag">Bandas Sonoras (Jue/Dom/Mar) &amp; Jazz</p>
+          
+          <a href="/emisoras/radio-klara.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="radio-5">
+        <div class="station-card-media">
+          <img src="/assets/logos/radio-5.svg" alt="Logo of Radio 5 (RNE) Madrid / Nacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Radio 5 (RNE)" data-action="play" data-id="radio-5">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="radio-5">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Radio 5 (RNE)</h3>
+          </div>
+          <p class="station-dial">Todo Noticias · RTVE</p>
+          <p class="station-genre-tag">Cine, Cultura &amp; Noticias</p>
+          
+          <a href="/emisoras/radio-5.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="jazz-radio-bcn">
+        <div class="station-card-media">
+          <img src="/assets/logos/jazz-radio-bcn.svg" alt="Logo of Jazz Radio BCN Barcelona" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Jazz Radio BCN" data-action="play" data-id="jazz-radio-bcn">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="jazz-radio-bcn">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Jazz Radio BCN</h3>
+          </div>
+          <p class="station-dial">Live Jazz · Barcelona</p>
+          <p class="station-genre-tag">Jazz Clásico, Contemporáneo &amp; Vocal</p>
+          
+          <a href="/emisoras/jazz-radio-bcn.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="instrumental-jazz">
+        <div class="station-card-media">
+          <img src="/assets/logos/instrumental-jazz.svg" alt="Logo of Instrumental Jazz Internacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Instrumental Jazz" data-action="play" data-id="instrumental-jazz">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="instrumental-jazz">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Instrumental Jazz</h3>
+          </div>
+          <p class="station-dial">Acoustic Solo · Global</p>
+          <p class="station-genre-tag">Jazz Instrumental &amp; Acústico</p>
+          
+          <a href="/emisoras/instrumental-jazz.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="tsf-jazz">
+        <div class="station-card-media">
+          <img src="/assets/logos/tsf-jazz.svg" alt="Logo of TSF Jazz París París" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play TSF Jazz París" data-action="play" data-id="tsf-jazz">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="tsf-jazz">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">TSF Jazz París</h3>
+          </div>
+          <p class="station-dial">89.9 FM · París</p>
+          <p class="station-genre-tag">Jazz Tradicional, Swing &amp; Bebop</p>
+          
+          <a href="/emisoras/tsf-jazz.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="jazzradio-1068-berlin">
+        <div class="station-card-media">
+          <img src="/assets/logos/jazzradio-berlin.svg" alt="Logo of JazzRadio 106.8 Berlin Berlín" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play JazzRadio 106.8 Berlin" data-action="play" data-id="jazzradio-1068-berlin">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="jazzradio-1068-berlin">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">JazzRadio 106.8 Berlin</h3>
+          </div>
+          <p class="station-dial">106.8 FM · Berlín</p>
+          <p class="station-genre-tag">Cool Jazz &amp; Swing Cosmopolita</p>
+          
+          <a href="/emisoras/jazzradio-1068-berlin.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="smooth-jazz-lounge">
+        <div class="station-card-media">
+          <img src="/assets/logos/smooth-jazz.svg" alt="Logo of Smooth Jazz Lounge Internacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Smooth Jazz Lounge" data-action="play" data-id="smooth-jazz-lounge">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="smooth-jazz-lounge">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Smooth Jazz Lounge</h3>
+          </div>
+          <p class="station-dial">Lounge &amp; Chillout HD</p>
+          <p class="station-genre-tag">Smooth Jazz &amp; Chill Lounge</p>
+          
+          <a href="/emisoras/smooth-jazz-lounge.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="acid-jazz">
+        <div class="station-card-media">
+          <img src="/assets/logos/acid-jazz.svg" alt="Logo of 100% ACID JAZZ Londres / Global" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play 100% ACID JAZZ" data-action="play" data-id="acid-jazz">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="acid-jazz">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">100% ACID JAZZ</h3>
+          </div>
+          <p class="station-dial">Groove &amp; Funk Club · Londres</p>
+          <p class="station-genre-tag">Acid Jazz, Funk &amp; Rare Groove</p>
+          
+          <a href="/emisoras/acid-jazz.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+        <!-- SSG:FEATURED_END -->
+      </div>
+    </section>
+
+    <!-- Catálogo general de emisoras -->
+    <section class="catalog-section" id="catalog-section" aria-labelledby="catalog-heading">
+      <div class="section-title-wrap">
+        <h2 class="section-title" id="catalog-heading" data-i18n="section.catalogTitle">Full Broadcast Dial</h2>
+        <span class="section-subtitle" id="catalog-subtitle">19 canales seleccionados en directo</span>
+      </div>
+      <div class="stations-grid" id="stations-grid">
+        <!-- SSG:CATALOG_START -->
+<div class="group-section-wrapper" id="group-soundtrack">
+          <div class="group-header">
+            <div class="group-title-wrap">
+              <h3 class="group-title">🎬 Film Scores &amp; Cinema Music</h3>
+              <p class="group-subtitle">Cinematic scores, Hollywood classics, symphonic composers, and curated sessions</p>
+            </div>
+            <span class="group-counter-pill">11 stations</span>
+          </div>
+          <div class="group-grid">
+            <article class="station-card" data-id="movies-on-radio">
+        <div class="station-card-media">
+          <img src="/assets/logos/0n-movies.svg" alt="Logo of 0N Movies on Radio Berlín" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play 0N Movies on Radio" data-action="play" data-id="movies-on-radio">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="movies-on-radio">★</button>
+          <span class="soundtrack-lead-badge">★ 24/7 BSO</span>
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">0N Movies on Radio</h3>
+          </div>
+          <p class="station-dial">Film Soundtracks · Berlín</p>
+          <p class="station-genre-tag">Música de Cine &amp; Hollywood</p>
+          <p class="station-desc">Emisora líder mundial en bandas sonoras cinematográficas las 24 horas: Hollywood, ciencia ficción, cine negro, superproducciones y temas inolvidables sin cortes.</p>
+          <a href="/emisoras/movies-on-radio.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="streaming-soundtracks">
+        <div class="station-card-media">
+          <img src="/assets/logos/streaming-soundtracks.svg" alt="Logo of StreamingSoundtracks.com (Red 24seven.FM) EE.UU." class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play StreamingSoundtracks.com (Red 24seven.FM)" data-action="play" data-id="streaming-soundtracks">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="streaming-soundtracks">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">StreamingSoundtracks.com (Red 24seven.FM)</h3>
+          </div>
+          <p class="station-dial">Film, TV &amp; Game Scores · USA</p>
+          <p class="station-genre-tag">Música de Cine, Series &amp; Videojuegos</p>
+          <p class="station-desc">La emisora insignia de la red 24seven.FM dedicada exclusivamente a bandas sonoras de películas, series y videojuegos (John Williams, Ennio Morricone, Hans Zimmer) con sistema de peticiones de la comunidad 24/7.</p>
+          <a href="/emisoras/streaming-soundtracks.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="cinemusic-radio-france">
+        <div class="station-card-media">
+          <img src="/assets/logos/cinemusic.svg" alt="Logo of CINEMUSIC Radio Francia París" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play CINEMUSIC Radio Francia" data-action="play" data-id="cinemusic-radio-france">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="cinemusic-radio-france">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">CINEMUSIC Radio Francia</h3>
+          </div>
+          <p class="station-dial">Musique de Film · París</p>
+          <p class="station-genre-tag">Música de Cine &amp; Soundtracks</p>
+          <p class="station-desc">La gran radio francesa de música de cine. Grandes bandas sonoras francesas e internacionales, temas orquestales y compositores legendarios (Morricone, Delerue, Williams).</p>
+          <a href="/emisoras/cinemusic-radio-france.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="cinemix">
+        <div class="station-card-media">
+          <img src="/assets/logos/cinemix.svg" alt="Logo of Cinemix Radio Internacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Cinemix Radio" data-action="play" data-id="cinemix">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="cinemix">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Cinemix Radio</h3>
+          </div>
+          <p class="station-dial">Original Scores · Global</p>
+          <p class="station-genre-tag">Bandas Sonoras Originales</p>
+          <p class="station-desc">La emisora de referencia internacional en bandas sonoras de películas: John Williams, Ennio Morricone, Hans Zimmer, Jerry Goldsmith, Howard Shore y partituras de culto.</p>
+          <a href="/emisoras/cinemix.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="soundtrack-radio-station">
+        <div class="station-card-media">
+          <img src="/assets/logos/soundtrack-radio-station.svg" alt="Logo of Soundtrack Radio Station Ámsterdam / Global" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Soundtrack Radio Station" data-action="play" data-id="soundtrack-radio-station">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="soundtrack-radio-station">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Soundtrack Radio Station</h3>
+          </div>
+          <p class="station-dial">Movie &amp; Game Scores · Global</p>
+          <p class="station-genre-tag">Bandas Sonoras de Cine, TV &amp; Videojuegos</p>
+          <p class="station-desc">Las mejores bandas sonoras de las grandes películas, series de televisión y videojuegos las 24 horas en emisión continua con metadatos en directo.</p>
+          <a href="/emisoras/soundtrack-radio-station.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="cinema-radio-spain">
+        <div class="station-card-media">
+          <img src="/assets/logos/cinema-radio.svg" alt="Logo of Cinema Radio Madrid" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Cinema Radio" data-action="play" data-id="cinema-radio-spain">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="cinema-radio-spain">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Cinema Radio</h3>
+          </div>
+          <p class="station-dial">192 kbps · Madrid</p>
+          <p class="station-genre-tag">Bandas Sonoras &amp; Música de Cine</p>
+          <p class="station-desc">Emisora temática española transmitiendo las 24 horas lo mejor de la música cinematográfica, bandas sonoras originales, partituras orquestales y clásicos de Hollywood.</p>
+          <a href="/emisoras/cinema-radio-spain.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="la-musica-y-el-cine-rne">
+        <div class="station-card-media">
+          <img src="/assets/logos/la-musica-y-el-cine.svg" alt="Logo of La música y el cine (RNE) Madrid / Nacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play La música y el cine (RNE)" data-action="play" data-id="la-musica-y-el-cine-rne">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="la-musica-y-el-cine-rne">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">La música y el cine (RNE)</h3>
+          </div>
+          <p class="station-dial">Radio 5 · RNE Audio</p>
+          <p class="station-genre-tag">Monográficos de Bandas Sonoras</p>
+          <p class="station-desc">Espacio monográfico de Radio 5 (RNE) dirigido por Daniel Gamboa dedicado en exclusiva a la historia de las bandas sonoras y sus grandes compositores.</p>
+          <a href="/emisoras/la-musica-y-el-cine-rne.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="radio-clasica-cine">
+        <div class="station-card-media">
+          <img src="/assets/logos/radio-clasica.svg" alt="Logo of Radio Clásica (RNE) Madrid / Nacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Radio Clásica (RNE)" data-action="play" data-id="radio-clasica-cine">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="radio-clasica-cine">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Radio Clásica (RNE)</h3>
+          </div>
+          <p class="station-dial">Cine &amp; Sinfonía · RTVE</p>
+          <p class="station-genre-tag">Bandas Sonoras &amp; Sinfónico</p>
+          <p class="station-desc">Programas especializados en bandas sonoras cinematográficas, suites orquestales para cine y compositores clásicos del séptimo arte transmitidos en alta definición acústica.</p>
+          <a href="/emisoras/radio-clasica-cine.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="radio-3">
+        <div class="station-card-media">
+          <img src="/assets/logos/radio-3.svg" alt="Logo of Radio 3 (RNE) Madrid / Nacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Radio 3 (RNE)" data-action="play" data-id="radio-3">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="radio-3">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Radio 3 (RNE)</h3>
+          </div>
+          <p class="station-dial">Nacional · RTVE Audio</p>
+          <p class="station-genre-tag">Cine, Bandas Sonoras &amp; Jazz</p>
+          <p class="station-desc">La emisora de referencia cultural y musical de RNE. Hogar de emblemáticos programas dedicados al séptimo arte (&quot;El Séptimo Vicio&quot;), monográficos de bandas sonoras y sesiones de jazz.</p>
+          <a href="/emisoras/radio-3.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="radio-klara">
+        <div class="station-card-media">
+          <img src="/assets/logos/radio-klara.svg" alt="Logo of Radio Klara Valencia" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Radio Klara" data-action="play" data-id="radio-klara">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="radio-klara">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Radio Klara</h3>
+          </div>
+          <p class="station-dial">104.4 FM · València</p>
+          <p class="station-genre-tag">Bandas Sonoras (Jue/Dom/Mar) &amp; Jazz</p>
+          <p class="station-desc">Histórica emisora libre de Valencia (desde 1982). Programación especial de Bandas Sonoras: Jueves de 22:00 a 24:00, Domingos de 22:00 a 24:00 y Martes de 02:00 a 04:00. Resto de la semana: Jazz &amp; Blues.</p>
+          <a href="/emisoras/radio-klara.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="radio-5">
+        <div class="station-card-media">
+          <img src="/assets/logos/radio-5.svg" alt="Logo of Radio 5 (RNE) Madrid / Nacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Radio 5 (RNE)" data-action="play" data-id="radio-5">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="radio-5">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Radio 5 (RNE)</h3>
+          </div>
+          <p class="station-dial">Todo Noticias · RTVE</p>
+          <p class="station-genre-tag">Cine, Cultura &amp; Noticias</p>
+          <p class="station-desc">Canal de información continua de Radio Nacional de España. Incluye boletines culturales, espacios de crítica cinematográfica (&quot;De película&quot;), estrenos de cartelera y entrevistas de cine.</p>
+          <a href="/emisoras/radio-5.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+          </div>
+        </div>
+<div class="group-section-wrapper" id="group-jazz">
+          <div class="group-header">
+            <div class="group-title-wrap">
+              <h3 class="group-title">🎷 Jazz, Bebop, Swing &amp; Lounge</h3>
+              <p class="group-subtitle">Acoustic jazz masters, cosmopolitan swing, smooth jazz, and rare groove</p>
+            </div>
+            <span class="group-counter-pill">8 stations</span>
+          </div>
+          <div class="group-grid">
+            <article class="station-card" data-id="jazz-radio-bcn">
+        <div class="station-card-media">
+          <img src="/assets/logos/jazz-radio-bcn.svg" alt="Logo of Jazz Radio BCN Barcelona" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Jazz Radio BCN" data-action="play" data-id="jazz-radio-bcn">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="jazz-radio-bcn">★</button>
+          
+          <span class="spain-badge">Spain</span>
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Jazz Radio BCN</h3>
+          </div>
+          <p class="station-dial">Live Jazz · Barcelona</p>
+          <p class="station-genre-tag">Jazz Clásico, Contemporáneo &amp; Vocal</p>
+          <p class="station-desc">Emisora independiente de jazz en directo desde Barcelona. Selección cuidada las 24 horas de jazz clásico, swing, bossa nova, vocalistas y nuevos talentos de la escena jazzística.</p>
+          <a href="/emisoras/jazz-radio-bcn.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="instrumental-jazz">
+        <div class="station-card-media">
+          <img src="/assets/logos/instrumental-jazz.svg" alt="Logo of Instrumental Jazz Internacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Instrumental Jazz" data-action="play" data-id="instrumental-jazz">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="instrumental-jazz">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Instrumental Jazz</h3>
+          </div>
+          <p class="station-dial">Acoustic Solo · Global</p>
+          <p class="station-genre-tag">Jazz Instrumental &amp; Acústico</p>
+          <p class="station-desc">Piezas instrumentales de jazz puro sin pistas vocales: contrabajo, piano acústico de cola, saxofón tenor y batería en grabaciones magistrales.</p>
+          <a href="/emisoras/instrumental-jazz.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="tsf-jazz">
+        <div class="station-card-media">
+          <img src="/assets/logos/tsf-jazz.svg" alt="Logo of TSF Jazz París París" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play TSF Jazz París" data-action="play" data-id="tsf-jazz">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="tsf-jazz">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">TSF Jazz París</h3>
+          </div>
+          <p class="station-dial">89.9 FM · París</p>
+          <p class="station-genre-tag">Jazz Tradicional, Swing &amp; Bebop</p>
+          <p class="station-desc">La mítica emisora francesa de jazz. Sonido acústico impecable con los gigantes del swing, cool jazz, hard bop y vocalistas selectos de París.</p>
+          <a href="/emisoras/tsf-jazz.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="jazzradio-1068-berlin">
+        <div class="station-card-media">
+          <img src="/assets/logos/jazzradio-berlin.svg" alt="Logo of JazzRadio 106.8 Berlin Berlín" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play JazzRadio 106.8 Berlin" data-action="play" data-id="jazzradio-1068-berlin">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="jazzradio-1068-berlin">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">JazzRadio 106.8 Berlin</h3>
+          </div>
+          <p class="station-dial">106.8 FM · Berlín</p>
+          <p class="station-genre-tag">Cool Jazz &amp; Swing Cosmopolita</p>
+          <p class="station-desc">La emisora de jazz por excelencia de la capital alemana. Selección cosmopolita de swing, cool jazz y soul jazz en directo desde Berlín.</p>
+          <a href="/emisoras/jazzradio-1068-berlin.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="smooth-jazz-lounge">
+        <div class="station-card-media">
+          <img src="/assets/logos/smooth-jazz.svg" alt="Logo of Smooth Jazz Lounge Internacional" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Smooth Jazz Lounge" data-action="play" data-id="smooth-jazz-lounge">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="smooth-jazz-lounge">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Smooth Jazz Lounge</h3>
+          </div>
+          <p class="station-dial">Lounge &amp; Chillout HD</p>
+          <p class="station-genre-tag">Smooth Jazz &amp; Chill Lounge</p>
+          <p class="station-desc">Melodías aterciopeladas de smooth jazz, saxofón sensual, ritmos downtempo y la atmósfera relajante de los lounges más selectos del mundo.</p>
+          <a href="/emisoras/smooth-jazz-lounge.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="acid-jazz">
+        <div class="station-card-media">
+          <img src="/assets/logos/acid-jazz.svg" alt="Logo of 100% ACID JAZZ Londres / Global" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play 100% ACID JAZZ" data-action="play" data-id="acid-jazz">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="acid-jazz">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">100% ACID JAZZ</h3>
+          </div>
+          <p class="station-dial">Groove &amp; Funk Club · Londres</p>
+          <p class="station-genre-tag">Acid Jazz, Funk &amp; Rare Groove</p>
+          <p class="station-desc">Fusión enérgica de jazz, funk, soul, hip-hop instrumental y rare groove. Inspirado en la edad dorada de los clubes underground de Londres.</p>
+          <a href="/emisoras/acid-jazz.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="jazz-radio-classic">
+        <div class="station-card-media">
+          <img src="/assets/logos/jazz-classic.svg" alt="Logo of Jazz Radio Classic Lyon" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Jazz Radio Classic" data-action="play" data-id="jazz-radio-classic">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="jazz-radio-classic">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Jazz Radio Classic</h3>
+          </div>
+          <p class="station-dial">Great Masters · Lyon</p>
+          <p class="station-genre-tag">Jazz Clásico &amp; Bebop Histórico</p>
+          <p class="station-desc">Antología sonora permanente con Miles Davis, John Coltrane, Dave Brubeck, Duke Ellington, Thelonious Monk y Billie Holiday.</p>
+          <a href="/emisoras/jazz-radio-classic.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+<article class="station-card" data-id="adroit-jazz">
+        <div class="station-card-media">
+          <img src="/assets/logos/adroit-jazz.svg" alt="Logo of Adroit Jazz Underground Nueva York" class="station-logo" width="320" height="180" loading="lazy" />
+          <div class="station-overlay">
+            <button class="play-overlay-btn" aria-label="Play Adroit Jazz Underground" data-action="play" data-id="adroit-jazz">▶</button>
+          </div>
+          <button class="fav-btn" aria-label="Favorite" data-action="fav" data-id="adroit-jazz">★</button>
+          
+          
+        </div>
+        <div class="station-card-info">
+          <div class="station-card-header">
+            <h3 class="station-name">Adroit Jazz Underground</h3>
+          </div>
+          <p class="station-dial">Live Stream HD · Nueva York</p>
+          <p class="station-genre-tag">Modern &amp; Avant-Garde Jazz</p>
+          <p class="station-desc">Jazz contemporáneo de alta fidelidad, jazz fusión, modal y directos desde los mejores clubes de Nueva York sin publicidad.</p>
+          <a href="/emisoras/adroit-jazz.html" class="station-detail-link" data-action="detail">Station page →</a>
+        </div>
+      </article>
+          </div>
+        </div>
+        <!-- SSG:CATALOG_END -->
+      </div>
+    </section>
+
+    <!-- Sección de Frequently Asked Questions (FAQ SEO On-Page) -->
+    <section class="faq-section" id="faq-section" aria-labelledby="faq-heading">
+      <div class="section-title-wrap">
+        <h2 class="section-title" id="faq-heading" data-i18n="faq.title">Preguntas Frecuentes</h2>
+        <span class="section-subtitle" data-i18n="faq.subtitle">Quick guide to our film score, jazz stations, and acoustic identifier</span>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary class="faq-question" data-i18n="faq.q1">¿Qué emisoras de bandas sonoras hay online?</summary>
+          <p class="faq-answer" data-i18n-html="faq.a1Html">
+            You can stream free 24/7 movie, TV, and video game score stations including <strong>0N Movies on Radio</strong>, <strong>StreamingSoundtracks.com</strong>, <strong>CINEMUSIC Radio France</strong>, <strong>Cinemix Radio</strong>, <strong>Soundtrack Radio Station</strong>, <strong>Cinema Radio Madrid</strong>, <strong>La música y el cine (RNE)</strong>, <strong>Radio Clásica (RNE)</strong>, and film score specials on <strong>Radio Klara Valencia</strong>.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question" data-i18n="faq.q2">¿Cómo identificar una canción que suena en la radio?</summary>
+          <p class="faq-answer" data-i18n-html="faq.a2Html">
+            Digital stations automatically display song titles, composers, and official artwork without CORS blocks. If a track plays on an analog or metadata-free station, click <strong>Listen &amp; Identify Now</strong> (AHA Music &amp; Shazam acoustic engine) to detect it in seconds and open it on Spotify or YouTube.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question" data-i18n="faq.q3">¿Qué emisoras de jazz en directo se pueden escuchar gratis?</summary>
+          <p class="faq-answer" data-i18n-html="faq.a3Html">
+            Enjoy curated classic jazz, bebop, swing, smooth, and acid jazz stations including <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz Paris</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong>, and <strong>Radio Klara</strong>.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question" data-i18n="faq.q4">¿Es gratis y se puede instalar como aplicación en el móvil?</summary>
+          <p class="faq-answer" data-i18n-html="faq.a4Html">
+            Yes, it is 100% free with no registration or pre-roll ads. As a <strong>Progressive Web App (PWA)</strong>, you can install it on Android, iOS, or desktop using the <em>Install App</em> button or your browser menu, and it includes an independent Sleep Timer.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Pie de navegación indexable por categorías y emisoras -->
+    <footer class="seo-directory-footer" id="seo-directory-footer" aria-label="Directorio de categorías y emisoras">
+      <div class="seo-footer-grid">
+        <div class="seo-footer-col">
+          <h3 class="seo-footer-heading" data-i18n="footer.categories">Browse by Genre</h3>
+          <ul class="seo-footer-links">
+            <li><a href="/en/soundtracks.html" data-i18n="footer.soundtracksLink">🎬 Film Soundtracks &amp; Cinema Radio</a></li>
+            <li><a href="/en/jazz.html" data-i18n="footer.jazzLink">🎷 Jazz, Bebop &amp; Swing Radio</a></li>
+          </ul>
+          <h3 class="seo-footer-heading" style="margin-top: 1.15rem;" data-i18n="footer.legal">Information &amp; Trust</h3>
+          <ul class="seo-footer-links">
+            <li><a href="/en/privacy.html" data-i18n="footer.privacyLink">🔒 Privacy Policy</a></li>
+            <li><a href="/en/contact.html" data-i18n="footer.contactLink">✉️ Contact &amp; Feedback</a></li>
+          </ul>
+        </div>
+        <div class="seo-footer-col seo-footer-stations-col">
+          <h3 class="seo-footer-heading" data-i18n="footer.stations">Live Station Directory</h3>
+          <ul class="seo-footer-stations-list">
+            <!-- SSG:FOOTER_STATIONS_START -->
+<li><a href="/emisoras/movies-on-radio.html">0N Movies on Radio</a></li>
+            <li><a href="/emisoras/streaming-soundtracks.html">StreamingSoundtracks.com (Red 24seven.FM)</a></li>
+            <li><a href="/emisoras/cinemusic-radio-france.html">CINEMUSIC Radio Francia</a></li>
+            <li><a href="/emisoras/cinemix.html">Cinemix Radio</a></li>
+            <li><a href="/emisoras/soundtrack-radio-station.html">Soundtrack Radio Station</a></li>
+            <li><a href="/emisoras/cinema-radio-spain.html">Cinema Radio</a></li>
+            <li><a href="/emisoras/la-musica-y-el-cine-rne.html">La música y el cine (RNE)</a></li>
+            <li><a href="/emisoras/radio-clasica-cine.html">Radio Clásica (RNE)</a></li>
+            <li><a href="/emisoras/radio-3.html">Radio 3 (RNE)</a></li>
+            <li><a href="/emisoras/radio-klara.html">Radio Klara</a></li>
+            <li><a href="/emisoras/radio-5.html">Radio 5 (RNE)</a></li>
+            <li><a href="/emisoras/jazz-radio-bcn.html">Jazz Radio BCN</a></li>
+            <li><a href="/emisoras/instrumental-jazz.html">Instrumental Jazz</a></li>
+            <li><a href="/emisoras/tsf-jazz.html">TSF Jazz París</a></li>
+            <li><a href="/emisoras/jazzradio-1068-berlin.html">JazzRadio 106.8 Berlin</a></li>
+            <li><a href="/emisoras/smooth-jazz-lounge.html">Smooth Jazz Lounge</a></li>
+            <li><a href="/emisoras/acid-jazz.html">100% ACID JAZZ</a></li>
+            <li><a href="/emisoras/jazz-radio-classic.html">Jazz Radio Classic</a></li>
+            <li><a href="/emisoras/adroit-jazz.html">Adroit Jazz Underground</a></li>
+        <!-- SSG:FOOTER_STATIONS_END -->
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Barra de reproducción fija inferior (TuneIn Signature Bottom Player) -->
+  <aside class="bottom-player" id="bottom-player" aria-label="Reproductor de audio en vivo">
+    <!-- Aviso discreto de donación (oculto por defecto; aparece únicamente tras >10 min de escucha real) -->
+    <div class="player-coffee-strip" id="coffee-donation-section" style="display: none;" aria-hidden="true">
+      <div class="coffee-strip-inner">
+        <div class="coffee-strip-info">
+          <span class="coffee-strip-icon" aria-hidden="true">☕</span>
+          <div class="coffee-strip-text">
+            <strong class="coffee-strip-title" id="coffee-heading" data-i18n="coffee.title">¿Disfrutando de la música? Invítame a un café</strong>
+            <span class="coffee-strip-desc" data-i18n-html="coffee.descHtml">Llevas más de 10 minutos escuchando gratis y sin anuncios. Apoya los servidores desde <strong>0,50 €</strong> a <strong>5,00 €</strong> vía PayPal.</span>
+          </div>
+        </div>
+
+        <div class="coffee-strip-controls">
+          <div class="coffee-amount-buttons" role="group" aria-label="Importe">
+            <button type="button" class="coffee-amount-btn" data-amount="0.50">0,50 €</button>
+            <button type="button" class="coffee-amount-btn is-selected" data-amount="1.00">1 €</button>
+            <button type="button" class="coffee-amount-btn" data-amount="2.00">2 €</button>
+            <button type="button" class="coffee-amount-btn" data-amount="3.00">3 €</button>
+            <button type="button" class="coffee-amount-btn" data-amount="5.00">5 €</button>
+          </div>
+
+          <a 
+            href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=josevicente%40gmail.com&item_name=Invitame+a+un+cafe+-+TuneIn+Cinema+%26+Jazz&amount=1.00&currency_code=EUR" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="coffee-paypal-btn" 
+            id="coffee-paypal-direct-btn"
+          >
+            <span id="coffee-donate-btn-label">Donar 1,00 €</span>
+          </a>
+
+          <div class="coffee-qr-trigger-wrap">
+            <button type="button" class="coffee-qr-toggle-btn" id="coffee-qr-toggle-btn" data-i18n="coffee.qrBadge" title="PayPal QR">QR PayPal</button>
+            <div class="coffee-qr-popover" id="coffee-qr-popover" style="display: none;">
+              <img 
+                src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=https%3A%2F%2Fwww.paypal.com%2Fcgi-bin%2Fwebscr%3Fcmd%3D_donations%26business%3Djosevicente%2540gmail.com%26item_name%3DInvitame%2Ba%2Bun%2Bcafe%2B-%2BTuneIn%2BCinema%2B%2526%2BJazz%26amount%3D1.00%26currency_code%3DEUR" 
+                alt="Código QR de PayPal para donaciones a TuneIn Cinema &amp; Jazz" 
+                class="coffee-qr-img" 
+                id="coffee-qr-image"
+                loading="lazy"
+              />
+              <span class="coffee-qr-email">josevicente@gmail.com</span>
+            </div>
+          </div>
+
+          <button type="button" class="coffee-close-btn" id="coffee-close-btn" data-i18n-title="coffee.closeTitle" aria-label="Cerrar" title="Ocultar aviso">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-inner">
+      
+      <!-- Panel Izquierdo: Metadatos de la emisora en sintonía -->
+      <div class="player-station-meta">
+        <img 
+          src="/assets/logos/radio-klara.svg" 
+          alt="Logo de Radio Klara Valencia 104.4 FM" 
+          class="player-logo-thumb" 
+          id="current-station-logo" 
+          width="58"
+          height="58"
+        />
+        <div class="player-text-wrap">
+          <div class="player-station-title" id="current-station-title" data-i18n="player.selectStation">Selecciona una emisora</div>
+          <div class="player-station-dial" id="current-station-dial" data-i18n="player.ready">Listo para emitir</div>
+        </div>
+        <!-- Visualizador de barras de onda sonora animado -->
+        <div class="visualizer-container" id="audio-visualizer" aria-hidden="true">
+          <span class="v-bar"></span>
+          <span class="v-bar"></span>
+          <span class="v-bar"></span>
+          <span class="v-bar"></span>
+          <span class="v-bar"></span>
+        </div>
+      </div>
+
+      <!-- Panel Central: Controles de reproducción -->
+      <div class="player-controls-wrapper">
+        <div class="player-buttons-row">
+          <button class="control-btn" id="prev-station-btn" data-i18n-aria="player.prevTitle" data-i18n-title="player.prevTitle" aria-label="Emisora anterior" title="Emisora anterior">
+            ⏮
+          </button>
+          
+          <button class="control-btn play-main-btn" id="play-pause-btn" data-i18n-aria="player.playTitle" data-i18n-title="player.playTitle" aria-label="Reproducir o pausar" title="Reproducir / Pausar (Espacio)">
+            <span id="play-icon">▶</span>
+            <span id="pause-icon" style="display: none;">❚❚</span>
+            <span id="spinner-icon" class="mini-spinner" style="display: none;"></span>
+          </button>
+
+          <button class="control-btn" id="next-station-btn" data-i18n-aria="player.nextTitle" data-i18n-title="player.nextTitle" aria-label="Siguiente emisora" title="Siguiente emisora">
+            ⏭
+          </button>
+        </div>
+        <span class="status-badge is-paused" id="live-badge" data-i18n="player.paused">EN PAUSA</span>
+      </div>
+
+      <!-- Panel Derecho: Control de volumen y categoría -->
+      <div class="player-extra-controls">
+        <span class="active-station-genre-pill" id="active-station-genre">Jazz &amp; Bandas Sonoras</span>
+        <div class="volume-container">
+          <button class="mute-btn" id="mute-btn" data-i18n-aria="player.muteTitle" data-i18n-title="player.muteTitle" aria-label="Silenciar o activar sonido" title="Silenciar (M)">
+            🔊
+          </button>
+          <input 
+            type="range" 
+            id="volume-slider" 
+            class="volume-slider" 
+            min="0" 
+            max="100" 
+            value="80" 
+            aria-label="Control de volumen"
+          />
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- Módulos JavaScript diferidos (defer) para optimizar Core Web Vitals sin bloquear el renderizado -->
+  <script defer src="/js/i18n.js"></script>
+  <script defer src="/js/stations.js"></script>
+  <script defer src="/js/epg-service.js"></script>
+  <script defer src="/js/audio-identifier.js"></script>
+  <script defer src="/js/player.js"></script>
+  <script defer src="/js/app.js"></script>
+</body>
+</html>

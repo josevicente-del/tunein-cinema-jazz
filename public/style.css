@@ -2,9 +2,8 @@
  * @file style.css
  * @description Estilos modernos y estética premium inspirada en TuneIn Radio para emisoras de Jazz y Cine.
  * Utiliza Glassmorphism, degradados cinematográficos, contadores interactivos y soporte PWA.
+ * Nota de rendimiento: las fuentes web se precargan de forma no bloqueante en <head> (sin @import).
  */
-
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
 
 :root {
   /* Paleta cromática cinematográfica y jazzística */
@@ -2214,8 +2213,10 @@ body {
 }
 
 .lang-toggle-btn .lang-opt {
-  padding: 0.05rem 0.22rem;
+  padding: 0.05rem 0.28rem;
   border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
   transition: var(--transition-fast);
 }
 
@@ -3143,6 +3144,74 @@ body {
   .station-detail-hero {
     padding: 1.25rem;
     gap: 1.25rem;
+  }
+}
+
+/* Páginas editoriales de Privacidad y Contacto (Confianza E-E-A-T) */
+.legal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.25rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.legal-card h2 {
+  font-size: 1.2rem;
+  color: var(--accent-gold);
+  margin-top: 0.5rem;
+}
+
+.legal-card p,
+.legal-card li {
+  font-size: 0.96rem;
+}
+
+.legal-card ul {
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.legal-card a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.legal-card a:hover {
+  text-decoration: underline;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.contact-box {
+  background: rgba(8, 11, 18, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+}
+
+.contact-box h3 {
+  color: #ffffff;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .legal-card {
+    padding: 1.35rem 1.15rem;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
   }
 }
 

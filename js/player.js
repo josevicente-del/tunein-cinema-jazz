@@ -30,6 +30,9 @@ class AudioPlayerService {
     // Bandera interna para ignorar eventos 'error' o 'pause' generados por nuestra propia limpieza
     this._isResetting = false;
 
+    // Promesa compartida para carga diferida (lazy-load) de Hls.js bajo demanda
+    this._hlsLoaderPromise = null;
+
     // Control de reintentos automáticos en caso de caída temporal del stream
     this.retryCount = 0;
     this.maxRetries = 3;
@@ -215,12 +218,53 @@ class AudioPlayerService {
   }
 
   /**
-   * Reproduce una señal HLS (.m3u8) empleando Hls.js o soporte nativo (Safari),
+   * Carga Hls.js de forma diferida (lazy-load) únicamente cuando el usuario sintoniza
+   * una emisora HLS (.m3u8), ahorrando >400 KB de JavaScript en la carga inicial.
+   * @returns {Promise<boolean>}
+   * @private
+   */
+  _ensureHlsLibrary() {
+    if (typeof Hls !== 'undefined') return Promise.resolve(true);
+    if (this._hlsLoaderPromise) return this._hlsLoaderPromise;
+
+    this._hlsLoaderPromise = new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+      script.async = true;
+      script.onload = () => resolve(typeof Hls !== 'undefined');
+      script.onerror = () => {
+        this._hlsLoaderPromise = null;
+        resolve(false);
+      };
+      document.head.appendChild(script);
+    });
+
+    return this._hlsLoaderPromise;
+  }
+
+  /**
+   * Reproduce una señal HLS (.m3u8) empleando Hls.js (cargado bajo demanda) o soporte nativo (Safari),
    * aislando sus eventos al sessionId actual para evitar bloqueos por cambios rápidos.
    * @private
    */
-  _playHlsStream(url, sessionId) {
-    if (typeof Hls !== 'undefined' && Hls.isSupported()) {
+  async _playHlsStream(url, sessionId) {
+    // Soporte nativo prioritario en Safari (no necesita descargar Hls.js)
+    if (this.audio.canPlayType('application/vnd.apple.mpegurl') && typeof Hls === 'undefined') {
+      this.audio.src = url;
+      this.audio.play().catch((err) => {
+        if (sessionId !== this.loadSessionId) return;
+        if (err && err.name === 'AbortError') return;
+        console.warn('[AudioPlayer] Error al iniciar reproducción nativa HLS:', err);
+        this._setState('PAUSED');
+      });
+      return;
+    }
+
+    const hlsLoaded = await this._ensureHlsLibrary();
+    // Si el usuario cambió de emisora mientras descargaba Hls.js, abortar limpiamente
+    if (sessionId !== this.loadSessionId) return;
+
+    if (hlsLoaded && typeof Hls !== 'undefined' && Hls.isSupported()) {
       const hlsInstance = new Hls({
         enableWorker: true,
         lowLatencyMode: true,

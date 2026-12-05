@@ -178,7 +178,10 @@ const I18N_DICTIONARY = {
     'footer.categories': 'Directorio por Género',
     'footer.soundtracksLink': '🎬 Emisoras de Bandas Sonoras & Cine',
     'footer.jazzLink': '🎷 Emisoras de Jazz, Bebop & Swing',
-    'footer.stations': 'Fichas de Emisoras en Directo'
+    'footer.stations': 'Fichas de Emisoras en Directo',
+    'footer.legal': 'Información & Confianza',
+    'footer.privacyLink': '🔒 Política de Privacidad',
+    'footer.contactLink': '✉️ Contacto y Sugerencias'
   },
 
   en: {
@@ -353,7 +356,10 @@ const I18N_DICTIONARY = {
     'footer.categories': 'Browse by Genre',
     'footer.soundtracksLink': '🎬 Film Soundtracks & Cinema Stations',
     'footer.jazzLink': '🎷 Jazz, Bebop & Swing Stations',
-    'footer.stations': 'Live Station Pages'
+    'footer.stations': 'Live Station Pages',
+    'footer.legal': 'Trust & Info',
+    'footer.privacyLink': '🔒 Privacy Policy',
+    'footer.contactLink': '✉️ Contact & Submissions'
   }
 };
 
@@ -366,17 +372,20 @@ class I18nService {
   }
 
   /**
-   * Detecta el idioma inicial priorizando la elección manual guardada en localStorage;
-   * si no existe, inspecciona navigator.language (muestra inglés si no es español).
+   * Detecta el idioma inicial priorizando la URL dedicada (/en/ -> 'en') para SEO internacional.
+   * En la URL raíz (/), respeta la preferencia guardada o mantiene español en la ruta española.
    * @returns {'es'|'en'}
    */
   _detectInitialLanguage() {
+    const path = (window.location.pathname || '/').toLowerCase();
+    if (path === '/en' || path.startsWith('/en/')) {
+      return 'en';
+    }
     const saved = localStorage.getItem(this.storageKey);
     if (saved === 'es' || saved === 'en') {
       return saved;
     }
-    const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-    return browserLang.startsWith('es') ? 'es' : 'en';
+    return 'es';
   }
 
   /**

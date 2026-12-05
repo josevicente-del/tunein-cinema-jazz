@@ -119,6 +119,78 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/radio-para-dormir.html" />
   </url>
   <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/radio-john-williams-hans-zimmer.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/radio-john-williams-hans-zimmer.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/john-williams-hans-zimmer-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/radio-john-williams-hans-zimmer.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/john-williams-hans-zimmer-radio.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/radio-john-williams-hans-zimmer.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/john-williams-hans-zimmer-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/radio-john-williams-hans-zimmer.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/radio-ennio-morricone.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/radio-ennio-morricone.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/ennio-morricone-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/radio-ennio-morricone.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/ennio-morricone-radio.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/radio-ennio-morricone.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/ennio-morricone-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/radio-ennio-morricone.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/radio-miles-davis-john-coltrane.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/radio-miles-davis-john-coltrane.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/miles-davis-john-coltrane-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/radio-miles-davis-john-coltrane.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/miles-davis-john-coltrane-radio.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/radio-miles-davis-john-coltrane.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/miles-davis-john-coltrane-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/radio-miles-davis-john-coltrane.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/como-identificar-canciones-radio.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/como-identificar-canciones-radio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/how-to-identify-radio-songs.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/como-identificar-canciones-radio.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/how-to-identify-radio-songs.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/como-identificar-canciones-radio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/how-to-identify-radio-songs.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/como-identificar-canciones-radio.html" />
+  </url>
+  <url>
     <loc>https://tunein-cinema-jazz.vercel.app/privacidad.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>

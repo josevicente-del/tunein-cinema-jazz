@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TuneIn Cinema & Jazz — Live Film Soundtracks & Jazz Online Radio</title>
-  <meta name="description" content="Listen free to live film soundtracks, movie scores, and classic jazz online radio with zero pre-roll ads. Built-in Shazam song identifier & sleep timer.">
+  <title>TuneIn Cinema & Jazz — Live Film Scores & Jazz Radio</title>
+  <meta name="description" content="Listen free to live film soundtracks, movie scores, and classic jazz online radio with zero pre-roll ads. Built-in Shazam song ID and sleep timer.">
   <meta name="author" content="TuneIn Cinema & Jazz">
   <meta name="google-site-verification" content="google56714bedbddfa13e">
   <meta name="msvalidate.01" content="35D77BFE8AC22256EA828B056E26E084">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TuneIn Cinema & Jazz">
   <meta property="og:url" content="https://tunein-cinema-jazz.vercel.app/en/">
-  <meta property="og:title" content="TuneIn Cinema & Jazz — Live Film Soundtracks & Jazz Online Radio">
+  <meta property="og:title" content="TuneIn Cinema & Jazz — Live Film Scores & Jazz Radio">
   <meta property="og:description" content="Ad-free live online radio stations dedicated to Film Soundtracks (OST) and Jazz, with a built-in free Shazam song identifier.">
   <meta property="og:image" content="https://tunein-cinema-jazz.vercel.app/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -30,7 +30,7 @@
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TuneIn Cinema & Jazz — Live Film Soundtracks & Jazz Online Radio">
+  <meta name="twitter:title" content="TuneIn Cinema & Jazz — Live Film Scores & Jazz Radio">
   <meta name="twitter:description" content="Ad-free movie soundtrack and jazz radio streaming with built-in Shazam acoustic identifier and sleep timer.">
   <meta name="twitter:image" content="https://tunein-cinema-jazz.vercel.app/assets/og-image.png">
   <meta name="twitter:image:alt" content="TuneIn Cinema & Jazz — Radio Online de Bandas Sonoras y Jazz en Directo">
@@ -60,6 +60,40 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tunein-cinema-jazz.vercel.app/#organization",
+        "name": "TuneIn Cinema & Jazz",
+        "url": "https://tunein-cinema-jazz.vercel.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://tunein-cinema-jazz.vercel.app/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        },
+        "sameAs": [
+          "https://github.com/josevicente-del/tunein-cinema-jazz"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "josevicente@gmail.com",
+          "availableLanguage": [
+            "Spanish",
+            "English"
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://tunein-cinema-jazz.vercel.app/en/#website",
+        "url": "https://tunein-cinema-jazz.vercel.app/en/",
+        "name": "TuneIn Cinema & Jazz",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://tunein-cinema-jazz.vercel.app/#organization"
+        }
+      },
       {
         "@type": "WebApplication",
         "@id": "https://tunein-cinema-jazz.vercel.app/en/#webapp",
@@ -1366,6 +1400,13 @@
             <li><a href="/en/study-music-radio.html" data-i18n="footer.studyLink">📚 Film Scores for Studying</a></li>
             <li><a href="/en/jazz-for-work.html" data-i18n="footer.workLink">💼 Instrumental Jazz for Work</a></li>
             <li><a href="/en/sleep-radio.html" data-i18n="footer.sleepLink">🌙 Relaxing Radio for Sleep</a></li>
+          </ul>
+          <h3 class="seo-footer-heading" style="margin-top: 1.15rem;" data-i18n="footer.guides">Composers &amp; Guides</h3>
+          <ul class="seo-footer-links">
+            <li><a href="/en/john-williams-hans-zimmer-radio.html" data-i18n="footer.williamsLink">🎻 John Williams &amp; Hans Zimmer Radio</a></li>
+            <li><a href="/en/ennio-morricone-radio.html" data-i18n="footer.morriconeLink">🎞️ Ennio Morricone &amp; Cinema Radio</a></li>
+            <li><a href="/en/miles-davis-john-coltrane-radio.html" data-i18n="footer.davisLink">🎺 Miles Davis &amp; John Coltrane Radio</a></li>
+            <li><a href="/en/how-to-identify-radio-songs.html" data-i18n="footer.identifyGuideLink">🎙️ How to Identify Radio Songs</a></li>
           </ul>
           <h3 class="seo-footer-heading" style="margin-top: 1.15rem;" data-i18n="footer.legal">Information &amp; Trust</h3>
           <ul class="seo-footer-links">

@@ -44,10 +44,35 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://tunein-cinema-jazz.vercel.app/#organization",
+      "name": "TuneIn Cinema & Jazz",
+      "url": "https://tunein-cinema-jazz.vercel.app/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tunein-cinema-jazz.vercel.app/assets/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "sameAs": [
+        "https://github.com/josevicente-del/tunein-cinema-jazz"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "josevicente@gmail.com",
+        "availableLanguage": [
+          "Spanish",
+          "English"
+        ]
+      }
+    },
+    {
       "@type": "WebPage",
       "@id": "https://tunein-cinema-jazz.vercel.app/en/privacy.html#page",
       "url": "https://tunein-cinema-jazz.vercel.app/en/privacy.html",
       "name": "Privacy Policy — TuneIn Cinema & Jazz",
+      "dateModified": "2026-12-05",
       "inLanguage": "en"
     },
     {
@@ -113,7 +138,7 @@
     </nav>
     <article class="legal-card">
       <h1 class="hero-title" style="margin-bottom: 0.25rem;"><span>Privacy</span> Policy</h1>
-      <p><strong>Last updated:</strong> 2026-12-05. <strong>TuneIn Cinema &amp; Jazz</strong> is built with privacy first: no accounts, no sign-ups, and no invasive advertising trackers.</p>
+      <p><strong>Last updated:</strong> <time datetime="2026-12-05">2026-12-05</time>. <strong>TuneIn Cinema &amp; Jazz</strong> is built with privacy first: no accounts, no sign-ups, and no invasive advertising trackers.</p>
 
       <h2>1. Local Browser Storage (No Ad Tracking Cookies)</h2>
       <p>We strictly use your browser's <code>localStorage</code> and <code>sessionStorage</code> to store functional preferences locally on your device:</p>

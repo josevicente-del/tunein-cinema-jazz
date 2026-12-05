@@ -1,0 +1,57 @@
+# TuneIn Cinema & Jazz
+
+> Free, ad-free Progressive Web App (PWA) for streaming 19 curated live online radio stations dedicated to Film Soundtracks (OST / movie scores) and Classic, Instrumental & Smooth Jazz, with a CORS-free Now Playing metadata proxy, a built-in acoustic song identifier (AHA Music & Shazam style), and an independent Sleep Timer.
+
+- Production URL (Spanish): https://tunein-cinema-jazz.vercel.app/
+- Production URL (English): https://tunein-cinema-jazz.vercel.app/en/
+- Sitemap: https://tunein-cinema-jazz.vercel.app/sitemap.xml
+- Repository: https://github.com/josevicente-del/tunein-cinema-jazz
+- Contact: josevicente@gmail.com
+
+## Core Categories
+- Film Soundtracks & Movie Scores (ES): https://tunein-cinema-jazz.vercel.app/bandas-sonoras.html
+- Film Soundtracks & Movie Scores (EN): https://tunein-cinema-jazz.vercel.app/en/soundtracks.html
+- Live Jazz, Bebop, Swing & Lounge (ES): https://tunein-cinema-jazz.vercel.app/jazz.html
+- Live Jazz, Bebop, Swing & Lounge (EN): https://tunein-cinema-jazz.vercel.app/en/jazz.html
+
+## Listening Moods & Guides
+- Study Music Radio (ES): https://tunein-cinema-jazz.vercel.app/musica-para-estudiar.html
+- Study Music Radio (EN): https://tunein-cinema-jazz.vercel.app/en/study-music-radio.html
+- Jazz for Work (ES): https://tunein-cinema-jazz.vercel.app/jazz-para-trabajar.html
+- Jazz for Work (EN): https://tunein-cinema-jazz.vercel.app/en/jazz-for-work.html
+- Sleep Radio with Sleep Timer (ES): https://tunein-cinema-jazz.vercel.app/radio-para-dormir.html
+- Sleep Radio with Sleep Timer (EN): https://tunein-cinema-jazz.vercel.app/en/sleep-radio.html
+- How to Identify Songs Playing on Online Radio (ES): https://tunein-cinema-jazz.vercel.app/como-identificar-canciones-radio.html
+- How to Identify Songs Playing on Online Radio (EN): https://tunein-cinema-jazz.vercel.app/en/how-to-identify-radio-songs.html
+
+## Composer & Legend Radio Guides
+- John Williams & Hans Zimmer Radio (ES): https://tunein-cinema-jazz.vercel.app/radio-john-williams-hans-zimmer.html
+- John Williams & Hans Zimmer Radio (EN): https://tunein-cinema-jazz.vercel.app/en/john-williams-hans-zimmer-radio.html
+- Ennio Morricone & Classic Cinema Radio (ES): https://tunein-cinema-jazz.vercel.app/radio-ennio-morricone.html
+- Ennio Morricone & Classic Cinema Radio (EN): https://tunein-cinema-jazz.vercel.app/en/ennio-morricone-radio.html
+- Miles Davis & John Coltrane Jazz Radio (ES): https://tunein-cinema-jazz.vercel.app/radio-miles-davis-john-coltrane.html
+- Miles Davis & John Coltrane Jazz Radio (EN): https://tunein-cinema-jazz.vercel.app/en/miles-davis-john-coltrane-radio.html
+
+## Featured Live Radio Stations (19 Verified Streams)
+- 0N Movies on Radio (Berlin, Germany — Film Scores 24/7, MP3 + Live Metadata): https://tunein-cinema-jazz.vercel.app/en/stations/movies-on-radio.html
+- StreamingSoundtracks.com / 24seven.FM (USA — Film, TV & Game Scores, MP3 + Live Metadata): https://tunein-cinema-jazz.vercel.app/en/stations/streaming-soundtracks.html
+- CINEMUSIC Radio France (Paris — French & International Film Scores, MP3 + Live Metadata): https://tunein-cinema-jazz.vercel.app/en/stations/cinemusic-radio-france.html
+- Cinemix Radio (Global — Original Motion Picture Scores, MP3 + Live Metadata): https://tunein-cinema-jazz.vercel.app/en/stations/cinemix.html
+- Soundtrack Radio Station (Amsterdam — Movie, TV & Game OST, MP3 + Live Metadata): https://tunein-cinema-jazz.vercel.app/en/stations/soundtrack-radio-station.html
+- Cinema Radio (Madrid, Spain — 192 kbps Film Scores, MP3 + Live Metadata): https://tunein-cinema-jazz.vercel.app/en/stations/cinema-radio-spain.html
+- Radio Clásica RNE (Spain — Classical & Symphonic Film Suites, HLS): https://tunein-cinema-jazz.vercel.app/en/stations/radio-clasica-cine.html
+- Radio Klara 104.4 FM (Valencia, Spain — Scheduled Film Scores + Jazz & Blues, MP3): https://tunein-cinema-jazz.vercel.app/en/stations/radio-klara.html
+- Jazz Radio BCN (Barcelona, Spain — Classic, Contemporary & Vocal Jazz, MP3): https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-bcn.html
+- TSF Jazz 89.9 FM (Paris, France — Traditional Jazz, Swing & Bebop, MP3): https://tunein-cinema-jazz.vercel.app/en/stations/tsf-jazz.html
+- JazzRadio 106.8 Berlin (Germany — Cool Jazz & Swing, MP3): https://tunein-cinema-jazz.vercel.app/en/stations/jazzradio-1068-berlin.html
+- Instrumental Jazz (Global — Vocal-Free Acoustic Piano & Saxophone Jazz, MP3): https://tunein-cinema-jazz.vercel.app/en/stations/instrumental-jazz.html
+- Smooth Jazz Lounge (Global — Smooth Jazz & Chillout, MP3): https://tunein-cinema-jazz.vercel.app/en/stations/smooth-jazz-lounge.html
+- 100% ACID JAZZ (London — Acid Jazz, Funk & Rare Groove, MP3): https://tunein-cinema-jazz.vercel.app/en/stations/acid-jazz.html
+- Jazz Radio Classic (Lyon, France — Miles Davis, Coltrane, Brubeck, Billie Holiday, MP3): https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-classic.html
+- Adroit Jazz Underground (New York — Modern & Avant-Garde Jazz, MP3): https://tunein-cinema-jazz.vercel.app/en/stations/adroit-jazz.html
+
+## Trust & Legal
+- Privacy Policy (ES): https://tunein-cinema-jazz.vercel.app/privacidad.html
+- Privacy Policy (EN): https://tunein-cinema-jazz.vercel.app/en/privacy.html
+- Contact & Submissions (ES): https://tunein-cinema-jazz.vercel.app/contacto.html
+- Contact & Submissions (EN): https://tunein-cinema-jazz.vercel.app/en/contact.html

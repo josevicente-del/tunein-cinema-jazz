@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TuneIn Cinema & Jazz — Radio Online de Bandas Sonoras y Jazz en Directo</title>
+  <title>TuneIn Cinema & Jazz — Radio de Bandas Sonoras y Jazz</title>
   <meta name="description" content="Escucha radio online gratis de bandas sonoras de cine y jazz en directo sin anuncios. Incluye identificador de canciones tipo Shazam y temporizador.">
   <meta name="author" content="TuneIn Cinema & Jazz">
   <meta name="google-site-verification" content="google56714bedbddfa13e">
@@ -60,6 +60,40 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tunein-cinema-jazz.vercel.app/#organization",
+        "name": "TuneIn Cinema & Jazz",
+        "url": "https://tunein-cinema-jazz.vercel.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://tunein-cinema-jazz.vercel.app/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        },
+        "sameAs": [
+          "https://github.com/josevicente-del/tunein-cinema-jazz"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "josevicente@gmail.com",
+          "availableLanguage": [
+            "Spanish",
+            "English"
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://tunein-cinema-jazz.vercel.app/#website",
+        "url": "https://tunein-cinema-jazz.vercel.app/",
+        "name": "TuneIn Cinema & Jazz",
+        "inLanguage": "es",
+        "publisher": {
+          "@id": "https://tunein-cinema-jazz.vercel.app/#organization"
+        }
+      },
       {
         "@type": "WebApplication",
         "@id": "https://tunein-cinema-jazz.vercel.app/#webapp",
@@ -1374,6 +1408,13 @@
             <li><a href="/musica-para-estudiar.html" data-i18n="footer.studyLink">📚 Música de Cine para Estudiar</a></li>
             <li><a href="/jazz-para-trabajar.html" data-i18n="footer.workLink">💼 Jazz Instrumental para Trabajar</a></li>
             <li><a href="/radio-para-dormir.html" data-i18n="footer.sleepLink">🌙 Radio Relajante para Dormir</a></li>
+          </ul>
+          <h3 class="seo-footer-heading" style="margin-top: 1.15rem;" data-i18n="footer.guides">Compositores y Guías</h3>
+          <ul class="seo-footer-links">
+            <li><a href="/radio-john-williams-hans-zimmer.html" data-i18n="footer.williamsLink">🎻 Radio John Williams &amp; Hans Zimmer</a></li>
+            <li><a href="/radio-ennio-morricone.html" data-i18n="footer.morriconeLink">🎞️ Radio Ennio Morricone &amp; Cine</a></li>
+            <li><a href="/radio-miles-davis-john-coltrane.html" data-i18n="footer.davisLink">🎺 Radio Miles Davis &amp; John Coltrane</a></li>
+            <li><a href="/como-identificar-canciones-radio.html" data-i18n="footer.identifyGuideLink">🎙️ Cómo Identificar Canciones de Radio</a></li>
           </ul>
           <h3 class="seo-footer-heading" style="margin-top: 1.15rem;" data-i18n="footer.legal">Información y Confianza</h3>
           <ul class="seo-footer-links">

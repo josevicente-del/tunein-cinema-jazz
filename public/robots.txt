@@ -1,5 +1,26 @@
+# Reglas de rastreo para buscadores tradicionales y motores de búsqueda IA (SEO + GEO)
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Sitemap oficial del proyecto
+# Permitir explícitamente rastreadores de búsqueda IA (ChatGPT, Perplexity, Claude, Gemini)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemap oficial multilingüe (ES / EN con hreflang)
 Sitemap: https://tunein-cinema-jazz.vercel.app/sitemap.xml

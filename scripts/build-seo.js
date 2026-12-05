@@ -230,14 +230,6 @@ function prerenderHomepages() {
               '@type': 'Answer',
               text: 'Listen to Jazz Radio BCN (Barcelona), TSF Jazz Paris, JazzRadio 106.8 Berlin, Instrumental Jazz, Smooth Jazz Lounge, 100% Acid Jazz, Jazz Radio Classic, and Adroit Jazz Underground.'
             }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is it free and can I install it as a mobile app?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes, TuneIn Cinema & Jazz is 100% free, ad-free, and installable as a Progressive Web App (PWA) on Android, iOS, and desktop with a built-in Sleep Timer.'
-            }
           }
         ]
       },
@@ -326,11 +318,6 @@ function prerenderHomepages() {
     .replace(
       'Dispones de radios especializadas en jazz clásico, bebop, swing, smooth y acid jazz como <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz París</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong> y <strong>Radio Klara</strong>.',
       'Enjoy curated classic jazz, bebop, swing, smooth, and acid jazz stations including <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz Paris</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong>, and <strong>Radio Klara</strong>.'
-    )
-    .replace('¿Es gratis y se puede instalar como aplicación en el móvil?', 'Is it free and can I install it as a mobile app?')
-    .replace(
-      'Sí, es 100% gratuita, sin registro ni anuncios previos. Al ser una <strong>Progressive Web App (PWA)</strong>, puedes instalarla en Android, iOS o escritorio desde el botón <em>Instalar App</em> o el menú de tu navegador, e incluye temporizador de apagado automático (Sleep Timer).',
-      'Yes, it is 100% free with no registration or pre-roll ads. As a <strong>Progressive Web App (PWA)</strong>, you can install it on Android, iOS, or desktop using the <em>Install App</em> button or your browser menu, and it includes an independent Sleep Timer.'
     )
     .replace('Directorio por Género', 'Browse by Genre')
     .replace('🎬 Emisoras de Bandas Sonoras &amp; Cine', '🎬 Film Soundtracks &amp; Cinema Radio')

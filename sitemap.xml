@@ -1,17 +1,141 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://tunein-cinema-jazz.vercel.app/assets/icons/icon-512.svg</image:loc>
-      <image:title>TuneIn Cinema and Jazz Radio PWA</image:title>
+      <image:loc>https://tunein-cinema-jazz.vercel.app/assets/og-image.png</image:loc>
+      <image:title>TuneIn Cinema &amp; Jazz — Radio Online de Bandas Sonoras y Jazz</image:title>
       <image:caption>Emisoras de música de cine, bandas sonoras y jazz en directo con identificador acústico</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/bandas-sonoras.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/jazz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/movies-on-radio.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/streaming-soundtracks.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/cinemusic-radio-france.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/cinemix.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/soundtrack-radio-station.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/cinema-radio-spain.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/la-musica-y-el-cine-rne.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/radio-clasica-cine.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/radio-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/radio-klara.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/radio-5.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-bcn.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/instrumental-jazz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/tsf-jazz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/jazzradio-1068-berlin.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/smooth-jazz-lounge.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/acid-jazz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-classic.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/emisoras/adroit-jazz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

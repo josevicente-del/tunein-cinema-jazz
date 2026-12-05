@@ -449,6 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </button>
           ` : ''}
           ${!isCompact ? `<p class="station-desc">${station.description}</p>` : ''}
+          <a href="/emisoras/${station.id}.html" class="station-detail-link" data-action="detail">${tr('card.detailLink')}</a>
         </div>
       </article>
     `;
@@ -1395,6 +1396,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.body.addEventListener('click', (e) => {
+    // Permitir navegación normal al hacer clic en los enlaces a la ficha de emisora
+    if (e.target.closest('a.station-detail-link')) return;
+
     const playBtn = e.target.closest('[data-action="play"]');
     const favBtn = e.target.closest('[data-action="fav"]');
     const identifyBtn = e.target.closest('[data-action="identify"]');

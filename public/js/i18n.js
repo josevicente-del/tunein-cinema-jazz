@@ -66,6 +66,7 @@ const I18N_DICTIONARY = {
     'card.spain': 'España',
     'card.identifyBtn': '🔍 Identificar qué suena',
     'card.identifyTitle': 'Abrir identificador para esta emisora',
+    'card.detailLink': 'Ficha de la emisora →',
     'card.playAria': 'Reproducir {name}',
     'card.favAria': 'Favorito',
     'card.emptyTitle': 'No se encontraron emisoras',
@@ -171,7 +172,13 @@ const I18N_DICTIONARY = {
     'faq.q3': '¿Qué emisoras de jazz en directo se pueden escuchar gratis?',
     'faq.a3Html': 'Dispones de radios especializadas en jazz clásico, bebop, swing, smooth y acid jazz como <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz París</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong> y <strong>Radio Klara</strong>.',
     'faq.q4': '¿Es gratis y se puede instalar como aplicación en el móvil?',
-    'faq.a4Html': 'Sí, es 100% gratuita, sin registro ni anuncios previos. Al ser una <strong>Progressive Web App (PWA)</strong>, puedes instalarla en Android, iOS o escritorio desde el botón <em>Instalar App</em> o el menú de tu navegador, e incluye temporizador de apagado automático (Sleep Timer).'
+    'faq.a4Html': 'Sí, es 100% gratuita, sin registro ni anuncios previos. Al ser una <strong>Progressive Web App (PWA)</strong>, puedes instalarla en Android, iOS o escritorio desde el botón <em>Instalar App</em> o el menú de tu navegador, e incluye temporizador de apagado automático (Sleep Timer).',
+
+    // Pie de directorio indexable
+    'footer.categories': 'Directorio por Género',
+    'footer.soundtracksLink': '🎬 Emisoras de Bandas Sonoras & Cine',
+    'footer.jazzLink': '🎷 Emisoras de Jazz, Bebop & Swing',
+    'footer.stations': 'Fichas de Emisoras en Directo'
   },
 
   en: {
@@ -234,6 +241,7 @@ const I18N_DICTIONARY = {
     'card.spain': 'Spain',
     'card.identifyBtn': '🔍 Identify track',
     'card.identifyTitle': 'Open song identifier for this station',
+    'card.detailLink': 'Station page →',
     'card.playAria': 'Play {name}',
     'card.favAria': 'Favorite',
     'card.emptyTitle': 'No stations found',
@@ -339,7 +347,13 @@ const I18N_DICTIONARY = {
     'faq.q3': 'Which live jazz radio stations can I listen to for free?',
     'faq.a3Html': 'Enjoy classic jazz, bebop, swing, smooth, and acid jazz stations such as <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz Paris</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong>, and <strong>Radio Klara</strong>.',
     'faq.q4': 'Is it free and can I install it as a mobile app?',
-    'faq.a4Html': 'Yes, it is 100% free with no sign-up or pre-roll ads. As a <strong>Progressive Web App (PWA)</strong>, you can install it on Android, iOS, or desktop using the <em>Install App</em> button or your browser menu, complete with a built-in Sleep Timer.'
+    'faq.a4Html': 'Yes, it is 100% free with no sign-up or pre-roll ads. As a <strong>Progressive Web App (PWA)</strong>, you can install it on Android, iOS, or desktop using the <em>Install App</em> button or your browser menu, complete with a built-in Sleep Timer.',
+
+    // Crawlable directory footer
+    'footer.categories': 'Browse by Genre',
+    'footer.soundtracksLink': '🎬 Film Soundtracks & Cinema Stations',
+    'footer.jazzLink': '🎷 Jazz, Bebop & Swing Stations',
+    'footer.stations': 'Live Station Pages'
   }
 };
 

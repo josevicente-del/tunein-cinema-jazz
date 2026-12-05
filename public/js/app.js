@@ -71,6 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const npEpgLink = document.getElementById('np-epg-link');
   const npEpgSourceTag = document.getElementById('np-epg-source-tag');
   const npRefreshWebBtn = document.getElementById('np-refresh-web-btn');
+  const npShareBtn = document.getElementById('np-share-btn');
+  const npShareBtnText = document.getElementById('np-share-btn-text');
 
   // Elementos del Identificador Acústico Tipo AHA Music & Shazam
   const ahaShazamBox = document.getElementById('aha-shazam-box');
@@ -460,7 +462,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </button>
           ` : ''}
           ${!isCompact ? `<p class="station-desc">${station.description}</p>` : ''}
-          <a href="/emisoras/${station.id}.html" class="station-detail-link" data-action="detail">${tr('card.detailLink')}</a>
+          <a href="${getLang() === 'en' ? '/en/stations/' : '/emisoras/'}${station.id}.html" class="station-detail-link" data-action="detail">${tr('card.detailLink')}</a>
         </div>
       </article>
     `;
@@ -1351,6 +1353,95 @@ document.addEventListener('DOMContentLoaded', () => {
       } finally {
         npRefreshWebBtn.classList.remove('is-loading');
         npRefreshWebBtn.innerHTML = `<span>${tr('np.epgRefresh')}</span>`;
+      }
+    });
+  }
+
+  /* ==========================================================================
+     BOTÓN "COMPARTIR LO QUE SUENA" (WEB SHARE API + COPIA AL PORTAPAPELES)
+     ========================================================================== */
+
+  let shareResetTimer = null;
+
+  if (npShareBtn) {
+    npShareBtn.addEventListener('click', async () => {
+      const activeStation = player.currentStation || STATIONS[0];
+      if (!activeStation) return;
+
+      // Construir URL directa con ancla de emisora respetando el idioma actual (/ o /en/)
+      const langPrefix = getLang() === 'en' ? '/en/' : '/';
+      const shareUrl = `${window.location.origin}${langPrefix}#${activeStation.id}`;
+
+      // Incluir título y compositor reales solo si difieren del nombre genérico de la emisora
+      const rawTitle = (npSongTitle ? npSongTitle.textContent : '').trim();
+      const hasComposer =
+        npComposerWrap &&
+        npComposerWrap.style.display !== 'none' &&
+        npComposerName &&
+        npComposerName.textContent.trim();
+      const composerText = hasComposer ? npComposerName.textContent.trim() : '';
+
+      const isGenericTitle =
+        !rawTitle ||
+        rawTitle.toLowerCase().includes(activeStation.name.toLowerCase()) ||
+        rawTitle.toLowerCase().includes('sintoniz');
+
+      let shareText = '';
+      if (!isGenericTitle) {
+        const trackLabel = composerText && !rawTitle.includes(composerText)
+          ? `${rawTitle} — ${composerText}`
+          : rawTitle;
+        shareText = tr('np.shareTextTrack', { track: trackLabel, station: activeStation.name });
+      } else {
+        shareText = tr('np.shareTextStation', { station: activeStation.name });
+      }
+
+      // 1. Intentar Web Share API nativa (móviles Android/iOS, WhatsApp, Telegram, X)
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({
+            title: `${activeStation.name} — TuneIn Cinema & Jazz`,
+            text: shareText,
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          // Si el usuario cancela el diálogo nativo, no sobrescribir el portapapeles
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // 2. Fallback en escritorio: copiar texto + enlace al portapapeles
+      const payload = `${shareText} ${shareUrl}`;
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(payload);
+          copied = true;
+        } catch (_) {}
+      }
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = payload;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      if (copied && npShareBtnText) {
+        npShareBtn.classList.add('is-copied');
+        npShareBtnText.textContent = tr('np.shareCopied');
+        clearTimeout(shareResetTimer);
+        shareResetTimer = setTimeout(() => {
+          npShareBtn.classList.remove('is-copied');
+          npShareBtnText.textContent = tr('np.shareBtn');
+        }, 2500);
       }
     });
   }

@@ -65,6 +65,60 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/jazz.html" />
   </url>
   <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/musica-para-estudiar.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/musica-para-estudiar.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/study-music-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/musica-para-estudiar.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/study-music-radio.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/musica-para-estudiar.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/study-music-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/musica-para-estudiar.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/jazz-para-trabajar.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/jazz-para-trabajar.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/jazz-for-work.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/jazz-para-trabajar.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/jazz-for-work.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/jazz-para-trabajar.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/jazz-for-work.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/jazz-para-trabajar.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/radio-para-dormir.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/radio-para-dormir.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/sleep-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/radio-para-dormir.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/sleep-radio.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/radio-para-dormir.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/sleep-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/radio-para-dormir.html" />
+  </url>
+  <url>
     <loc>https://tunein-cinema-jazz.vercel.app/privacidad.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -105,113 +159,341 @@
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/movies-on-radio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/movies-on-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/movies-on-radio.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/movies-on-radio.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/movies-on-radio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/movies-on-radio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/movies-on-radio.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/streaming-soundtracks.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/streaming-soundtracks.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/streaming-soundtracks.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/streaming-soundtracks.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/streaming-soundtracks.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/streaming-soundtracks.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/streaming-soundtracks.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/streaming-soundtracks.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/cinemusic-radio-france.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinemusic-radio-france.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/cinemusic-radio-france.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinemusic-radio-france.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/cinemusic-radio-france.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinemusic-radio-france.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/cinemusic-radio-france.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinemusic-radio-france.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/cinemix.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinemix.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/cinemix.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinemix.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/cinemix.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinemix.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/cinemix.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinemix.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/soundtrack-radio-station.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/soundtrack-radio-station.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/soundtrack-radio-station.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/soundtrack-radio-station.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/soundtrack-radio-station.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/soundtrack-radio-station.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/soundtrack-radio-station.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/soundtrack-radio-station.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/cinema-radio-spain.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinema-radio-spain.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/cinema-radio-spain.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinema-radio-spain.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/cinema-radio-spain.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinema-radio-spain.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/cinema-radio-spain.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/cinema-radio-spain.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/la-musica-y-el-cine-rne.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/la-musica-y-el-cine-rne.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/la-musica-y-el-cine-rne.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/la-musica-y-el-cine-rne.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/la-musica-y-el-cine-rne.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/la-musica-y-el-cine-rne.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/la-musica-y-el-cine-rne.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/la-musica-y-el-cine-rne.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/radio-clasica-cine.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-clasica-cine.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/radio-clasica-cine.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-clasica-cine.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/radio-clasica-cine.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-clasica-cine.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/radio-clasica-cine.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-clasica-cine.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/radio-3.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-3.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/radio-3.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-3.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/radio-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-3.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/radio-3.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-3.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/radio-klara.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-klara.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/radio-klara.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-klara.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/radio-klara.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-klara.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/radio-klara.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-klara.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/radio-5.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-5.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/radio-5.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-5.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/radio-5.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-5.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/radio-5.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/radio-5.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-bcn.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-bcn.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-bcn.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-bcn.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-bcn.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-bcn.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-bcn.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-bcn.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/instrumental-jazz.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/instrumental-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/instrumental-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/instrumental-jazz.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/instrumental-jazz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/instrumental-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/instrumental-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/instrumental-jazz.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/tsf-jazz.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/tsf-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/tsf-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/tsf-jazz.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/tsf-jazz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/tsf-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/tsf-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/tsf-jazz.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/jazzradio-1068-berlin.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazzradio-1068-berlin.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/jazzradio-1068-berlin.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazzradio-1068-berlin.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/jazzradio-1068-berlin.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazzradio-1068-berlin.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/jazzradio-1068-berlin.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazzradio-1068-berlin.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/smooth-jazz-lounge.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/smooth-jazz-lounge.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/smooth-jazz-lounge.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/smooth-jazz-lounge.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/smooth-jazz-lounge.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/smooth-jazz-lounge.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/smooth-jazz-lounge.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/smooth-jazz-lounge.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/acid-jazz.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/acid-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/acid-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/acid-jazz.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/acid-jazz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/acid-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/acid-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/acid-jazz.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-classic.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-classic.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-classic.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-classic.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-classic.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-classic.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-classic.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/jazz-radio-classic.html" />
   </url>
   <url>
     <loc>https://tunein-cinema-jazz.vercel.app/emisoras/adroit-jazz.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/adroit-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/adroit-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/adroit-jazz.html" />
+  </url>
+  <url>
+    <loc>https://tunein-cinema-jazz.vercel.app/en/stations/adroit-jazz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/emisoras/adroit-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/stations/adroit-jazz.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/emisoras/adroit-jazz.html" />
   </url>
 </urlset>

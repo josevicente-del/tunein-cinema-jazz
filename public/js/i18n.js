@@ -172,12 +172,24 @@ const I18N_DICTIONARY = {
     'faq.q3': '¿Qué emisoras de jazz en directo se pueden escuchar gratis?',
     'faq.a3Html': 'Dispones de radios especializadas en jazz clásico, bebop, swing, smooth y acid jazz como <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz París</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong> y <strong>Radio Klara</strong>.',
 
+    // Compartir lo que suena (Now Playing)
+    'np.shareBtn': 'Compartir',
+    'np.shareTitle': 'Compartir lo que suena',
+    'np.shareAria': 'Compartir la canción o emisora que está sonando',
+    'np.shareCopied': '¡Enlace copiado!',
+    'np.shareTextTrack': '🎧 Escuchando "{track}" en {station} gratis y sin anuncios:',
+    'np.shareTextStation': '🎧 Escuchando {station} en directo gratis y sin anuncios:',
+
     // Pie de directorio indexable
     'footer.categories': 'Directorio por Género',
     'footer.soundtracksLink': '🎬 Emisoras de Bandas Sonoras & Cine',
     'footer.jazzLink': '🎷 Emisoras de Jazz, Bebop & Swing',
+    'footer.moods': 'Modos de Escucha',
+    'footer.studyLink': '📚 Música de Cine para Estudiar',
+    'footer.workLink': '💼 Jazz Instrumental para Trabajar',
+    'footer.sleepLink': '🌙 Radio Relajante para Dormir',
     'footer.stations': 'Fichas de Emisoras en Directo',
-    'footer.legal': 'Información & Confianza',
+    'footer.legal': 'Información y Confianza',
     'footer.privacyLink': '🔒 Política de Privacidad',
     'footer.contactLink': '✉️ Contacto y Sugerencias'
   },
@@ -348,12 +360,24 @@ const I18N_DICTIONARY = {
     'faq.q3': 'Which live jazz radio stations can I listen to for free?',
     'faq.a3Html': 'Enjoy classic jazz, bebop, swing, smooth, and acid jazz stations such as <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz Paris</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong>, and <strong>Radio Klara</strong>.',
 
+    // Share Now Playing
+    'np.shareBtn': 'Share',
+    'np.shareTitle': 'Share what is playing now',
+    'np.shareAria': 'Share the current track or radio station',
+    'np.shareCopied': 'Link copied!',
+    'np.shareTextTrack': '🎧 Listening to "{track}" on {station} free & ad-free:',
+    'np.shareTextStation': '🎧 Listening live to {station} free & ad-free:',
+
     // Crawlable directory footer
     'footer.categories': 'Browse by Genre',
     'footer.soundtracksLink': '🎬 Film Soundtracks & Cinema Stations',
     'footer.jazzLink': '🎷 Jazz, Bebop & Swing Stations',
+    'footer.moods': 'Listening Moods',
+    'footer.studyLink': '📚 Film Scores for Studying',
+    'footer.workLink': '💼 Instrumental Jazz for Work',
+    'footer.sleepLink': '🌙 Relaxing Radio for Sleep',
     'footer.stations': 'Live Station Pages',
-    'footer.legal': 'Trust & Info',
+    'footer.legal': 'Information & Trust',
     'footer.privacyLink': '🔒 Privacy Policy',
     'footer.contactLink': '✉️ Contact & Submissions'
   }

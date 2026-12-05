@@ -411,7 +411,7 @@
 
     <!-- Barra de selección de categorías / filtros -->
     <nav class="filter-bar" id="category-filter-bar" aria-label="Filtro de categorías de radio">
-      <button class="filter-btn active" data-category="all" id="filter-all">Todas las Emisoras (17)</button>
+      <button class="filter-btn active" data-category="all" id="filter-all">Todas las Emisoras (19)</button>
       <button class="filter-btn" data-category="soundtrack" id="filter-soundtrack">🎬 Bandas Sonoras &amp; Cine (10)</button>
       <button class="filter-btn" data-category="jazz" id="filter-jazz">🎷 Jazz &amp; Bebop (9)</button>
       <button class="filter-btn" data-category="spanish" id="filter-spanish">🇪🇸 Emisoras Españolas (6)</button>
@@ -437,7 +437,21 @@
               <span class="pulse-dot"></span>
               <span id="np-badge-text" data-i18n="np.badgeLive">SONANDO AHORA</span>
             </span>
-            <span class="np-station-source" id="np-station-source">0N Movies on Radio (Berlín)</span>
+            <div class="np-header-actions">
+              <span class="np-station-source" id="np-station-source">0N Movies on Radio (Berlín)</span>
+              <button
+                type="button"
+                class="np-share-btn"
+                id="np-share-btn"
+                data-i18n-aria="np.shareAria"
+                data-i18n-title="np.shareTitle"
+                aria-label="Compartir la canción o emisora que está sonando"
+                title="Compartir lo que suena"
+              >
+                <span class="np-share-icon" aria-hidden="true">↗</span>
+                <span id="np-share-btn-text" data-i18n="np.shareBtn">Compartir</span>
+              </button>
+            </div>
           </div>
 
           <p class="np-song-title" id="np-song-title" role="status" aria-live="polite">0N Movies on Radio · Música de Cine &amp; Hollywood</p>
@@ -1354,6 +1368,12 @@
           <ul class="seo-footer-links">
             <li><a href="/bandas-sonoras.html" data-i18n="footer.soundtracksLink">🎬 Emisoras de Bandas Sonoras &amp; Cine</a></li>
             <li><a href="/jazz.html" data-i18n="footer.jazzLink">🎷 Emisoras de Jazz, Bebop &amp; Swing</a></li>
+          </ul>
+          <h3 class="seo-footer-heading" style="margin-top: 1.15rem;" data-i18n="footer.moods">Modos de Escucha</h3>
+          <ul class="seo-footer-links">
+            <li><a href="/musica-para-estudiar.html" data-i18n="footer.studyLink">📚 Música de Cine para Estudiar</a></li>
+            <li><a href="/jazz-para-trabajar.html" data-i18n="footer.workLink">💼 Jazz Instrumental para Trabajar</a></li>
+            <li><a href="/radio-para-dormir.html" data-i18n="footer.sleepLink">🌙 Radio Relajante para Dormir</a></li>
           </ul>
           <h3 class="seo-footer-heading" style="margin-top: 1.15rem;" data-i18n="footer.legal">Información y Confianza</h3>
           <ul class="seo-footer-links">

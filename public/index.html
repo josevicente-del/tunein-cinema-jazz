@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TuneIn Cinema & Jazz — Radio Online de Bandas Sonoras y Jazz en Directo</title>
-  <meta name="description" content="Reproductor de radio online PWA en streaming sin anuncios. Emisoras especializadas en Bandas Sonoras de Cine, Bandas Sonoras Originales (BSO), Jazz Clásico, Swing y Bebop. Con identificador de canciones Shazam en vivo.">
+  <meta name="description" content="Escucha radio online gratis de bandas sonoras de cine y jazz en directo sin anuncios. Incluye identificador de canciones tipo Shazam y temporizador.">
   <meta name="keywords" content="radio online, bandas sonoras, bso cine, jazz radio, musica de cine, radio klara, 0n movies, shazam radio, pwa streaming, jazz en directo, radio clasica cine, soundtrack radio">
   <meta name="author" content="TuneIn Cinema & Jazz">
   <meta name="google-site-verification" content="google56714bedbddfa13e">
@@ -84,6 +84,44 @@
           "Classical Music",
           "Bebop",
           "Swing"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tunein-cinema-jazz.vercel.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué emisoras de bandas sonoras hay online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Puedes sintonizar en directo emisoras especializadas 24/7 en música de cine, series y videojuegos como 0N Movies on Radio, StreamingSoundtracks.com, CINEMUSIC Radio Francia, Cinemix Radio, Soundtrack Radio Station, Cinema Radio Madrid, La música y el cine (RNE), Radio Clásica (RNE) y las franjas de BSO de Radio Klara Valencia."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo identificar una canción que suena en la radio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Las emisoras digitales muestran automáticamente el título, compositor y carátula oficial en tiempo real. Si estás escuchando una emisora sin metadatos o analógica, pulsa el botón del Identificador Acústico (tipo AHA Music y Shazam) para reconocer la pista en segundos y guardarla en tu historial con enlaces a Spotify y YouTube."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué emisoras de jazz en directo se pueden escuchar gratis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dispones de emisoras internacionales y españolas de jazz clásico, bebop, swing, smooth y acid jazz como Jazz Radio BCN (Barcelona), TSF Jazz París, JazzRadio 106.8 Berlin, Instrumental Jazz, Smooth Jazz Lounge, 100% Acid Jazz, Jazz Radio Classic, Adroit Jazz Underground y Radio Klara."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Es gratis y se puede instalar como aplicación en el móvil?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, TuneIn Cinema & Jazz es 100% gratuita, sin registro ni anuncios previos. Es una Progressive Web App (PWA) que puedes instalar en Android, iOS o escritorio con el botón Instalar App o desde el menú de tu navegador, e incluye temporizador de apagado automático (Sleep Timer)."
+            }
+          }
         ]
       }
     ]
@@ -220,7 +258,7 @@
     <section class="hero-banner" id="hero-banner" aria-labelledby="hero-title">
       <span class="hero-tag" data-i18n="hero.tag">Colección Exclusiva de Emisoras</span>
       <h1 class="hero-title" id="hero-title" data-i18n-html="hero.titleHtml">
-        La Esencia del <span>Cine</span> y el <span>Jazz</span> en Tiempo Real
+        Radio Online de <span>Bandas Sonoras</span> y <span>Jazz</span> en Directo
       </h1>
       <p class="hero-desc" data-i18n-html="hero.descHtml">
         Sintoniza las mejores bandas sonoras, composiciones cinematográficas y los gigantes del jazz clásico y contemporáneo.
@@ -254,8 +292,8 @@
       <div class="np-banner-card" id="np-banner-card">
         <div class="np-artwork-wrap">
           <img 
-            src="assets/logos/radio-3.svg" 
-            alt="Carátula o logo de la emisora" 
+            src="assets/logos/0n-movies.svg" 
+            alt="Logo de 0N Movies on Radio Berlín" 
             class="np-album-art" 
             id="np-album-art"
           />
@@ -266,10 +304,10 @@
               <span class="pulse-dot"></span>
               <span id="np-badge-text" data-i18n="np.badgeLive">SONANDO AHORA</span>
             </span>
-            <span class="np-station-source" id="np-station-source">Radio 3 (RNE)</span>
+            <span class="np-station-source" id="np-station-source">0N Movies on Radio (Berlín)</span>
           </div>
 
-          <h2 class="np-song-title" id="np-song-title" data-i18n="np.loading">Cargando sintonía...</h2>
+          <p class="np-song-title" id="np-song-title" role="status" aria-live="polite">0N Movies on Radio · Música de Cine &amp; Hollywood</p>
 
           <!-- Oculto por defecto hasta que existan metadatos reales verificados (cero placeholders) -->
           <div class="np-meta-row" id="np-meta-row" style="display: none;">
@@ -393,10 +431,48 @@
     <section class="catalog-section" id="catalog-section" aria-labelledby="catalog-heading">
       <div class="section-title-wrap">
         <h2 class="section-title" id="catalog-heading" data-i18n="section.catalogTitle">Dial Completo de Transmisión</h2>
-        <span class="section-subtitle" id="catalog-subtitle">17 canales seleccionados en directo</span>
+        <span class="section-subtitle" id="catalog-subtitle">19 canales seleccionados en directo</span>
       </div>
       <div class="stations-grid" id="stations-grid">
         <!-- Renderizado dinámico desde stations.js -->
+      </div>
+    </section>
+
+    <!-- Sección de Preguntas Frecuentes (FAQ SEO On-Page) -->
+    <section class="faq-section" id="faq-section" aria-labelledby="faq-heading">
+      <div class="section-title-wrap">
+        <h2 class="section-title" id="faq-heading" data-i18n="faq.title">Preguntas Frecuentes</h2>
+        <span class="section-subtitle" data-i18n="faq.subtitle">Guía rápida sobre nuestras emisoras de cine, jazz e identificador</span>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary class="faq-question" data-i18n="faq.q1">¿Qué emisoras de bandas sonoras hay online?</summary>
+          <p class="faq-answer" data-i18n-html="faq.a1Html">
+            Puedes sintonizar gratis y en directo emisoras dedicadas 24/7 a música de cine, series y videojuegos como <strong>0N Movies on Radio</strong>, <strong>StreamingSoundtracks.com</strong>, <strong>CINEMUSIC Radio Francia</strong>, <strong>Cinemix Radio</strong>, <strong>Soundtrack Radio Station</strong>, <strong>Cinema Radio Madrid</strong>, <strong>La música y el cine (RNE)</strong>, <strong>Radio Clásica (RNE)</strong> y las franjas de BSO de <strong>Radio Klara Valencia</strong>.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question" data-i18n="faq.q2">¿Cómo identificar una canción que suena en la radio?</summary>
+          <p class="faq-answer" data-i18n-html="faq.a2Html">
+            Las emisoras digitales muestran automáticamente el título, compositor y carátula oficial sin bloqueos. Si suena una canción en una emisora analógica o sin metadatos, pulsa el botón <strong>Escuchar e Identificar Ahora</strong> (motor acústico tipo AHA Music y Shazam) para detectarla al instante y abrirla en Spotify o YouTube.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question" data-i18n="faq.q3">¿Qué emisoras de jazz en directo se pueden escuchar gratis?</summary>
+          <p class="faq-answer" data-i18n-html="faq.a3Html">
+            Dispones de radios especializadas en jazz clásico, bebop, swing, smooth y acid jazz como <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz París</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong> y <strong>Radio Klara</strong>.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question" data-i18n="faq.q4">¿Es gratis y se puede instalar como aplicación en el móvil?</summary>
+          <p class="faq-answer" data-i18n-html="faq.a4Html">
+            Sí, es 100% gratuita, sin registro ni anuncios previos. Al ser una <strong>Progressive Web App (PWA)</strong>, puedes instalarla en Android, iOS o escritorio desde el botón <em>Instalar App</em> o el menú de tu navegador, e incluye temporizador de apagado automático (Sleep Timer).
+          </p>
+        </details>
       </div>
     </section>
 
@@ -439,7 +515,7 @@
             <div class="coffee-qr-popover" id="coffee-qr-popover" style="display: none;">
               <img 
                 src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=https%3A%2F%2Fwww.paypal.com%2Fcgi-bin%2Fwebscr%3Fcmd%3D_donations%26business%3Djosevicente%2540gmail.com%26item_name%3DInvitame%2Ba%2Bun%2Bcafe%2B-%2BTuneIn%2BCinema%2B%2526%2BJazz%26amount%3D1.00%26currency_code%3DEUR" 
-                alt="QR PayPal" 
+                alt="Código QR de PayPal para donaciones a TuneIn Cinema &amp; Jazz" 
                 class="coffee-qr-img" 
                 id="coffee-qr-image"
                 loading="lazy"
@@ -459,7 +535,7 @@
       <div class="player-station-meta">
         <img 
           src="assets/logos/radio-klara.svg" 
-          alt="Logo de la emisora en sintonía" 
+          alt="Logo de Radio Klara Valencia 104.4 FM" 
           class="player-logo-thumb" 
           id="current-station-logo" 
         />

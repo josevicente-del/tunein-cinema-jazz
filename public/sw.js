@@ -5,7 +5,7 @@
  * y exclusión estricta de transmisiones de audio en directo para prevenir bloqueos de memoria.
  */
 
-const CACHE_NAME = 'tunein-cinema-jazz-v2.3';
+const CACHE_NAME = 'tunein-cinema-jazz-v2.4';
 
 // Recursos estáticos esenciales que componen la shell de la aplicación
 const PRECACHE_ASSETS = [

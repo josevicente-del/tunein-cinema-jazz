@@ -386,6 +386,18 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
+  /**
+   * Genera un texto alternativo descriptivo y orientado a SEO para el logo de cada emisora
+   * (ej. "Logo de Radio Klara Valencia" en lugar de textos genéricos).
+   * @param {Object} station
+   * @returns {string}
+   */
+  function getStationLogoAlt(station) {
+    if (!station) return '';
+    const city = station.city && station.city !== 'Global' ? station.city : (station.country || '');
+    return tr('alt.stationLogo', { name: station.name, city }).replace(/\s+/g, ' ').trim();
+  }
+
   function createStationCardHtml(station, isCompact = false) {
     const isPlaying = player.currentStation && player.currentStation.id === station.id && player.state === 'PLAYING';
     const isBuffering = player.currentStation && player.currentStation.id === station.id && player.state === 'BUFFERING';
@@ -411,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `
       <article class="station-card ${isPlaying ? 'is-playing' : ''} ${isBuffering ? 'is-buffering' : ''}" data-id="${station.id}">
         <div class="station-card-media">
-          <img src="${station.logo}" alt="${station.name}" class="station-logo" loading="lazy" />
+          <img src="${station.logo}" alt="${getStationLogoAlt(station)}" class="station-logo" loading="lazy" />
           <div class="station-overlay">
             <button class="play-overlay-btn" aria-label="${tr('card.playAria', { name: station.name })}" data-action="play" data-id="${station.id}">
               ${isBuffering ? '<span class="mini-spinner"></span>' : isPlaying ? '❚❚' : '▶'}
@@ -542,12 +554,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     currentStationDial.textContent = dialText;
     currentStationLogo.src = station.logo;
-    currentStationLogo.alt = station.name;
+    currentStationLogo.alt = getStationLogoAlt(station);
     if (activeStationPill) activeStationPill.textContent = genreText;
 
     if (npAlbumArt && (!player.state || player.state !== 'PLAYING')) {
       npAlbumArt.src = station.logo;
-      npAlbumArt.alt = station.name;
+      npAlbumArt.alt = getStationLogoAlt(station);
     }
     if (npStationSource) {
       npStationSource.textContent = `${station.name} (${station.dial})`;
@@ -724,10 +736,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (npSearchContainer) npSearchContainer.style.display = 'flex';
 
     if (npAlbumArt) {
+      const hasCustomArtwork = meta.artwork && meta.artwork !== station.logo;
       npAlbumArt.src = meta.artwork || station.logo;
-      npAlbumArt.alt = composer ? `${song} - ${composer}` : song;
+      npAlbumArt.alt = hasCustomArtwork
+        ? tr('alt.trackCover', { song: composer ? `${song} (${composer})` : song, station: station.name })
+        : getStationLogoAlt(station);
       npAlbumArt.onerror = () => {
         npAlbumArt.src = station.logo;
+        npAlbumArt.alt = getStationLogoAlt(station);
       };
     }
 
@@ -789,7 +805,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (npAlbumArt) {
       npAlbumArt.src = station.logo;
-      npAlbumArt.alt = station.name;
+      npAlbumArt.alt = getStationLogoAlt(station);
     }
 
     if (currentStationDial) {
@@ -949,7 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (nowPlayingBanner) nowPlayingBanner.style.display = 'block';
     if (npAlbumArt) {
       npAlbumArt.src = station.logo;
-      npAlbumArt.alt = station.name;
+      npAlbumArt.alt = getStationLogoAlt(station);
     }
     if (npStationSource) {
       npStationSource.textContent = `${station.name} (${station.dial})`;

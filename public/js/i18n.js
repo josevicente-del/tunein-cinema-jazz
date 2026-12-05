@@ -40,7 +40,7 @@ const I18N_DICTIONARY = {
 
     // Hero Banner
     'hero.tag': 'Colección Exclusiva de Emisoras',
-    'hero.titleHtml': 'La Esencia del <span>Cine</span> y el <span>Jazz</span> en Tiempo Real',
+    'hero.titleHtml': 'Radio Online de <span>Bandas Sonoras</span> y <span>Jazz</span> en Directo',
     'hero.descHtml': 'Sintoniza las mejores bandas sonoras, composiciones cinematográficas y los gigantes del jazz clásico y contemporáneo. Con emisión directa garantizada de <strong>Radio Klara (Valencia)</strong>, <strong>Radio 3 (RNE)</strong> y <strong>Radio 5 (RNE)</strong>.',
     'hero.feat1': '⚡ Protocolo Adaptativo HLS + Icecast Direct',
     'hero.feat2': '🛡️ Proxy de Metadatos sin Bloqueos CORS',
@@ -155,7 +155,23 @@ const I18N_DICTIONARY = {
     'coffee.donateBtn': 'Donar {amount}',
     'coffee.qrBadge': 'QR PayPal',
     'coffee.closeTitle': 'Ocultar aviso',
-    'coffee.toggleQr': 'Mostrar QR'
+    'coffee.toggleQr': 'Mostrar QR',
+
+    // Textos alternativos descriptivos
+    'alt.stationLogo': 'Logo de {name} {city}',
+    'alt.trackCover': 'Carátula de {song} en {station}',
+
+    // Sección Preguntas Frecuentes (FAQ)
+    'faq.title': 'Preguntas Frecuentes',
+    'faq.subtitle': 'Guía rápida sobre nuestras emisoras de cine, jazz e identificador',
+    'faq.q1': '¿Qué emisoras de bandas sonoras hay online?',
+    'faq.a1Html': 'Puedes sintonizar gratis y en directo emisoras dedicadas 24/7 a música de cine, series y videojuegos como <strong>0N Movies on Radio</strong>, <strong>StreamingSoundtracks.com</strong>, <strong>CINEMUSIC Radio Francia</strong>, <strong>Cinemix Radio</strong>, <strong>Soundtrack Radio Station</strong>, <strong>Cinema Radio Madrid</strong>, <strong>La música y el cine (RNE)</strong>, <strong>Radio Clásica (RNE)</strong> y las franjas de BSO de <strong>Radio Klara Valencia</strong>.',
+    'faq.q2': '¿Cómo identificar una canción que suena en la radio?',
+    'faq.a2Html': 'Las emisoras digitales muestran automáticamente el título, compositor y carátula oficial sin bloqueos. Si suena una canción en una emisora analógica o sin metadatos, pulsa el botón <strong>Escuchar e Identificar Ahora</strong> (motor acústico tipo AHA Music y Shazam) para detectarla al instante y abrirla en Spotify o YouTube.',
+    'faq.q3': '¿Qué emisoras de jazz en directo se pueden escuchar gratis?',
+    'faq.a3Html': 'Dispones de radios especializadas en jazz clásico, bebop, swing, smooth y acid jazz como <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz París</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong> y <strong>Radio Klara</strong>.',
+    'faq.q4': '¿Es gratis y se puede instalar como aplicación en el móvil?',
+    'faq.a4Html': 'Sí, es 100% gratuita, sin registro ni anuncios previos. Al ser una <strong>Progressive Web App (PWA)</strong>, puedes instalarla en Android, iOS o escritorio desde el botón <em>Instalar App</em> o el menú de tu navegador, e incluye temporizador de apagado automático (Sleep Timer).'
   },
 
   en: {
@@ -192,7 +208,7 @@ const I18N_DICTIONARY = {
 
     // Hero Banner
     'hero.tag': 'Exclusive Curated Radio Collection',
-    'hero.titleHtml': 'The Essence of <span>Cinema</span> and <span>Jazz</span> Live',
+    'hero.titleHtml': 'Live <span>Film Soundtracks</span> &amp; <span>Jazz</span> Online Radio',
     'hero.descHtml': 'Tune in to the finest film scores, orchestral soundtracks, and legends of classic and contemporary jazz. Direct streaming from <strong>Radio Klara (Valencia)</strong>, <strong>Radio 3 (RNE)</strong>, and <strong>Radio 5 (RNE)</strong>.',
     'hero.feat1': '⚡ Adaptive HLS + Direct Icecast Streaming',
     'hero.feat2': '🛡️ CORS-Free Live Metadata Proxy',
@@ -307,7 +323,23 @@ const I18N_DICTIONARY = {
     'coffee.donateBtn': 'Donate {amount}',
     'coffee.qrBadge': 'PayPal QR',
     'coffee.closeTitle': 'Dismiss notice',
-    'coffee.toggleQr': 'Show QR'
+    'coffee.toggleQr': 'Show QR',
+
+    // Descriptive alt text
+    'alt.stationLogo': 'Logo of {name} {city}',
+    'alt.trackCover': 'Cover art for {song} on {station}',
+
+    // Frequently Asked Questions (FAQ)
+    'faq.title': 'Frequently Asked Questions',
+    'faq.subtitle': 'Quick guide to our film score & jazz stations and song identifier',
+    'faq.q1': 'Which film soundtrack radio stations are available online?',
+    'faq.a1Html': 'You can stream 24/7 movie, TV, and video game score stations including <strong>0N Movies on Radio</strong>, <strong>StreamingSoundtracks.com</strong>, <strong>CINEMUSIC Radio France</strong>, <strong>Cinemix Radio</strong>, <strong>Soundtrack Radio Station</strong>, <strong>Cinema Radio Madrid</strong>, <strong>La música y el cine (RNE)</strong>, <strong>Radio Clásica (RNE)</strong>, and film score hours on <strong>Radio Klara Valencia</strong>.',
+    'faq.q2': 'How can I identify a song currently playing on the radio?',
+    'faq.a2Html': 'Digital stations automatically display the live song title, composer, and official cover art. If you are listening to an analog station without metadata, tap <strong>Listen &amp; Identify Now</strong> (AHA Music &amp; Shazam acoustic engine) to detect the track in seconds and open it on Spotify or YouTube.',
+    'faq.q3': 'Which live jazz radio stations can I listen to for free?',
+    'faq.a3Html': 'Enjoy classic jazz, bebop, swing, smooth, and acid jazz stations such as <strong>Jazz Radio BCN (Barcelona)</strong>, <strong>TSF Jazz Paris</strong>, <strong>JazzRadio 106.8 Berlin</strong>, <strong>Instrumental Jazz</strong>, <strong>Smooth Jazz Lounge</strong>, <strong>100% Acid Jazz</strong>, <strong>Jazz Radio Classic</strong>, <strong>Adroit Jazz Underground</strong>, and <strong>Radio Klara</strong>.',
+    'faq.q4': 'Is it free and can I install it as a mobile app?',
+    'faq.a4Html': 'Yes, it is 100% free with no sign-up or pre-roll ads. As a <strong>Progressive Web App (PWA)</strong>, you can install it on Android, iOS, or desktop using the <em>Install App</em> button or your browser menu, complete with a built-in Sleep Timer.'
   }
 };
 

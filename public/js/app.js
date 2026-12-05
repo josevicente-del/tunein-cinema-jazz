@@ -198,11 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
      SISTEMA DE CONTADORES REALES: VISITAS GLOBALES Y PRESENCIA EN LÍNEA
      ========================================================================== */
 
-  const legacyStored = localStorage.getItem('tunein_total_visits');
-  if (legacyStored && parseInt(legacyStored, 10) > 1000) {
-    localStorage.removeItem('tunein_total_visits');
-  }
-
   let lastKnownTotalVisits = parseInt(localStorage.getItem('tunein_total_visits') || '0', 10) || 0;
 
   function updateCounterWithPulse(element, value) {
@@ -227,17 +222,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function fetchRealVisits() {
     const alreadyCountedInSession = sessionStorage.getItem('tunein_visit_hit_done');
-    const targetUrl = alreadyCountedInSession ? API_VISITS_GET : API_VISITS_HIT;
+    const cacheBuster = `_t=${Date.now()}`;
+    const targetUrl = alreadyCountedInSession
+      ? `${API_VISITS_GET}?${cacheBuster}`
+      : `${API_VISITS_HIT}&${cacheBuster}`;
+
+    // Mostrar valor en caché inmediatamente mientras llega el dato actualizado de la nube
+    if (lastKnownTotalVisits > 0 && totalCounterEl) {
+      totalCounterEl.textContent = formatNumber(lastKnownTotalVisits);
+    }
 
     try {
-      const response = await fetch(targetUrl, { method: 'GET', headers: { Accept: 'application/json' } });
+      const response = await fetch(targetUrl, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { Accept: 'application/json' }
+      });
       if (response.ok) {
         const data = await response.json();
         const val = parseInt(data.value, 10);
         if (!isNaN(val) && val > 0) {
           lastKnownTotalVisits = val;
           sessionStorage.setItem('tunein_visit_hit_done', 'true');
-          localStorage.setItem('tunein_total_visits', val);
+          localStorage.setItem('tunein_total_visits', String(val));
           updateCounterWithPulse(totalCounterEl, formatNumber(val));
           refreshVisitsUnitText();
           return;
@@ -249,14 +256,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       const fallbackUrl = alreadyCountedInSession ? FALLBACK_GET : FALLBACK_HIT;
-      const response = await fetch(fallbackUrl, { method: 'GET' });
+      const response = await fetch(fallbackUrl, { method: 'GET', cache: 'no-store' });
       if (response.ok) {
         const data = await response.json();
         const val = parseInt(data.value, 10);
         if (!isNaN(val) && val > 0) {
           lastKnownTotalVisits = val;
           sessionStorage.setItem('tunein_visit_hit_done', 'true');
-          localStorage.setItem('tunein_total_visits', val);
+          localStorage.setItem('tunein_total_visits', String(val));
           updateCounterWithPulse(totalCounterEl, formatNumber(val));
           refreshVisitsUnitText();
           return;
@@ -266,7 +273,6 @@ document.addEventListener('DOMContentLoaded', () => {
       console.warn('[Stats] Error en proveedor secundario:', err.message);
     }
 
-    lastKnownTotalVisits = parseInt(localStorage.getItem('tunein_total_visits') || '35', 10);
     refreshVisitsUnitText();
   }
 

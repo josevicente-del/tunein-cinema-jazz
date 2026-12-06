@@ -3341,13 +3341,178 @@ body {
   color: #f8fafc;
 }
 
+/* Barra rápida de compartir e incrustar en fichas de emisoras */
+.station-share-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.station-share-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.station-share-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.station-share-pill:hover {
+  border-color: var(--accent-gold);
+  background: rgba(245, 158, 11, 0.16);
+  color: #ffffff;
+}
+
+/* Herramienta interactiva: Pomodoro Radio & Generador de Widget */
+.tool-interactive-card {
+  background: linear-gradient(145deg, rgba(17, 25, 45, 0.96), rgba(11, 16, 29, 0.98));
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pomo-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pomo-phase-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.pomo-phase-badge.is-break {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #a7f3d0;
+}
+
+.pomo-time-display {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: clamp(3.1rem, 11vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #ffffff;
+  line-height: 1.05;
+}
+
+.pomo-presets-row,
+.pomo-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.pomo-preset-btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.pomo-preset-btn.active,
+.pomo-preset-btn:hover {
+  border-color: var(--accent-gold);
+  background: rgba(245, 158, 11, 0.18);
+  color: #ffffff;
+}
+
+.pomo-radio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(8, 11, 18, 0.65);
+  border: 1px solid var(--border-subtle);
+}
+
+.tool-select,
+.tool-code-box {
+  width: 100%;
+  background: rgba(8, 11, 18, 0.82);
+  color: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.tool-code-box {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.82rem;
+  min-height: 86px;
+  resize: vertical;
+}
+
+.widget-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.widget-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fde68a;
+  margin-bottom: 0.4rem;
+}
+
+.widget-preview-box {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(8, 11, 18, 0.55);
+  border: 1px dashed rgba(245, 158, 11, 0.35);
+}
+
 @media (max-width: 768px) {
   .legal-card,
   .geo-comparison-section,
-  .station-guide-card {
+  .station-guide-card,
+  .tool-interactive-card {
     padding: 1.25rem 1.05rem;
   }
-  .contact-grid {
+  .contact-grid,
+  .widget-controls-grid {
     grid-template-columns: 1fr;
   }
 }

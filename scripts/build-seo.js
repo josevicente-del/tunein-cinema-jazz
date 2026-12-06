@@ -505,6 +505,9 @@ function prerenderHomepages() {
     .replace('🎞️ Radio Ennio Morricone &amp; Cine', '🎞️ Ennio Morricone &amp; Cinema Radio')
     .replace('🎺 Radio Miles Davis &amp; John Coltrane', '🎺 Miles Davis &amp; John Coltrane Radio')
     .replace('🎙️ Cómo Identificar Canciones de Radio', '🎙️ How to Identify Radio Songs')
+    .replace('⏱️ Radio Pomodoro (25/5 sin Anuncios)', '⏱️ Pomodoro Radio Timer (Ad-Free)')
+    .replace('⚡ Alternativa a TuneIn sin Anuncios', '⚡ Ad-Free TuneIn Alternative')
+    .replace('🧩 Widget Embebible Gratis (&lt;iframe&gt;)', '🧩 Free Embeddable Radio Widget')
     .replace('Información y Confianza', 'Information &amp; Trust')
     .replace('🔒 Política de Privacidad', '🔒 Privacy Policy')
     .replace('✉️ Contacto y Sugerencias', '✉️ Contact &amp; Feedback')
@@ -518,6 +521,9 @@ function prerenderHomepages() {
     .replace('href="/radio-ennio-morricone.html"', 'href="/en/ennio-morricone-radio.html"')
     .replace('href="/radio-miles-davis-john-coltrane.html"', 'href="/en/miles-davis-john-coltrane-radio.html"')
     .replace('href="/como-identificar-canciones-radio.html"', 'href="/en/how-to-identify-radio-songs.html"')
+    .replace('href="/pomodoro-radio.html"', 'href="/en/pomodoro-radio.html"')
+    .replace('href="/alternativa-tunein-sin-anuncios.html"', 'href="/en/ad-free-tunein-alternative.html"')
+    .replace('href="/widget.html"', 'href="/en/widget.html"')
     .replace('href="/privacidad.html"', 'href="/en/privacy.html"')
     .replace('href="/contacto.html"', 'href="/en/contact.html"')
     .replace('data-i18n="np.shareBtn">Compartir<', 'data-i18n="np.shareBtn">Share<');
@@ -543,7 +549,7 @@ function prerenderHomepages() {
 /**
  * Plantilla HTML compartida para subpáginas con Organization + freshness dateModified.
  */
-function renderSubpageLayout({ lang = 'es', title, description, canonicalPath, alternates = [], schemaGraph, mainHtml }) {
+function renderSubpageLayout({ lang = 'es', title, description, canonicalPath, alternates = [], schemaGraph, mainHtml, extraScripts = [] }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
   const safeTitle = fitTitle(title, 62);
   const safeDesc = fitMetaDescription(description, 150);
@@ -551,7 +557,7 @@ function renderSubpageLayout({ lang = 'es', title, description, canonicalPath, a
   const homeUrl = isEn ? '/en/' : '/';
   const soundtracksUrl = isEn ? '/en/soundtracks.html' : '/bandas-sonoras.html';
   const jazzUrl = isEn ? '/en/jazz.html' : '/jazz.html';
-  const studyUrl = isEn ? '/en/study-music-radio.html' : '/musica-para-estudiar.html';
+  const pomodoroUrl = isEn ? '/en/pomodoro-radio.html' : '/pomodoro-radio.html';
   const privacyUrl = isEn ? '/en/privacy.html' : '/privacidad.html';
   const contactUrl = isEn ? '/en/contact.html' : '/contacto.html';
 
@@ -560,6 +566,7 @@ function renderSubpageLayout({ lang = 'es', title, description, canonicalPath, a
   const hreflangTags = alternates
     .map((a) => `  <link rel="alternate" hreflang="${a.lang}" href="${SITE_URL}${a.path}">`)
     .join('\n');
+  const scriptsHtml = extraScripts.map((src) => `  <script defer src="${src}"></script>`).join('\n');
 
   const fullGraph = [ORGANIZATION_SCHEMA, ...schemaGraph];
 
@@ -574,6 +581,7 @@ function renderSubpageLayout({ lang = 'es', title, description, canonicalPath, a
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="${escHtml(canonicalUrl)}">
 ${hreflangTags}
+  <link rel="alternate" type="application/rss+xml" title="TuneIn Cinema & Jazz RSS Feed" href="${SITE_URL}/feed.xml">
 
   <!-- Open Graph / Redes Sociales (PNG 1200x630) -->
   <meta property="og:type" content="website">
@@ -628,7 +636,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': fullGraph }, null
         <a href="${homeUrl}" class="subpage-nav-link">${isEn ? '🏠 Live Player' : '🏠 Reproductor'}</a>
         <a href="${soundtracksUrl}" class="subpage-nav-link">${isEn ? '🎬 Soundtracks' : '🎬 Bandas Sonoras'}</a>
         <a href="${jazzUrl}" class="subpage-nav-link">🎷 Jazz</a>
-        <a href="${studyUrl}" class="subpage-nav-link">${isEn ? '📚 Study' : '📚 Estudiar'}</a>
+        <a href="${pomodoroUrl}" class="subpage-nav-link">${isEn ? '⏱️ Pomodoro' : '⏱️ Pomodoro'}</a>
         <a href="${privacyUrl}" class="subpage-nav-link">${isEn ? '🔒 Privacy' : '🔒 Privacidad'}</a>
         <a href="${contactUrl}" class="subpage-nav-link">${isEn ? '✉️ Contact' : '✉️ Contacto'}</a>
         ${altEs && altEn ? `
@@ -644,7 +652,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': fullGraph }, null
   <main class="main-content seo-subpage-main">
 ${mainHtml}
   </main>
-</body>
+${scriptsHtml ? scriptsHtml + '\n' : ''}</body>
 </html>
 `;
 }
@@ -1856,6 +1864,12 @@ function generateStationPages() {
           <a href="${homeHref}#${escHtml(station.id)}" class="subpage-play-cta">${isEn ? `▶ Open ${escHtml(station.name)} in Full Live Player` : `▶ Abrir ${escHtml(station.name)} en el Reproductor Completo`}</a>
           ${station.website ? `<a href="${escHtml(station.website)}" target="_blank" rel="noopener noreferrer" class="subpage-secondary-cta">${isEn ? '🌐 Official Station Website' : '🌐 Web Oficial de la Emisora'}</a>` : ''}
         </div>
+        <div class="station-share-bar" aria-label="${isEn ? 'Share or embed station' : 'Compartir o incrustar emisora'}">
+          <span class="station-share-label">${isEn ? 'Share / Embed:' : 'Compartir / Incrustar:'}</span>
+          <a class="station-share-pill" href="https://wa.me/?text=${encodeURIComponent((isEn ? `Listen free to ${station.name} live ad-free: ` : `Escucha gratis ${station.name} en directo sin anuncios: `) + `${SITE_URL}${canonicalPath}`)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          <a class="station-share-pill" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(isEn ? `Listening live to ${station.name} free & ad-free` : `Escuchando ${station.name} en directo gratis y sin anuncios`)}&amp;url=${encodeURIComponent(`${SITE_URL}${canonicalPath}`)}" target="_blank" rel="noopener noreferrer">𝕏 ${isEn ? 'Post' : 'Compartir'}</a>
+          <a class="station-share-pill" href="${isEn ? '/en/widget.html' : '/widget.html'}?station=${escHtml(station.id)}">🧩 ${isEn ? 'Embed Player' : 'Incrustar en tu Web'}</a>
+        </div>
         <p class="geo-freshness-meta">${isEn ? 'Verified live stream · Updated' : 'Emisión verificada · Actualizado'}: <time datetime="${TODAY}">${TODAY}</time></p>
         ${inlineAudioHtml}
       </div>
@@ -1941,7 +1955,466 @@ function generateStationPages() {
 }
 
 /**
- * Paso 7: Genera sitemap.xml completo con las 62 URLs indexables y hreflang recíprocos.
+ * Paso 6.5: Genera 6 páginas interactivas y de captación de tráfico (ES y EN):
+ * - Radio Pomodoro interactiva (/pomodoro-radio.html <-> /en/pomodoro-radio.html)
+ * - Generador de Widget Embebible (/widget.html <-> /en/widget.html)
+ * - Comparativa Alternativa a TuneIn sin anuncios (/alternativa-tunein-sin-anuncios.html <-> /en/ad-free-tunein-alternative.html)
+ */
+function generateGrowthToolPages() {
+  // 1. Radio Pomodoro interactiva (ES & EN)
+  [
+    {
+      lang: 'es',
+      relPath: 'pomodoro-radio.html',
+      canonicalPath: '/pomodoro-radio.html',
+      title: 'Radio Pomodoro Online Gratis — Estudiar sin Anuncios',
+      description: 'Temporizador Pomodoro interactivo (25/5 y 50/10 min) con emisoras de bandas sonoras y jazz instrumental en directo sin anuncios para estudiar mejor.',
+      tag: 'Herramienta Gratuita · Pomodoro + Radio',
+      h1: '<span>Radio Pomodoro</span> Online Gratis con Bandas Sonoras y Jazz',
+      intro: 'Combina bloques de enfoque Pomodoro (25/5, 50/10 o 15/3 min) con nuestras mejores emisoras instrumentales de bandas sonoras y jazz acústico. Sin anuncios previos que corten tu concentración y con aviso sonoro suave al terminar cada bloque.',
+      homeHref: '/'
+    },
+    {
+      lang: 'en',
+      relPath: 'en/pomodoro-radio.html',
+      canonicalPath: '/en/pomodoro-radio.html',
+      title: 'Ad-Free Pomodoro Radio Timer — Study & Focus Music',
+      description: 'Free interactive Pomodoro timer (25/5 & 50/10 min) paired with live ad-free film soundtrack and instrumental jazz radio for deep study and work.',
+      tag: 'Free Tool · Pomodoro + Live Radio',
+      h1: 'Ad-Free <span>Pomodoro Radio</span> Timer with Film Scores &amp; Jazz',
+      intro: 'Pair classic Pomodoro focus blocks (25/5, 50/10, or 15/3 min) with live vocal-free film soundtrack and acoustic jazz radio. Zero pre-roll commercials, gentle Web Audio completion chime, and optional auto-pause on breaks.',
+      homeHref: '/en/'
+    }
+  ].forEach((p) => {
+    const isEn = p.lang === 'en';
+    const alternates = [
+      { lang: 'es', path: '/pomodoro-radio.html' },
+      { lang: 'en', path: '/en/pomodoro-radio.html' },
+      { lang: 'x-default', path: '/pomodoro-radio.html' }
+    ];
+    const mainHtml = `
+    <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+      <a href="${p.homeHref}">${isEn ? 'Home' : 'Inicio'}</a> <span aria-hidden="true">/</span> <span>${escHtml(p.tag)}</span>
+    </nav>
+
+    <section class="hero-banner">
+      <span class="hero-tag">${escHtml(p.tag)}</span>
+      <h1 class="hero-title">${p.h1}</h1>
+      <p class="hero-desc">${escHtml(p.intro)}</p>
+      <p class="geo-freshness-meta">${isEn ? 'Interactive free tool · Updated' : 'Herramienta interactiva gratuita · Actualizado'}: <time datetime="${TODAY}">${TODAY}</time></p>
+    </section>
+
+    <section class="tool-interactive-card" aria-labelledby="pomo-tool-heading">
+      <div class="pomo-header-row">
+        <h2 id="pomo-tool-heading" style="margin:0;font-size:1.15rem;color:#fff;">${isEn ? 'Focus Timer & Live Stream' : 'Temporizador de Enfoque y Emisión'}</h2>
+        <span class="pomo-phase-badge" id="pomo-phase-badge">${isEn ? '🎯 FOCUS SESSION' : '🎯 BLOQUE DE ENFOQUE'}</span>
+        <span style="font-size:0.85rem;color:var(--text-muted);">${isEn ? 'Completed:' : 'Completados:'} <strong id="pomo-sessions-count" style="color:#fde68a;">0</strong></span>
+      </div>
+
+      <div class="pomo-presets-row" role="group" aria-label="${isEn ? 'Timer presets' : 'Modos Pomodoro'}">
+        <button type="button" class="pomo-preset-btn active" data-work="25" data-break="5">25 / 5 ${isEn ? 'Classic' : 'Clásico'}</button>
+        <button type="button" class="pomo-preset-btn" data-work="50" data-break="10">50 / 10 ${isEn ? 'Deep Work' : 'Profundo'}</button>
+        <button type="button" class="pomo-preset-btn" data-work="15" data-break="3">15 / 3 Sprint</button>
+      </div>
+
+      <div class="pomo-time-display" id="pomo-time-display" role="timer" aria-live="off">25:00</div>
+
+      <div class="pomo-actions-row">
+        <button type="button" class="subpage-play-cta" id="pomo-start-btn">${isEn ? '▶ Start Focus' : '▶ Iniciar Enfoque'}</button>
+        <button type="button" class="subpage-secondary-cta" id="pomo-reset-btn">${isEn ? '↺ Reset' : '↺ Reiniciar'}</button>
+      </div>
+
+      <div class="pomo-radio-bar">
+        <div style="flex:1;min-width:220px;">
+          <label for="pomo-station-select" style="display:block;font-size:0.78rem;color:#fde68a;font-weight:700;margin-bottom:0.35rem;">${isEn ? 'Focus Radio Station (Ad-Free):' : 'Emisora de Enfoque (Sin Anuncios):'}</label>
+          <select id="pomo-station-select" class="tool-select"></select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;align-items:flex-end;">
+          <button type="button" class="subpage-secondary-cta" id="pomo-radio-toggle">${isEn ? '▶ Play Radio' : '▶ Escuchar Radio'}</button>
+          <span id="pomo-radio-status" style="font-size:0.78rem;color:var(--text-muted);">${isEn ? 'Ready to stream' : 'Lista para reproducir'}</span>
+        </div>
+      </div>
+
+      <label style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.86rem;color:var(--text-muted);cursor:pointer;">
+        <input type="checkbox" id="pomo-pause-on-break">
+        <span>${isEn ? 'Automatically pause radio during breaks and resume on focus' : 'Pausar la radio automáticamente durante el descanso y reanudar al volver'}</span>
+      </label>
+    </section>
+
+    <article class="station-guide-card">
+      <h2>${isEn ? 'Why Pomodoro + Film Scores Works So Well' : 'Por qué combinar Pomodoro con Bandas Sonoras y Jazz funciona'}</h2>
+      <ul>
+        <li><strong>${isEn ? 'Zero distracting lyrics:' : 'Sin letras que compitan al leer:'}</strong> ${isEn ? 'Film scores and instrumental jazz keep mental momentum steady during deep reading or coding.' : 'Las partituras cinematográficas y el jazz acústico mantienen el ritmo mental sin distraer la comprensión lectora.'}</li>
+        <li><strong>${isEn ? 'No commercial interruptions:' : 'Cero cortes publicitarios:'}</strong> ${isEn ? 'Unlike ad-supported video playlists, live curated streams avoid sudden loud ads mid-block.' : 'A diferencia de YouTube o radios comerciales, evita anuncios bruscos a mitad de un bloque de estudio.'}</li>
+        <li><strong>${isEn ? 'Full 19-station player:' : 'Catálogo completo de 19 emisoras:'}</strong> <a href="${p.homeHref}">${isEn ? 'Explore all Film Score & Jazz stations →' : 'Explorar las 19 emisoras en el reproductor principal →'}</a></li>
+      </ul>
+    </article>`;
+
+    const schemaGraph = [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}${p.canonicalPath}#webapp`,
+        name: fitTitle(p.title, 62),
+        url: `${SITE_URL}${p.canonicalPath}`,
+        description: fitMetaDescription(p.description, 150),
+        applicationCategory: 'ProductivityApplication',
+        operatingSystem: 'All',
+        inLanguage: p.lang,
+        dateModified: TODAY,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        publisher: { '@id': `${SITE_URL}/#organization` }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Inicio', item: `${SITE_URL}${p.homeHref}` },
+          { '@type': 'ListItem', position: 2, name: p.tag, item: `${SITE_URL}${p.canonicalPath}` }
+        ]
+      }
+    ];
+
+    writeBoth(
+      p.relPath,
+      renderSubpageLayout({
+        lang: p.lang,
+        title: p.title,
+        description: p.description,
+        canonicalPath: p.canonicalPath,
+        alternates,
+        schemaGraph,
+        mainHtml,
+        extraScripts: ['/js/stations.js', '/js/player.js', '/js/pomodoro-radio.js']
+      })
+    );
+  });
+
+  // 2. Generador de Widget Embebible (ES & EN)
+  [
+    {
+      lang: 'es',
+      relPath: 'widget.html',
+      canonicalPath: '/widget.html',
+      title: 'Widget de Radio Online Gratis para tu Web o Notion',
+      description: 'Incrusta gratis un reproductor ligero de bandas sonoras o jazz en tu blog, web o Notion con un código iframe listo para copiar y sin anuncios.',
+      tag: 'Recurso Gratuito · Widget Embebible',
+      h1: '<span>Widget Embebible</span> de Radio Gratis para Blogs y Notion',
+      intro: 'Añade música de cine o jazz en directo a tu blog, portafolio, web de emisora o página de Notion en 10 segundos. Elige cualquiera de nuestras 19 emisoras verificadas y copia el código HTML.',
+      homeHref: '/'
+    },
+    {
+      lang: 'en',
+      relPath: 'en/widget.html',
+      canonicalPath: '/en/widget.html',
+      title: 'Free Embeddable Radio Player Widget for Blogs & Notion',
+      description: 'Embed a lightweight, ad-free film soundtrack or jazz live radio player on your blog, website, or Notion workspace with a ready-to-paste iframe.',
+      tag: 'Free Tool · Embeddable Widget',
+      h1: 'Free <span>Embeddable Radio Widget</span> for Websites &amp; Notion',
+      intro: 'Add ad-free film soundtracks or classic jazz streaming to your blog, website, or Notion dashboard in seconds. Pick any of our 19 verified live stations and paste the lightweight iframe snippet.',
+      homeHref: '/en/'
+    }
+  ].forEach((w) => {
+    const isEn = w.lang === 'en';
+    const alternates = [
+      { lang: 'es', path: '/widget.html' },
+      { lang: 'en', path: '/en/widget.html' },
+      { lang: 'x-default', path: '/widget.html' }
+    ];
+    const mainHtml = `
+    <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+      <a href="${w.homeHref}">${isEn ? 'Home' : 'Inicio'}</a> <span aria-hidden="true">/</span> <span>${escHtml(w.tag)}</span>
+    </nav>
+
+    <section class="hero-banner">
+      <span class="hero-tag">${escHtml(w.tag)}</span>
+      <h1 class="hero-title">${w.h1}</h1>
+      <p class="hero-desc">${escHtml(w.intro)}</p>
+      <p class="geo-freshness-meta">${isEn ? 'Free embed widget · Updated' : 'Widget gratuito · Actualizado'}: <time datetime="${TODAY}">${TODAY}</time></p>
+    </section>
+
+    <section class="tool-interactive-card" aria-labelledby="widget-builder-heading">
+      <h2 id="widget-builder-heading" style="margin:0;font-size:1.2rem;color:#fff;">${isEn ? 'Configure & Copy Your Embed Code' : 'Configura y copia tu código de incrustación'}</h2>
+
+      <div class="widget-controls-grid">
+        <div class="widget-field">
+          <label for="widget-station-select">${isEn ? 'Default Station' : 'Emisora inicial'}</label>
+          <select id="widget-station-select" class="tool-select"></select>
+        </div>
+        <div class="widget-field">
+          <label for="widget-lang-select">${isEn ? 'Widget Language' : 'Idioma del widget'}</label>
+          <select id="widget-lang-select" class="tool-select">
+            <option value="es">Español (ES)</option>
+            <option value="en">English (EN)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="widget-preview-box">
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.65rem;">${isEn ? 'Live Preview (interactive):' : 'Vista previa en directo (interactiva):'}</p>
+        <iframe id="widget-preview-iframe" src="/embed.html?station=movies-on-radio&amp;lang=${w.lang}" title="TuneIn Cinema &amp; Jazz Embed Preview" width="100%" height="112" style="border:0;border-radius:14px;overflow:hidden;max-width:680px;" loading="lazy"></iframe>
+      </div>
+
+      <div class="widget-field">
+        <label for="widget-embed-code">${isEn ? 'HTML <iframe> Code (WordPress, Ghost, HTML, Notion):' : 'Código HTML <iframe> (WordPress, Blogger, HTML, Notion):'}</label>
+        <textarea id="widget-embed-code" class="tool-code-box" readonly></textarea>
+      </div>
+
+      <div class="subpage-hero-actions" style="margin-top:0;">
+        <button type="button" class="subpage-play-cta" id="widget-copy-btn">${isEn ? '📋 Copy Embed Code' : '📋 Copiar Código HTML'}</button>
+        <a href="${w.homeHref}" class="subpage-secondary-cta">${isEn ? '🎧 Open Full Player' : '🎧 Abrir Reproductor Completo'}</a>
+      </div>
+    </section>
+
+    <article class="station-guide-card">
+      <h2>${isEn ? 'How to Embed in Notion or WordPress' : 'Cómo incrustarlo en Notion o WordPress'}</h2>
+      <ul>
+        <li><strong>Notion:</strong> ${isEn ? 'Type <code>/embed</code> and paste the iframe URL <code>https://tunein-cinema-jazz.vercel.app/embed.html?station=movies-on-radio&amp;lang=en</code>.' : 'Escribe <code>/embed</code> y pega directamente la URL <code>https://tunein-cinema-jazz.vercel.app/embed.html?station=movies-on-radio&amp;lang=es</code>.'}</li>
+        <li><strong>WordPress / HTML:</strong> ${isEn ? 'Add a Custom HTML block and paste the complete <code>&lt;iframe&gt;</code> snippet above.' : 'Añade un bloque «HTML personalizado» y pega el código <code>&lt;iframe&gt;</code> completo.'}</li>
+        <li><strong>${isEn ? 'Lightweight & free:' : 'Ligero y gratuito:'}</strong> ${isEn ? 'No API key required, lazy-loaded HLS engine, and zero pre-roll ads.' : 'Sin clave API, carga diferida de HLS y cero anuncios previos.'}</li>
+      </ul>
+    </article>`;
+
+    const schemaGraph = [
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}${w.canonicalPath}#page`,
+        url: `${SITE_URL}${w.canonicalPath}`,
+        name: fitTitle(w.title, 62),
+        description: fitMetaDescription(w.description, 150),
+        inLanguage: w.lang,
+        dateModified: TODAY,
+        publisher: { '@id': `${SITE_URL}/#organization` }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Inicio', item: `${SITE_URL}${w.homeHref}` },
+          { '@type': 'ListItem', position: 2, name: w.tag, item: `${SITE_URL}${w.canonicalPath}` }
+        ]
+      }
+    ];
+
+    writeBoth(
+      w.relPath,
+      renderSubpageLayout({
+        lang: w.lang,
+        title: w.title,
+        description: w.description,
+        canonicalPath: w.canonicalPath,
+        alternates,
+        schemaGraph,
+        mainHtml,
+        extraScripts: ['/js/stations.js', '/js/widget-builder.js']
+      })
+    );
+  });
+
+  // 3. Comparativa Alternativa a TuneIn sin anuncios (ES & EN)
+  [
+    {
+      lang: 'es',
+      relPath: 'alternativa-tunein-sin-anuncios.html',
+      canonicalPath: '/alternativa-tunein-sin-anuncios.html',
+      title: 'Alternativa a TuneIn Gratis y sin Anuncios — Cinema & Jazz',
+      description: 'Compara TuneIn Cinema & Jazz frente a apps tradicionales de radio con anuncios previos: sin registro, 19 emisoras de cine y jazz, ID Shazam y PWA.',
+      tag: 'Comparativa · Radio Online sin Anuncios',
+      h1: '<span>Alternativa a TuneIn</span> Gratis y sin Anuncios para Cine y Jazz',
+      intro: 'Si te cansan las cuñas publicitarias previas de 30 segundos, los muros de registro o las apps pesadas al cambiar de emisora, TuneIn Cinema & Jazz ofrece una experiencia directa, especializada en bandas sonoras y jazz, 100 % gratuita y sin anuncios propios.',
+      homeHref: '/'
+    },
+    {
+      lang: 'en',
+      relPath: 'en/ad-free-tunein-alternative.html',
+      canonicalPath: '/en/ad-free-tunein-alternative.html',
+      title: 'Free Ad-Free TuneIn Alternative for Film Scores & Jazz',
+      description: 'Compare TuneIn Cinema & Jazz vs traditional ad-heavy radio apps: zero pre-roll ads, no sign-up, 19 curated score & jazz stations, song ID & timer.',
+      tag: 'Comparison · Ad-Free Web Radio',
+      h1: 'Free <span>Ad-Free TuneIn Alternative</span> for Film Scores &amp; Jazz',
+      intro: 'Tired of 30-second pre-roll commercials, forced account pop-ups, and bloated radio apps? TuneIn Cinema & Jazz delivers instant, curated streaming across 19 film soundtrack and classic jazz stations—100% free with zero platform ads.',
+      homeHref: '/en/'
+    }
+  ].forEach((a) => {
+    const isEn = a.lang === 'en';
+    const alternates = [
+      { lang: 'es', path: '/alternativa-tunein-sin-anuncios.html' },
+      { lang: 'en', path: '/en/ad-free-tunein-alternative.html' },
+      { lang: 'x-default', path: '/alternativa-tunein-sin-anuncios.html' }
+    ];
+    const mainHtml = `
+    <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+      <a href="${a.homeHref}">${isEn ? 'Home' : 'Inicio'}</a> <span aria-hidden="true">/</span> <span>${escHtml(a.tag)}</span>
+    </nav>
+
+    <section class="hero-banner">
+      <span class="hero-tag">${escHtml(a.tag)}</span>
+      <h1 class="hero-title">${a.h1}</h1>
+      <p class="hero-desc">${escHtml(a.intro)}</p>
+      <div class="subpage-hero-actions">
+        <a href="${a.homeHref}" class="subpage-play-cta">${isEn ? '▶ Launch Ad-Free Player Now' : '▶ Abrir Reproductor sin Anuncios'}</a>
+        <a href="${isEn ? '/en/pomodoro-radio.html' : '/pomodoro-radio.html'}" class="subpage-secondary-cta">${isEn ? '⏱️ Try Pomodoro Radio →' : '⏱️ Probar Radio Pomodoro →'}</a>
+      </div>
+      <p class="geo-freshness-meta">${isEn ? 'Objective feature comparison · Updated' : 'Comparativa técnica objetiva · Actualizado'}: <time datetime="${TODAY}">${TODAY}</time></p>
+    </section>
+
+    <section class="geo-comparison-section" aria-labelledby="alt-comp-heading">
+      <h2 class="section-title" id="alt-comp-heading">${isEn ? 'Feature Comparison: TuneIn Cinema & Jazz vs Ad-Supported Radio Apps' : 'Comparativa: TuneIn Cinema & Jazz frente a apps comerciales'}</h2>
+      <div class="geo-comparison-wrap">
+        <table class="geo-comparison-table">
+          <thead>
+            <tr>
+              <th>${isEn ? 'Feature' : 'Característica'}</th>
+              <th>TuneIn Cinema &amp; Jazz</th>
+              <th>${isEn ? 'Traditional Ad-Supported Radio Apps' : 'Apps de radio comerciales con anuncios'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>${isEn ? 'Pre-roll audio ads' : 'Anuncios previos al reproducir'}</strong></td>
+              <td>${isEn ? 'None (instant playback)' : 'Ninguno (reproducción inmediata)'}</td>
+              <td>${isEn ? 'Frequent 15–30s pre-roll ads on station switch' : 'Cuñas frecuentes de 15–30 s al cambiar de emisora'}</td>
+            </tr>
+            <tr>
+              <td><strong>${isEn ? 'Account / Sign-up' : 'Registro obligatorio'}</strong></td>
+              <td>${isEn ? 'Not required (local favorites)' : 'No requerido (favoritos locales)'}</td>
+              <td>${isEn ? 'Usually prompts for login or paid subscription' : 'Suelen pedir cuenta o suscripción premium'}</td>
+            </tr>
+            <tr>
+              <td><strong>${isEn ? 'Built-in Song Identifier' : 'Identificador acústico integrado'}</strong></td>
+              <td>${isEn ? 'Live metadata proxy + Shazam-style ID' : 'Proxy de metadatos + ID acústico tipo Shazam'}</td>
+              <td>${isEn ? 'Usually limited to station-provided tags' : 'Limitado a lo que envíe la emisora'}</td>
+            </tr>
+            <tr>
+              <td><strong>${isEn ? 'Independent Sleep Timer' : 'Temporizador de apagado independiente'}</strong></td>
+              <td>${isEn ? 'Persists across station changes (15–60 min)' : 'No se reinicia al cambiar de radio (15–60 min)'}</td>
+              <td>${isEn ? 'Often paywalled or resets on stream drop' : 'A menudo de pago o se corta con la señal'}</td>
+            </tr>
+            <tr>
+              <td><strong>${isEn ? 'Pomodoro & Embed Widget' : 'Pomodoro y Widget embebible'}</strong></td>
+              <td>${isEn ? 'Included free (/pomodoro-radio & /widget)' : 'Incluidos gratis (/pomodoro-radio y /widget)'}</td>
+              <td>${isEn ? 'Not included' : 'No incluidos'}</td>
+            </tr>
+            <tr>
+              <td><strong>${isEn ? 'Catalog Focus' : 'Enfoque del catálogo'}</strong></td>
+              <td>${isEn ? '19 curated Film Score & Jazz stations' : '19 emisoras verificadas de Cine y Jazz'}</td>
+              <td>${isEn ? 'Thousands of mixed general-interest stations' : 'Miles de emisoras generalistas sin curación'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <article class="station-guide-card">
+      <h2>${isEn ? 'Who Is TuneIn Cinema & Jazz Built For?' : '¿Para quién es ideal TuneIn Cinema & Jazz?'}</h2>
+      <ul>
+        <li><strong>${isEn ? 'Film score enthusiasts:' : 'Amantes de las bandas sonoras:'}</strong> ${isEn ? 'Direct access to 0N Movies, StreamingSoundtracks, Cinemix, CINEMUSIC France, Soundtrack Radio Station, and RNE Radio Clásica.' : 'Acceso directo a 0N Movies, StreamingSoundtracks, Cinemix, CINEMUSIC Francia, Soundtrack Radio Station y Radio Clásica RNE.'}</li>
+        <li><strong>${isEn ? 'Students & deep workers:' : 'Estudiantes y teletrabajadores:'}</strong> ${isEn ? 'Study and code without loud ad breaks using our dedicated Pomodoro Radio and Vocal-Free Instrumental Jazz.' : 'Estudia y trabaja sin cortes usando Radio Pomodoro y emisoras instrumentales sin anuncios.'}</li>
+        <li><strong>${isEn ? 'Classic & contemporary jazz listeners:' : 'Oyentes de jazz clásico y actual:'}</strong> ${isEn ? 'Stream TSF Jazz Paris, Jazz Radio BCN, JazzRadio 106.8 Berlin, Jazz Radio Classic, and Adroit Jazz in one lightweight PWA.' : 'Escucha TSF Jazz París, Jazz Radio BCN, JazzRadio 106.8 Berlin, Jazz Radio Classic y Adroit Jazz en una sola PWA ligera.'}</li>
+      </ul>
+    </article>`;
+
+    const schemaGraph = [
+      {
+        '@type': 'Article',
+        '@id': `${SITE_URL}${a.canonicalPath}#article`,
+        headline: fitTitle(a.title, 62),
+        description: fitMetaDescription(a.description, 150),
+        datePublished: TODAY,
+        dateModified: TODAY,
+        inLanguage: a.lang,
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        image: OG_IMAGE_URL
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Inicio', item: `${SITE_URL}${a.homeHref}` },
+          { '@type': 'ListItem', position: 2, name: a.tag, item: `${SITE_URL}${a.canonicalPath}` }
+        ]
+      }
+    ];
+
+    writeBoth(
+      a.relPath,
+      renderSubpageLayout({
+        lang: a.lang,
+        title: a.title,
+        description: a.description,
+        canonicalPath: a.canonicalPath,
+        alternates,
+        schemaGraph,
+        mainHtml
+      })
+    );
+  });
+
+  console.log('[SSG] Generadas 6 páginas de crecimiento (Pomodoro Radio, Widget Embebible y Alternativa sin Anuncios).');
+}
+
+/**
+ * Paso 7: Genera feed.xml (RSS 2.0) para lectores RSS, agregadores y descubrimiento automático.
+ */
+function generateRssFeedXml() {
+  const pubDate = new Date().toUTCString();
+  const highlights = [
+    {
+      title: 'Radio Pomodoro Online Gratis — Estudiar con Bandas Sonoras y Jazz',
+      link: `${SITE_URL}/pomodoro-radio.html`,
+      desc: 'Temporizador Pomodoro interactivo (25/5 y 50/10) conectado a emisoras instrumentales de cine y jazz sin anuncios.'
+    },
+    {
+      title: 'Free Embeddable Radio Player Widget for Blogs & Notion',
+      link: `${SITE_URL}/en/widget.html`,
+      desc: 'Generate a free lightweight iframe embed for any of our 19 live film soundtrack and jazz stations.'
+    },
+    {
+      title: 'Alternativa a TuneIn Gratis y sin Anuncios (Comparativa)',
+      link: `${SITE_URL}/alternativa-tunein-sin-anuncios.html`,
+      desc: 'Comparativa objetiva de TuneIn Cinema & Jazz frente a apps de radio comerciales con cuñas publicitarias.'
+    },
+    {
+      title: 'Cómo Identificar Canciones que Suenan en la Radio Online',
+      link: `${SITE_URL}/como-identificar-canciones-radio.html`,
+      desc: 'Guía paso a paso para reconocer bandas sonoras y temas de jazz en directo con metadatos sin CORS e ID acústico.'
+    },
+    ...STATIONS.map((s) => ({
+      title: `${s.name} (${s.dial}) — Live Online Radio`,
+      link: `${SITE_URL}/en/stations/${s.id}.html`,
+      desc: getStationDesc(s, 'en')
+    }))
+  ];
+
+  const itemsXml = highlights
+    .map(
+      (item) => `    <item>
+      <title>${escHtml(item.title)}</title>
+      <link>${escHtml(item.link)}</link>
+      <guid isPermaLink="true">${escHtml(item.link)}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <description>${escHtml(item.desc)}</description>
+    </item>`
+    )
+    .join('\n');
+
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TuneIn Cinema &amp; Jazz — Live Film Soundtracks &amp; Jazz Radio</title>
+    <link>${SITE_URL}/</link>
+    <description>Ad-free live online radio PWA for film soundtracks, movie scores, and classic jazz with song identification, Pomodoro Radio, and embeddable widgets.</description>
+    <language>es</language>
+    <lastBuildDate>${pubDate}</lastBuildDate>
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+${itemsXml}
+  </channel>
+</rss>
+`;
+
+  writeBoth('feed.xml', rssXml);
+  console.log(`[SSG] feed.xml (RSS 2.0) generado con ${highlights.length} entradas.`);
+}
+
+/**
+ * Paso 8: Genera sitemap.xml completo con las 68 URLs indexables y hreflang recíprocos.
  */
 function generateSitemapXml() {
   const makePair = (esPath, enPath, priority, changefreq, includeImage = false) => {
@@ -1960,6 +2433,9 @@ function generateSitemapXml() {
     ...makePair('/', '/en/', '1.0', 'daily', true),
     ...makePair('/bandas-sonoras.html', '/en/soundtracks.html', '0.9', 'weekly'),
     ...makePair('/jazz.html', '/en/jazz.html', '0.9', 'weekly'),
+    ...makePair('/pomodoro-radio.html', '/en/pomodoro-radio.html', '0.9', 'weekly'),
+    ...makePair('/alternativa-tunein-sin-anuncios.html', '/en/ad-free-tunein-alternative.html', '0.85', 'weekly'),
+    ...makePair('/widget.html', '/en/widget.html', '0.85', 'weekly'),
     ...makePair('/musica-para-estudiar.html', '/en/study-music-radio.html', '0.85', 'weekly'),
     ...makePair('/jazz-para-trabajar.html', '/en/jazz-for-work.html', '0.85', 'weekly'),
     ...makePair('/radio-para-dormir.html', '/en/sleep-radio.html', '0.85', 'weekly'),
@@ -2000,6 +2476,8 @@ prerenderHomepages();
 generateCategoryPages();
 generateUseCasePages();
 generateEditorialHubPages();
+generateGrowthToolPages();
 generateTrustPages();
 generateStationPages();
+generateRssFeedXml();
 generateSitemapXml();

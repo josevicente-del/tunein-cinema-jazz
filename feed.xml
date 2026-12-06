@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TuneIn Cinema &amp; Jazz — Live Film Soundtracks &amp; Jazz Radio</title>
+    <link>https://tunein-cinema-jazz.vercel.app/</link>
+    <description>Ad-free live online radio PWA for film soundtracks, movie scores, and classic jazz with song identification, Pomodoro Radio, and embeddable widgets.</description>
+    <language>es</language>
+    <lastBuildDate>Sun, 06 Dec 2026 23:23:13 GMT</lastBuildDate>
+    <atom:link href="https://tunein-cinema-jazz.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Radio Pomodoro Online Gratis — Estudiar con Bandas Sonoras y Jazz</title>
+      <link>https://tunein-cinema-jazz.vercel.app/pomodoro-radio.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/pomodoro-radio.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Temporizador Pomodoro interactivo (25/5 y 50/10) conectado a emisoras instrumentales de cine y jazz sin anuncios.</description>
+    </item>
+    <item>
+      <title>Free Embeddable Radio Player Widget for Blogs &amp; Notion</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/widget.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/widget.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Generate a free lightweight iframe embed for any of our 19 live film soundtrack and jazz stations.</description>
+    </item>
+    <item>
+      <title>Alternativa a TuneIn Gratis y sin Anuncios (Comparativa)</title>
+      <link>https://tunein-cinema-jazz.vercel.app/alternativa-tunein-sin-anuncios.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/alternativa-tunein-sin-anuncios.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Comparativa objetiva de TuneIn Cinema &amp; Jazz frente a apps de radio comerciales con cuñas publicitarias.</description>
+    </item>
+    <item>
+      <title>Cómo Identificar Canciones que Suenan en la Radio Online</title>
+      <link>https://tunein-cinema-jazz.vercel.app/como-identificar-canciones-radio.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/como-identificar-canciones-radio.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Guía paso a paso para reconocer bandas sonoras y temas de jazz en directo con metadatos sin CORS e ID acústico.</description>
+    </item>
+    <item>
+      <title>0N Movies on Radio (Film Soundtracks · Berlín) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/movies-on-radio.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/movies-on-radio.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Leading 24/7 German film score station streaming Hollywood blockbusters, sci-fi epics, film noir classics, and unforgettable orchestral soundtracks non-stop.</description>
+    </item>
+    <item>
+      <title>StreamingSoundtracks.com (Red 24seven.FM) (Film, TV &amp; Game Scores · USA) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/streaming-soundtracks.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/streaming-soundtracks.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Flagship 24seven.FM station dedicated exclusively to movie, TV, and video game scores by John Williams, Ennio Morricone, Hans Zimmer, and more, with 24/7 listener requests.</description>
+    </item>
+    <item>
+      <title>CINEMUSIC Radio Francia (Musique de Film · París) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/cinemusic-radio-france.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/cinemusic-radio-france.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Premier French cinema music station celebrating French and international film scores, symphonic suites, and legendary composers like Morricone, Delerue, and Williams.</description>
+    </item>
+    <item>
+      <title>Cinemix Radio (Original Scores · Global) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/cinemix.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/cinemix.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Internationally acclaimed soundtrack station dedicated to original motion picture scores by John Williams, Ennio Morricone, Hans Zimmer, Jerry Goldsmith, and Howard Shore.</description>
+    </item>
+    <item>
+      <title>Soundtrack Radio Station (Movie &amp; Game Scores · Global) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/soundtrack-radio-station.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/soundtrack-radio-station.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Continuous 24/7 streaming of iconic movie, television, and video game soundtracks with live track metadata directly from Amsterdam.</description>
+    </item>
+    <item>
+      <title>Cinema Radio (192 kbps · Madrid) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/cinema-radio-spain.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/cinema-radio-spain.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Thematic Spanish film music station broadcasting 24/7 original scores, orchestral cinema suites, and timeless Hollywood classics in 192 kbps stereo from Madrid.</description>
+    </item>
+    <item>
+      <title>La música y el cine (RNE) (Radio 5 · RNE Audio) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/la-musica-y-el-cine-rne.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/la-musica-y-el-cine-rne.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Monographic program from Radio 5 (RNE) hosted by Daniel Gamboa, dedicated exclusively to the history of film music and its greatest composers.</description>
+    </item>
+    <item>
+      <title>Radio Clásica (RNE) (Cine &amp; Sinfonía · RTVE) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/radio-clasica-cine.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/radio-clasica-cine.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Spain's national classical broadcaster (RTVE) featuring symphonic film suites, orchestral masterpieces, and dedicated cinema score programming in high-definition HLS.</description>
+    </item>
+    <item>
+      <title>Radio 3 (RNE) (Nacional · RTVE Audio) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/radio-3.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/radio-3.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Spain's iconic cultural and music broadcaster (RNE), home to acclaimed cinema programs like El Séptimo Vicio, soundtrack specials, and late-night jazz sessions.</description>
+    </item>
+    <item>
+      <title>Radio Klara (104.4 FM · València) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/radio-klara.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/radio-klara.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Historic independent radio from Valencia (since 1982). Dedicated Film Soundtrack blocks on Thu &amp; Sun 22:00–24:00 and Tue 02:00–04:00 (CET), plus Jazz &amp; Blues all week.</description>
+    </item>
+    <item>
+      <title>Radio 5 (RNE) (Todo Noticias · RTVE) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/radio-5.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/radio-5.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Continuous news and culture channel from Radio Nacional de España featuring film reviews (De Película), box-office premieres, and cinema interviews.</description>
+    </item>
+    <item>
+      <title>Jazz Radio BCN (Live Jazz · Barcelona) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-bcn.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-bcn.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Independent live jazz radio broadcasting 24/7 from Barcelona with a curated mix of classic jazz, swing, bossa nova, vocalists, and emerging jazz talent.</description>
+    </item>
+    <item>
+      <title>Instrumental Jazz (Acoustic Solo · Global) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/instrumental-jazz.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/instrumental-jazz.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Pure vocal-free instrumental jazz featuring acoustic grand piano, upright bass, tenor saxophone, and brush drums—ideal for reading, studying, and deep focus.</description>
+    </item>
+    <item>
+      <title>TSF Jazz París (89.9 FM · París) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/tsf-jazz.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/tsf-jazz.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Legendary Parisian jazz radio (89.9 FM) delivering pristine acoustic sound, swing legends, cool jazz, hard bop, and curated vocal jazz from Paris.</description>
+    </item>
+    <item>
+      <title>JazzRadio 106.8 Berlin (106.8 FM · Berlín) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/jazzradio-1068-berlin.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/jazzradio-1068-berlin.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Berlin's flagship jazz station (106.8 FM) streaming a cosmopolitan blend of swing, cool jazz, and soul jazz live from the German capital.</description>
+    </item>
+    <item>
+      <title>Smooth Jazz Lounge (Lounge &amp; Chillout HD) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/smooth-jazz-lounge.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/smooth-jazz-lounge.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Velvety smooth jazz melodies, warm saxophone grooves, downtempo beats, and relaxing lounge atmospheres available 24/7 without pre-roll ads.</description>
+    </item>
+    <item>
+      <title>100% ACID JAZZ (Groove &amp; Funk Club · Londres) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/acid-jazz.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/acid-jazz.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>High-energy blend of jazz, funk, soul, instrumental hip-hop, and rare groove inspired by the golden era of London's underground clubs.</description>
+    </item>
+    <item>
+      <title>Jazz Radio Classic (Great Masters · Lyon) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-classic.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-classic.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>Timeless anthology from Lyon celebrating jazz greats including Miles Davis, John Coltrane, Dave Brubeck, Duke Ellington, Thelonious Monk, and Billie Holiday.</description>
+    </item>
+    <item>
+      <title>Adroit Jazz Underground (Live Stream HD · Nueva York) — Live Online Radio</title>
+      <link>https://tunein-cinema-jazz.vercel.app/en/stations/adroit-jazz.html</link>
+      <guid isPermaLink="true">https://tunein-cinema-jazz.vercel.app/en/stations/adroit-jazz.html</guid>
+      <pubDate>Sun, 06 Dec 2026 23:23:13 GMT</pubDate>
+      <description>High-fidelity contemporary, modal, and avant-garde jazz streaming ad-free from New York with rare live sessions and deep album cuts.</description>
+    </item>
+  </channel>
+</rss>

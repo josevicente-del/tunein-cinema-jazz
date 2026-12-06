@@ -1,112 +1,100 @@
-# 📻 TuneIn Cinema & Jazz — Radio Online & PWA
+# 📻 TuneIn Cinema & Jazz — Ad-Free Film Soundtracks & Jazz Web Radio PWA
 
-> Reproductor de streaming en vivo y PWA (**Progressive Web App**) especializado en emisoras de **Jazz, Cine y Bandas Sonoras**, con soporte integrado para transmisiones **HLS** (`.m3u8`), **MP3/AAC** (Icecast/Shoutcast), guía EPG, identificador de audio en vivo e integración con Vercel.
+![TuneIn Cinema & Jazz Preview](assets/og-image.png)
 
----
+> **Free, ad-free Progressive Web App (PWA)** curating **19 verified live internet radio stations** dedicated to **Film Soundtracks (OST / Movie Scores)** and **Classic, Instrumental & Smooth Jazz** — with zero sign-up, zero pre-roll commercials, a CORS-free Now Playing proxy, a built-in acoustic song identifier (Shazam/AHA Music style), Pomodoro Radio timer, and free embeddable `<iframe>` widgets.
 
-## 🌟 Características Principales
-
-### 🎵 Motor de Audio Híbrido (HLS + MP3)
-- **HLS (.m3u8)**: Decodificación mediante [Hls.js](https://github.com/video-dev/hls.js/) con respaldo nativo para dispositivos Apple Safari.
-- **Icecast / Shoutcast (MP3/AAC)**: Reproducción directa de baja latencia mediante HTML5 Audio.
-- **Visualizador de Audio Dinámico**: Animación de barras reactivas en tiempo real durante la reproducción.
-
-### 📱 Experiencia PWA (Progressive Web App)
-- **Instalable**: Compatible con instalación en escritorio y móviles (Android, iOS) mediante `manifest.webmanifest`.
-- **Modo Offline & Caché**: Controlado mediante `sw.js` (Service Worker) para acceso instantáneo a la interfaz y recursos estáticos.
-
-### 🎬 EPG y Metadatos en Vivo
-- **Guía de Programación EPG**: Consulta dinámica de programas emitidos y próximos horarios.
-- **Now Playing Banner**: Visualización de carátula, título de la pista, compositor y emisora actual.
-- **Identificador de Audio**: Detección y búsqueda asistida de piezas musicales en emisión.
-
-### 🌐 Interfaz y Usabilidad
-- **Tema Oscuro & Glassmorphism**: Diseño moderno, responsivo y adaptado para sesiones prolongadas.
-- **Barra de Reproducción Persistente**: Barra inferior con control de volumen, mute, saltos y estado en vivo.
-- **Favoritos y Filtros**: Búsqueda en tiempo real, filtrado por categorías y almacenamiento persistente en `localStorage`.
-- **Métricas & Contadores**: Indicadores de oyentes estimados y visitas.
+### 🌐 Live App & Interactive Tools
+- **English Player:** [https://tunein-cinema-jazz.vercel.app/en/](https://tunein-cinema-jazz.vercel.app/en/)
+- **Reproductor en Español:** [https://tunein-cinema-jazz.vercel.app/](https://tunein-cinema-jazz.vercel.app/)
+- **Pomodoro Radio Timer (25/5 & 50/10 Ad-Free):** [EN](https://tunein-cinema-jazz.vercel.app/en/pomodoro-radio.html) · [ES](https://tunein-cinema-jazz.vercel.app/pomodoro-radio.html)
+- **Free Embeddable Radio Widget (Blogs & Notion):** [EN](https://tunein-cinema-jazz.vercel.app/en/widget.html) · [ES](https://tunein-cinema-jazz.vercel.app/widget.html)
+- **Ad-Free TuneIn Alternative Comparison:** [EN](https://tunein-cinema-jazz.vercel.app/en/ad-free-tunein-alternative.html) · [ES](https://tunein-cinema-jazz.vercel.app/alternativa-tunein-sin-anuncios.html)
+- **RSS Feed & AI Index:** [feed.xml](https://tunein-cinema-jazz.vercel.app/feed.xml) · [llms.txt](https://tunein-cinema-jazz.vercel.app/llms.txt) · [sitemap.xml](https://tunein-cinema-jazz.vercel.app/sitemap.xml)
 
 ---
 
-## 📻 Catálogo de Emisoras
+## ✨ Key Features / Características Principales
 
-### 🇪🇸 Emisoras Españolas Destacadas
-- **Radio Klara (104.4 FM · València)**: Emisora libre histórica (1982) con jazz, blues, cine y debate social.
-- **Radio 3 (RNE · RTVE)**: Emisión cultural de referencia con programas como *"El Séptimo Vicio"* y jazz.
-- **Radio 5 (RNE · RTVE)**: Información continua con microespacios de cine (*"De Película"*).
-- **Radio Clásica (RNE · RTVE)**: Obras orquestales y bandas sonoras maestras.
-
-### 🎷 Jazz, Bebop, Fusion & Acid Jazz
-- **Instrumental Jazz**: Sesiones acústicas puras (piano de cola, contrabajo, saxofón).
-- **Smooth Jazz Lounge**: Sonido relajante y ambiente chillout.
-- **JazzRadio 106.8 Berlin**: Directo desde la capital alemana.
-- **100% ACID JAZZ**: Rare groove, funk, soul y jazz fusión.
-- **TSF Jazz (89.9 FM · París)**: La mítica radio parisina del jazz.
-- **Jazz Radio Classic**: Obras de Miles Davis, John Coltrane, Chet Baker, etc.
-- **Adroit Jazz Underground**: Jazz modal y de vanguardia.
-
-### 🎬 Cine & Bandas Sonoras Internacionales
-- **CINEMUSIC Radio (Francia)**: Emisora francesa dedicada a grandes compositores de cine.
-- **Cinemix Radio**: Clásicos y novedades de John Williams, Ennio Morricone, Hans Zimmer, etc.
-- **0N Movies on Radio (Berlín)**: Hollywood, ciencia ficción y cine de culto 24/7.
+- **Zero Pre-Roll Ads & Zero Sign-Up:** Instant playback across 19 curated HLS (`.m3u8`) and direct MP3/AAC streams.
+- **Fast Core Web Vitals (`CLS = 0`, `~51 KB` initial JS):** `hls.min.js` (~404 KB) is lazy-loaded on demand only when tuning an `.m3u8` stream; all scripts use `defer` and fonts load non-blocking.
+- **CORS-Free Live Metadata (`/api/now-playing`):** Serverless proxy normalizing Icecast, AzuraCast, RadioKing, and StreamingSoundtracks metadata without browser CORS blocks or placeholder text.
+- **Built-In Acoustic Song Identifier (`/api/identify`):** Server-side audio sampling + optional manual Shazam-style recognition with local track history and 1-click links to Spotify & YouTube.
+- **Independent Sleep Timer (15 / 30 / 45 / 60 min):** Timestamp-based timer persisted in `sessionStorage` that never resets when switching stations.
+- **Interactive Pomodoro Radio & Embeddable Widget:** Study/work focus timer paired with instrumental streams, plus copy-paste `<iframe>` widgets for blogs and Notion.
+- **Bilingual SSG Architecture (68 Indexable URLs):** Pre-rendered ES (`/`) and EN (`/en/`) pages with reciprocal `hreflang`, JSON-LD (`Organization`, `WebApplication`, `RadioStation`, `HowTo`, `FAQPage`), RSS feed, `llms.txt`, and IndexNow automation.
 
 ---
 
-## 🛠️ Estructura del Proyecto
+## 📻 Full Catalog — 19 Curated Live Radio Stations
 
-```text
-├── assets/                 # Iconos PWA, logotipos de emisoras e imágenes
-├── js/
-│   ├── app.js              # Controlador principal de la UI, eventos y contadores
-│   ├── audio-identifier.js  # Lógica de identificación y metadatos de audio
-│   ├── epg-service.js      # Servicio de guía de programación electrónica (EPG)
-│   ├── player.js           # Motor de streaming dual (HTML5 Audio + Hls.js)
-│   └── stations.js         # Catálogo de emisoras, streams y metadatos
-├── index.html              # Estructura principal y maquetación web
-├── manifest.webmanifest    # Manifiesto de configuración de la PWA
-├── package.json            # Metadatos del proyecto y dependencias
-├── server.js               # Servidor estático Node.js para desarrollo local
-├── style.css               # Estilos globales, diseño responsive y temas
-├── sw.js                   # Service Worker para caché y PWA
-└── vercel.json             # Configuración de despliegue para Vercel
+| Station | Origin | Genre | Stream | Live Station Page |
+| :--- | :--- | :--- | :---: | :--- |
+| **0N Movies on Radio** | Berlin, Germany | Film Scores & Hollywood 24/7 | MP3 + API | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/movies-on-radio.html) |
+| **StreamingSoundtracks.com** | USA / Global | Film, TV & Video Game Scores | MP3 + API | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/streaming-soundtracks.html) |
+| **CINEMUSIC Radio France** | Paris, France | French & International Film Scores | MP3 + API | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/cinemusic-radio-france.html) |
+| **Cinemix Radio** | Global | Original Motion Picture Scores | MP3 + API | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/cinemix.html) |
+| **Soundtrack Radio Station** | Amsterdam, NL | Movie, TV & Game Soundtracks | MP3 + API | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/soundtrack-radio-station.html) |
+| **Cinema Radio** | Madrid, Spain | 192 kbps Film Scores & Cinema | MP3 + API | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/cinema-radio-spain.html) |
+| **La música y el cine (RNE)** | Madrid, Spain | Film Score Monographics | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/la-musica-y-el-cine-rne.html) |
+| **Radio Clásica (RNE)** | Spain (RTVE) | Classical & Symphonic Film Suites | HLS HD | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/radio-clasica-cine.html) |
+| **Radio 3 (RNE)** | Spain (RTVE) | Cinema (*El Séptimo Vicio*) & Jazz | HLS HD | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/radio-3.html) |
+| **Radio Klara 104.4 FM** | Valencia, Spain | Scheduled BSO Blocks & Jazz/Blues | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/radio-klara.html) |
+| **Radio 5 (RNE)** | Spain (RTVE) | Film Reviews (*De Película*) & News | HLS HD | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/radio-5.html) |
+| **Jazz Radio BCN** | Barcelona, Spain | Classic, Contemporary & Vocal Jazz | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-bcn.html) |
+| **Instrumental Jazz** | Global | Vocal-Free Acoustic Piano & Sax | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/instrumental-jazz.html) |
+| **TSF Jazz 89.9 FM** | Paris, France | Traditional Jazz, Swing & Bebop | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/tsf-jazz.html) |
+| **JazzRadio 106.8 Berlin** | Berlin, Germany | Cosmopolitan Cool Jazz & Swing | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/jazzradio-1068-berlin.html) |
+| **Smooth Jazz Lounge** | Global | Smooth Jazz & Chill Lounge | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/smooth-jazz-lounge.html) |
+| **100% ACID JAZZ** | London, UK | Acid Jazz, Funk & Rare Groove | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/acid-jazz.html) |
+| **Jazz Radio Classic** | Lyon, France | Miles Davis, Coltrane, Billie Holiday | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/jazz-radio-classic.html) |
+| **Adroit Jazz Underground** | New York, USA | Modern, Modal & Avant-Garde Jazz | MP3 | [Listen / Info](https://tunein-cinema-jazz.vercel.app/en/stations/adroit-jazz.html) |
+
+---
+
+## 🧩 Embed a Live Station on Your Website or Notion
+
+Paste this lightweight `<iframe>` anywhere (or customize your station on the [Widget Builder](https://tunein-cinema-jazz.vercel.app/en/widget.html)):
+
+```html
+<iframe
+  src="https://tunein-cinema-jazz.vercel.app/embed.html?station=movies-on-radio&lang=en"
+  title="0N Movies on Radio — TuneIn Cinema & Jazz"
+  width="100%"
+  height="112"
+  style="border:0;border-radius:14px;overflow:hidden;max-width:680px;"
+  loading="lazy"
+  allow="autoplay">
+</iframe>
 ```
 
 ---
 
-## 🚀 Puesta en Marcha Local
+## 🛠️ Project Structure & Local Development
 
-### Prerrequisitos
-- [Node.js](https://nodejs.org/) (versión 16 o superior).
+```text
+├── api/                     # Vercel Serverless APIs (now-playing, identify, visits)
+├── assets/                  # 1200x630 OG PNG, PWA icons, 19 custom station SVG logos
+├── emisoras/                # 19 pre-rendered Spanish station pages
+├── en/                      # English homepage, categories, moods, hubs & 19 EN station pages
+├── js/                      # Vanilla JS modules (player, app, i18n, epg, pomodoro, widget)
+├── scripts/
+│   ├── build-seo.js         # Multilingual SSG builder (68 URLs, sitemap.xml & feed.xml)
+│   └── ping-indexnow.js     # Instant IndexNow submission for Bing, DuckDuckGo & Yandex
+├── embed.html               # Lightweight iframe player for external blogs & Notion
+├── llms.txt                 # AI-readable catalog index for ChatGPT, Perplexity & Claude
+└── sw.js                    # PWA Service Worker (audio streams strictly excluded from cache)
+```
 
-### Instalación y Ejecución
-
-1. **Instalar dependencias**:
-   ```bash
-   npm install
-   ```
-
-2. **Iniciar el servidor local**:
-   ```bash
-   npm start
-   # o bien:
-   node server.js
-   ```
-
-3. **Abrir en el navegador**:
-   Visita [http://localhost:4173](http://localhost:4173) en tu navegador preferido.
-
----
-
-## ☁️ Despliegue en Vercel
-
-El proyecto está configurado para desplegarse fácilmente en Vercel:
-
-1. Conecta tu repositorio a [Vercel](https://vercel.com).
-2. La configuración incluida en `vercel.json` gestiona el enrutamiento y la caché de los archivos estáticos.
-3. Para la monitorización y métricas de tráfico, cuenta con la integración de `@vercel/analytics`.
+### Run Locally
+```bash
+npm install
+node scripts/build-seo.js   # Regenerate all 68 bilingual SSG pages, sitemap.xml & feed.xml
+npm start                   # Serve locally at http://localhost:4173
+```
 
 ---
 
-## 📄 Licencia
+## 📄 License & Contact
 
-Este proyecto está bajo la Licencia **MIT**. Consulta el archivo `package.json` para más detalles.
+Released under the **MIT License**. Have a film score or jazz station to suggest? Visit our [Contact page](https://tunein-cinema-jazz.vercel.app/en/contact.html) or email `josevicente@gmail.com`.

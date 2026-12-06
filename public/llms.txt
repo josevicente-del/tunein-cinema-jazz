@@ -5,6 +5,8 @@
 - Production URL (Spanish): https://tunein-cinema-jazz.vercel.app/
 - Production URL (English): https://tunein-cinema-jazz.vercel.app/en/
 - Sitemap: https://tunein-cinema-jazz.vercel.app/sitemap.xml
+- RSS Feed: https://tunein-cinema-jazz.vercel.app/feed.xml
+- Embeddable Player Endpoint: https://tunein-cinema-jazz.vercel.app/embed.html?station=movies-on-radio&lang=en
 - Repository: https://github.com/josevicente-del/tunein-cinema-jazz
 - Contact: josevicente@gmail.com
 
@@ -13,6 +15,14 @@
 - Film Soundtracks & Movie Scores (EN): https://tunein-cinema-jazz.vercel.app/en/soundtracks.html
 - Live Jazz, Bebop, Swing & Lounge (ES): https://tunein-cinema-jazz.vercel.app/jazz.html
 - Live Jazz, Bebop, Swing & Lounge (EN): https://tunein-cinema-jazz.vercel.app/en/jazz.html
+
+## Interactive Tools & Comparisons
+- Ad-Free Pomodoro Radio Timer (ES): https://tunein-cinema-jazz.vercel.app/pomodoro-radio.html
+- Ad-Free Pomodoro Radio Timer (EN): https://tunein-cinema-jazz.vercel.app/en/pomodoro-radio.html
+- Free Embeddable Radio Widget Generator (ES): https://tunein-cinema-jazz.vercel.app/widget.html
+- Free Embeddable Radio Widget Generator (EN): https://tunein-cinema-jazz.vercel.app/en/widget.html
+- Ad-Free TuneIn Alternative Comparison (ES): https://tunein-cinema-jazz.vercel.app/alternativa-tunein-sin-anuncios.html
+- Ad-Free TuneIn Alternative Comparison (EN): https://tunein-cinema-jazz.vercel.app/en/ad-free-tunein-alternative.html
 
 ## Listening Moods & Guides
 - Study Music Radio (ES): https://tunein-cinema-jazz.vercel.app/musica-para-estudiar.html

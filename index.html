@@ -13,6 +13,7 @@
   <link rel="alternate" hreflang="es" href="https://tunein-cinema-jazz.vercel.app/">
   <link rel="alternate" hreflang="en" href="https://tunein-cinema-jazz.vercel.app/en/">
   <link rel="alternate" hreflang="x-default" href="https://tunein-cinema-jazz.vercel.app/">
+  <link rel="alternate" type="application/rss+xml" title="TuneIn Cinema & Jazz RSS Feed" href="https://tunein-cinema-jazz.vercel.app/feed.xml">
 
   <!-- Open Graph / Redes Sociales (PNG 1200x630 compatible con Facebook, WhatsApp y LinkedIn) -->
   <meta property="og:type" content="website">
@@ -60,6 +61,40 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tunein-cinema-jazz.vercel.app/#organization",
+        "name": "TuneIn Cinema & Jazz",
+        "url": "https://tunein-cinema-jazz.vercel.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://tunein-cinema-jazz.vercel.app/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        },
+        "sameAs": [
+          "https://github.com/josevicente-del/tunein-cinema-jazz"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "josevicente@gmail.com",
+          "availableLanguage": [
+            "Spanish",
+            "English"
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://tunein-cinema-jazz.vercel.app/#website",
+        "url": "https://tunein-cinema-jazz.vercel.app/",
+        "name": "TuneIn Cinema & Jazz",
+        "inLanguage": "es",
+        "publisher": {
+          "@id": "https://tunein-cinema-jazz.vercel.app/#organization"
+        }
+      },
       {
         "@type": "Organization",
         "@id": "https://tunein-cinema-jazz.vercel.app/#organization",
@@ -1415,6 +1450,9 @@
             <li><a href="/radio-ennio-morricone.html" data-i18n="footer.morriconeLink">🎞️ Radio Ennio Morricone &amp; Cine</a></li>
             <li><a href="/radio-miles-davis-john-coltrane.html" data-i18n="footer.davisLink">🎺 Radio Miles Davis &amp; John Coltrane</a></li>
             <li><a href="/como-identificar-canciones-radio.html" data-i18n="footer.identifyGuideLink">🎙️ Cómo Identificar Canciones de Radio</a></li>
+            <li><a href="/pomodoro-radio.html" data-i18n="footer.pomodoroLink">⏱️ Radio Pomodoro (25/5 sin Anuncios)</a></li>
+            <li><a href="/alternativa-tunein-sin-anuncios.html" data-i18n="footer.alternativeLink">⚡ Alternativa a TuneIn sin Anuncios</a></li>
+            <li><a href="/widget.html" data-i18n="footer.widgetLink">🧩 Widget Embebible Gratis (&lt;iframe&gt;)</a></li>
           </ul>
           <h3 class="seo-footer-heading" style="margin-top: 1.15rem;" data-i18n="footer.legal">Información y Confianza</h3>
           <ul class="seo-footer-links">
